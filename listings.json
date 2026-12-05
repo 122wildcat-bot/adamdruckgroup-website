@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "source": "On-market rows come from the Bright MLS export. Sold rows come from the team closed-sales importer.",
   "searchUrl": "https://adamdruck.sites.cbmoxi.com/search",
   "listings": [
@@ -56,7 +56,7 @@
     {
       "mls": "PAYK2115524",
       "status": "Active",
-      "price": 444900,
+      "price": 439900,
       "address": "13975 Wolf Rd",
       "city": "Felton",
       "state": "PA",
@@ -256,7 +256,7 @@
     {
       "mls": "PAYK2113766",
       "status": "Active",
-      "price": 444900,
+      "price": 429900,
       "address": "13925 Wolf Rd",
       "city": "Felton",
       "state": "PA",
