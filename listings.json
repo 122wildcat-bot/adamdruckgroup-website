@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "source": "On-market rows come from the Bright MLS export. Sold rows come from the team closed-sales importer.",
   "searchUrl": "https://adamdruck.sites.cbmoxi.com/search",
   "listings": [
@@ -434,13 +434,16 @@
     },
     {
       "mls": "PAYK2107306",
-      "status": "Pending",
+      "status": "Sold",
       "side": "listing",
+      "agents": [
+        "Adam Druck"
+      ],
       "propertyType": "Residential",
-      "price": 274900,
-      "soldPrice": null,
-      "closeDate": null,
-      "pendingDate": "2026-10-07",
+      "price": 314900,
+      "soldPrice": 274900,
+      "closeDate": "2026-12-04",
+      "pendingDate": null,
       "address": "13 Maul Ave",
       "city": "Felton",
       "state": "PA",
@@ -449,7 +452,7 @@
       "bathsFull": 1,
       "bathsHalf": 0,
       "sqft": 2184,
-      "listed": "2026-07-09",
+      "listed": null,
       "brokerage": "Coldwell Banker Realty",
       "url": "https://adamdruck.sites.cbmoxi.com/listing/PA/Felton/13-Maul-Avenue-17322/230244310",
       "image": "images/listings/payk2107306/front.jpg",
