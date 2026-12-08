@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "source": "On-market rows come from the Bright MLS export. Sold rows come from the team closed-sales importer.",
   "searchUrl": "https://adamdruck.sites.cbmoxi.com/search",
   "listings": [
@@ -410,7 +410,7 @@
     {
       "mls": "MDBC2166722",
       "status": "Active",
-      "price": 354900,
+      "price": 349000,
       "address": "24 Lincoln Ave",
       "city": "Baltimore",
       "state": "MD",
