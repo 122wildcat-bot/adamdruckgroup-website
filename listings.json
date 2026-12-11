@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "source": "On-market rows come from the Bright MLS export. Sold rows come from the team closed-sales importer.",
   "searchUrl": "https://adamdruck.sites.cbmoxi.com/search",
   "listings": [
@@ -105,7 +105,7 @@
     },
     {
       "mls": "PAYK2115346",
-      "status": "Active",
+      "status": "Pending",
       "price": 399900,
       "address": "7609 Lincoln Hwy",
       "city": "Abbottstown",
@@ -124,7 +124,7 @@
       "propertyType": "Residential",
       "soldPrice": null,
       "closeDate": null,
-      "pendingDate": null,
+      "pendingDate": "2026-12-08",
       "photoAllowed": true,
       "imageAlt": "Front of 7609 Lincoln Hwy, Abbottstown, PA"
     },
