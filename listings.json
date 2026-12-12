@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "source": "On-market rows come from the Bright MLS export. Sold rows come from the team closed-sales importer.",
   "searchUrl": "https://adamdruck.sites.cbmoxi.com/search",
   "listings": [
@@ -131,7 +131,7 @@
     {
       "mls": "PAYK2115120",
       "status": "Active",
-      "price": 495000,
+      "price": 470000,
       "address": "1120 Millcreek Rd",
       "city": "York",
       "state": "PA",
@@ -280,7 +280,7 @@
     },
     {
       "mls": "PAYK2113766",
-      "status": "Active",
+      "status": "Under Contract",
       "price": 429900,
       "address": "13925 Wolf Rd",
       "city": "Felton",
@@ -304,7 +304,7 @@
       "propertyType": "Residential",
       "soldPrice": null,
       "closeDate": null,
-      "pendingDate": null,
+      "pendingDate": "2026-12-11",
       "photoAllowed": true
     },
     {
