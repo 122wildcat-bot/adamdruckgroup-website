@@ -53,8 +53,38 @@ navToggle?.addEventListener('click', () => {
 const _yearEl = document.getElementById('year');
 if (_yearEl) _yearEl.textContent = new Date().getFullYear();
 
-// Contact form is handled natively by Netlify Forms via POST + redirect to /thank-you.html.
-// No JS submit handler needed.
+// Keep the browser's validated POST as the only delivery path.
+// Ignore quick repeat clicks or Enter while navigation is pending.
+document.querySelectorAll('form[action^="https://formsubmit.co/"]').forEach(form => {
+  const button = form.querySelector('button[type="submit"]');
+  const label = button?.textContent;
+  let timer = null;
+  function reset() {
+    if (timer === null) return;
+    clearTimeout(timer);
+    timer = null;
+    if (button) {
+      button.removeAttribute('aria-disabled');
+      button.textContent = label;
+    }
+  }
+
+  form.addEventListener('submit', event => {
+    if (event.defaultPrevented) return;
+    if (timer !== null) {
+      event.preventDefault();
+      return;
+    }
+    // Permit manual retries if navigation stalls. Never auto-resend.
+    timer = setTimeout(reset, 15000);
+    if (button) {
+      button.setAttribute('aria-disabled', 'true');
+      button.textContent = 'Sending…';
+    }
+    queueMicrotask(() => { if (event.defaultPrevented) reset(); });
+  });
+  window.addEventListener('pageshow', reset);
+});
 
 // Smooth-scroll for internal anchors (in case smooth behavior is off)
 document.querySelectorAll('a[href^="#"]').forEach(link => {
@@ -198,44 +228,6 @@ const io = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.1 });
 revealEls.forEach(el => io.observe(el));
-
-// ── CRM lead beacon ──────────────────────────────────────────────────────────
-// Every FormSubmit form also posts a copy of the lead to the ADG CRM, where it
-// becomes a contact + follow-up task automatically (POST /api/web-lead).
-// fetch({ keepalive }) lets the request finish while the form's own submission
-// navigates away to FormSubmit. Failures are silent by design — the email
-// submission remains the source of truth.
-(() => {
-  const CRM_LEAD_URL = 'https://adg-crm-production.up.railway.app/api/web-lead';
-  document.querySelectorAll('form[action*="formsubmit.co"]').forEach((form) => {
-    form.addEventListener('submit', () => {
-      try {
-        const payload = { page: location.pathname || '/' };
-        new FormData(form).forEach((value, key) => {
-          if (typeof value !== 'string') return;
-          if (key.startsWith('_') && key !== '_honey') return; // FormSubmit config fields
-          payload[key] = value;
-        });
-        // text/plain is CORS-safelisted: no preflight round-trip, so the
-        // request can't lose a race against the form's navigation to
-        // FormSubmit. sendBeacon is queued by the browser itself and
-        // survives the page unload; keepalive fetch is the fallback.
-        const body = JSON.stringify(payload);
-        const sent = navigator.sendBeacon
-          && navigator.sendBeacon(CRM_LEAD_URL, new Blob([body], { type: 'text/plain;charset=UTF-8' }));
-        if (!sent) {
-          fetch(CRM_LEAD_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-            body,
-            keepalive: true,
-            mode: 'cors',
-          }).catch(() => {});
-        }
-      } catch (e) { /* never block the real submit */ }
-    });
-  });
-})();
 
 // ==========================================================
 // Listings — one listings.json, split by status. No IDX feed.
