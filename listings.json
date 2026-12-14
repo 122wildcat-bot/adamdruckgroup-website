@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "source": "On-market rows come from the Bright MLS export. Sold rows come from the team closed-sales importer.",
   "searchUrl": "https://adamdruck.sites.cbmoxi.com/search",
   "listings": [
@@ -281,7 +281,7 @@
     {
       "mls": "PAYK2113992",
       "status": "Active",
-      "price": 277500,
+      "price": 276000,
       "address": "3912 Sheppard Dr",
       "city": "Dover",
       "state": "PA",
