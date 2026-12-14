@@ -12,7 +12,8 @@ older per-agent export alongside it can duplicate closings.
 PhotoURL is ignored. A front photo already saved for that MLS in
 listings.json is kept, on listing-side and buyer-side rows. Rows without a
 saved photo stay image null. Buyer-side rows without a photo keep
-photoAllowed false.
+photoAllowed false. New card files come from scripts/attach_card_photos.py,
+not from PhotoURL.
 
 TeamMember is the public credit on the card ("Sold by Trevor Stuck"). Names
 are the ones used on the site, not the longer MLS legal names. ListAgent,

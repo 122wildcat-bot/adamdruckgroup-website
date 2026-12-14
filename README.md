@@ -36,7 +36,7 @@ Remove a home by deleting its object. If it had photos, delete `images/listings/
 
 ### Add a card photo
 
-Active, Coming Soon, and Pending cards already have an `image` field. It is `null` until a photo is ready, and the card says "Photo coming soon." To fill one in:
+Active, Coming Soon, and Pending cards already have an `image` field. Leave it `null` only when no verified front exists. The card then says "Photo coming soon." To fill one in:
 
 1. Save a JPEG you can verify is that property as `images/listings/<mls-in-lowercase>/front.jpg`. About 1280 pixels on the long side, JPEG quality around 70.
 2. Set these two fields on that listing and leave every other field alone:
@@ -62,6 +62,24 @@ These eight listings now use a photo from Adam's own gallery. `01.jpg` is the fr
 | `PALA2095588` | Side entry of 478 Rear Wasp St, Marietta |
 
 13925 Wolf Rd already uses `images/listings/payk2113766/front.jpg` (the daytime front). Do not use the twilight front of that house. A sold row may use a saved front photo of that property. Leave `image` null when there is no usable photo.
+
+### Daily updates
+
+A daily update may add a row or change status, dates, and prices. Do not set `image` back to null when `images/listings/<mls-lowercase>/front.jpg` is already in the repo. Point `image` at that file.
+
+For a new row, or any listing-side row whose `image` is still null, save a front photo before opening the pull request:
+
+```bash
+python3 scripts/attach_card_photos.py
+```
+
+The script reads a Moxi listing page (`url` contains `/listing/`) and writes that page's lead property photo. It does not change price, status, dates, beds, baths, or square footage. Install Pillow first if needed: `python3 -m pip install pillow`.
+
+A photo on that listing's own Moxi page is a verified photo of the property. If there is no Moxi listing page, the Coldwell Banker Homes photo is verified when its image URL contains the MLS number. Save that file the same way. Do not put a remote image URL in `image`. Those links expire, and some CDNs block hotlinking.
+
+If the lead frame is twilight and a later frame is the daytime front, pass that frame before a file exists: `python3 scripts/attach_card_photos.py --index MLS=2`. The script will not replace a `front.jpg` that is already saved. 1120 Millcreek Rd is already saved from frame 2. 1456 Wheatfield Dr has only the dusk front, with the house number in the photo, so that frame stays.
+
+Leave `image` null only when no verified photo exists. An on-market card then says "Photo coming soon." A sold card shows the navy and white Adam Druck Group mark. Buyer-side rows stay `photoAllowed: false` unless a front photo was already saved for that MLS.
 
 ### Add an on-market listing
 
