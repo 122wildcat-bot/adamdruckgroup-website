@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "source": "On-market rows come from the Bright MLS export. Sold rows come from the team closed-sales importer.",
   "searchUrl": "https://adamdruck.sites.cbmoxi.com/search",
   "listings": [
@@ -256,7 +256,7 @@
     {
       "mls": "PAAD2026312",
       "status": "Active",
-      "price": 889500,
+      "price": 886000,
       "address": "1070 Fish and Game Rd",
       "city": "East Berlin",
       "state": "PA",
