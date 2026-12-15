@@ -27,6 +27,7 @@ buy_body = """
       are our own. Licensed across Pennsylvania, Maryland, and Delaware.
     </p>
     <div class="page-lead__cta">
+      <a href="/search.html" class="btn btn--ghost">Search ADG listings</a>
       <a href="https://adamdruck.sites.cbmoxi.com/search" target="_blank" rel="noopener" class="btn btn--primary">Search Homes</a>
       <a href="/#contact" class="btn btn--ghost">Start a Buyer Call</a>
     </div>
@@ -289,12 +290,13 @@ invest_body = """
       Local family with deep construction roots. Off-market flow. Real numbers.
     </p>
     <div class="page-lead__cta">
-      <a href="/#contact" class="btn btn--primary">Get on the Deal List</a>
+      <a href="/deal-list.html" class="btn btn--primary">Get on the Deal List</a>
       <a href="tel:+17174872579" class="btn btn--ghost">(717) 487-2579</a>
     </div>
   </div>
 </section>
 
+<!-- ADG editorial --><!-- ADG editorial -->
 <section class="section">
   <div class="section__inner">
     <div class="two-col">
@@ -414,6 +416,13 @@ communities_body = """
       doesn't show up in a listing photo.
     </p>
     <div class="page-lead__cta">
+      <a href="/communities/east-york.html" class="btn btn--ghost">17402</a>
+      <a href="/communities/york.html" class="btn btn--ghost">York</a>
+      <a href="/communities/hanover.html" class="btn btn--ghost">Hanover</a>
+      <a href="/communities/dallastown.html" class="btn btn--ghost">Dallastown</a>
+      <a href="/communities/red-lion.html" class="btn btn--ghost">Red Lion</a>
+      <a href="/communities/dillsburg.html" class="btn btn--ghost">Dillsburg</a>
+      <a href="/communities/harrisburg.html" class="btn btn--ghost">Harrisburg</a>
       <a href="https://adamdruck.sites.cbmoxi.com/search" target="_blank" rel="noopener" class="btn btn--primary">Search Homes</a>
       <a href="/#contact" class="btn btn--ghost">Tour a Neighborhood</a>
     </div>
