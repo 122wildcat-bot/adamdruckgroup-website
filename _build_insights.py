@@ -8,6 +8,9 @@ illustrations, not client data.
 """
 import os
 import importlib.util
+import re
+import html
+import subprocess
 
 spec = importlib.util.spec_from_file_location(
     "shell_mod", os.path.join(os.path.dirname(__file__), "_page-shell.py")
@@ -77,7 +80,7 @@ ARTICLES = [
         "slug": "seventy-percent-rule-reconsidered",
         "eyebrow": "Investor Guide",
         "title": 'The 70% Rule, Reconsidered: Flip Math for York&rsquo;s <span class="italic">Real Margins</span>',
-        "meta_title": "The 70% Rule, Reconsidered — Flip Math for York County | Adam Druck Group",
+        "meta_title": "The 70% Rule for York County Flips | Adam Druck Group",
         "dek": "The classic formula is a screening tool, not an underwrite. Here's where it breaks in Central Pennsylvania — and what we calculate instead.",
         "body": (
             P("Every flipping course teaches the same formula: pay no more than 70% of the after-repair value, minus rehab costs. It's a fine thirty-second screen. It is not an underwrite, and treating it like one is how first flips lose money in York County.")
@@ -140,7 +143,7 @@ ARTICLES = [
         "slug": "brrrr-york-county-walkthrough",
         "eyebrow": "Investor Case Study",
         "title": 'BRRRR in York County: A Real Deal, <span class="italic">From Acquisition to Refi</span>',
-        "meta_title": "BRRRR in York County — A Full Walk-Through | Adam Druck Group",
+        "meta_title": "BRRRR Walk-Through for York County | Adam Druck Group",
         "dek": "Buy, rehab, rent, refinance, repeat — walked through end to end with round, illustrative numbers and the honest failure points.",
         "body": (
             P("BRRRR — buy, rehab, rent, refinance, repeat — is how patient investors build a rental portfolio without feeding it fresh capital forever. York County is genuinely good terrain for it: entry prices low enough to buy below replacement cost, rents solid relative to purchase prices, and steady tenant demand. Here's the whole cycle with round, <em>illustrative</em> numbers.")
@@ -182,14 +185,54 @@ ARTICLES = [
 ]
 
 
+def plain_headline(title_html: str) -> str:
+    text = re.sub(r"<[^>]+>", "", title_html)
+    return html.unescape(text).strip()
+
+
+def git_dates(path: str):
+    """First-add and last-touch dates from this file's own git history. None if git can't say."""
+    root = os.path.dirname(__file__)
+
+    def run(args):
+        try:
+            out = subprocess.check_output(args, cwd=root, text=True, stderr=subprocess.DEVNULL).strip()
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            return ""
+        return out
+
+    added = run(["git", "log", "--diff-filter=A", "--format=%cs", "--", path])
+    modified = run(["git", "log", "-1", "--format=%cs", "--", path])
+    published = added.splitlines()[-1] if added else ""
+    return published or None, modified or None
+
+
 def main() -> None:
     os.makedirs(OUT_DIR, exist_ok=True)
     for a in ARTICLES:
+        canonical_slug = f"insights/{a['slug']}.html"
+        canonical = f"https://adamdruckgroup.com/{canonical_slug}"
+        headline = plain_headline(a["title"])
+        published, modified = git_dates(os.path.join("insights", f"{a['slug']}.html"))
+        posting = shell_mod.blog_posting_jsonld(
+            headline=headline,
+            canonical=canonical,
+            description=a["dek"],
+            date_published=published,
+            date_modified=modified,
+        )
         html = shell(
             title=a["meta_title"],
             description=a["dek"],
-            canonical_slug=f"insights/{a['slug']}.html",
+            canonical_slug=canonical_slug,
             body_html=article_body(a["eyebrow"], a["title"], a["dek"], a["body"]),
+            extra_head=posting,
+            og_type="article",
+            breadcrumbs=[
+                ("Home", "https://adamdruckgroup.com/"),
+                ("Insights", "https://adamdruckgroup.com/insights.html"),
+                (headline, canonical),
+            ],
         )
         out = os.path.join(OUT_DIR, f"{a['slug']}.html")
         with open(out, "w") as f:

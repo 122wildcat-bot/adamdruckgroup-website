@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reusable shell for sub-pages. Produces a consistent header + footer."""
+import json
 
 # ---------------------------------------------------------------------------
 # Site-wide JSON-LD schema. Injected in <head> on every page.
@@ -102,9 +103,63 @@ JSONLD_WEBSITE = """
 """
 
 
-def shell(title, description, canonical_slug, body_html, extra_head=""):
+def jsonld_script(data):
+    """Serialize a schema.org object as a JSON-LD script tag."""
+    return (
+        '<script type="application/ld+json">\n'
+        + json.dumps(data, indent=2, ensure_ascii=False)
+        + "\n</script>\n"
+    )
+
+
+def breadcrumb_jsonld(crumbs):
+    """crumbs is a list of (name, absolute url), home first."""
+    return jsonld_script({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": index,
+                "name": name,
+                "item": url,
+            }
+            for index, (name, url) in enumerate(crumbs, start=1)
+        ],
+    })
+
+
+def blog_posting_jsonld(headline, canonical, description=None, date_published=None, date_modified=None):
+    """BlogPosting built from the article's own headline. Dates are omitted when unknown."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": headline,
+        "author": {
+            "@type": "Person",
+            "name": "Adam Druck",
+            "@id": "https://adamdruckgroup.com/team/adam-druck.html#person",
+        },
+        "publisher": {"@id": "https://adamdruckgroup.com/#organization"},
+        "mainEntityOfPage": canonical,
+        "image": "https://adamdruckgroup.com/images/hero/york-hero.jpg",
+        "inLanguage": "en-US",
+    }
+    if description:
+        data["description"] = description
+    if date_published:
+        data["datePublished"] = date_published
+    if date_modified:
+        data["dateModified"] = date_modified
+    return jsonld_script(data)
+
+
+def shell(title, description, canonical_slug, body_html, extra_head="", *, robots=None, breadcrumbs=None, og_type="website"):
     canonical_url = f"https://adamdruckgroup.com/{canonical_slug}"
     og_image = "https://adamdruckgroup.com/images/hero/york-hero.jpg"
+    # york-hero.jpg is 2560×1707. Do not advertise it as 1200×630.
+    robots_content = robots or "index, follow, max-image-preview:large"
+    breadcrumb_block = breadcrumb_jsonld(breadcrumbs) if breadcrumbs else ""
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -115,7 +170,7 @@ def shell(title, description, canonical_slug, body_html, extra_head=""):
 <meta name="description" content="{description}" />
 <meta name="theme-color" content="#012169" />
 <meta name="author" content="Adam Druck Group" />
-<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="robots" content="{robots_content}" />
 <meta name="google-site-verification" content="1WGCk5WyM1KNoxqdy_fbgdbiVcqvBEbPIqIQ0wHMTqg" />
 
 <!-- Canonical -->
@@ -124,11 +179,11 @@ def shell(title, description, canonical_slug, body_html, extra_head=""):
 <!-- Open Graph -->
 <meta property="og:title" content="{title}" />
 <meta property="og:description" content="{description}" />
-<meta property="og:type" content="website" />
+<meta property="og:type" content="{og_type}" />
 <meta property="og:url" content="{canonical_url}" />
 <meta property="og:image" content="{og_image}" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image:width" content="2560" />
+<meta property="og:image:height" content="1707" />
 <meta property="og:site_name" content="Adam Druck Group" />
 <meta property="og:locale" content="en_US" />
 
@@ -149,6 +204,7 @@ def shell(title, description, canonical_slug, body_html, extra_head=""):
 <!-- Structured data (site-wide organization + website) -->
 {JSONLD_ORGANIZATION}
 {JSONLD_WEBSITE}
+{breadcrumb_block}
 {extra_head}
 </head>
 <body class="subpage">

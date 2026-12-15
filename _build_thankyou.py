@@ -28,6 +28,7 @@ html = shell(
     description='Thanks for reaching out. Adam will be in touch within one business day.',
     canonical_slug='thank-you.html',
     body_html=body,
+    robots='noindex, follow',
 )
 
 out_path = os.path.join(os.path.dirname(__file__), 'thank-you.html')

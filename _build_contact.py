@@ -249,8 +249,12 @@ body = f"""
 """
 
 html = shell(
-    title="Contact Adam Druck & the Adam Druck Group | Coldwell Banker Realty",
+    title="Contact Adam Druck Group | Coldwell Banker, York PA",
     description="Reach Adam Druck or any agent on the Adam Druck Group team directly. Licensed across Pennsylvania, Maryland, and Delaware at Coldwell Banker Realty.",
+    breadcrumbs=[
+        ("Home", "https://adamdruckgroup.com/"),
+        ("Contact", "https://adamdruckgroup.com/contact.html"),
+    ],
     canonical_slug="contact.html",
     body_html=body,
 )

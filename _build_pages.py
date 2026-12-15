@@ -463,7 +463,7 @@ communities_body = """
           <div class="hood__label"><h3>East Berlin &amp; Wrightsville</h3><p>River · Character</p></div>
         </div>
         <div class="hood">
-          <img src="images/communities/harrisburg.jpg" alt="Pennsylvania State Capitol in Harrisburg" loading="lazy" />
+          <picture><source srcset="images/communities/harrisburg.webp" type="image/webp" /><img src="images/communities/harrisburg.jpg" alt="Pennsylvania State Capitol in Harrisburg" loading="lazy" /></picture>
           <div class="hood__label"><h3>Harrisburg Metro</h3><p>Capital Region</p></div>
         </div>
       </div>
@@ -481,11 +481,11 @@ communities_body = """
           <div class="hood__label"><h3>Bel Air &amp; Northern MD</h3><p>Family · Schools</p></div>
         </div>
         <div class="hood">
-          <img src="images/communities/delaware.jpg" alt="Historic Elkton-area streetscape" loading="lazy" />
+          <picture><source srcset="images/communities/delaware.webp" type="image/webp" /><img src="images/communities/delaware.jpg" alt="Historic Elkton-area streetscape" loading="lazy" /></picture>
           <div class="hood__label"><h3>Elkton &middot; Cecil County</h3><p>Value · Commuter Bridge</p></div>
         </div>
         <div class="hood">
-          <img src="images/communities/delaware.jpg" alt="Historic New Castle, Delaware" loading="lazy" />
+          <picture><source srcset="images/communities/delaware.webp" type="image/webp" /><img src="images/communities/delaware.jpg" alt="Historic New Castle, Delaware" loading="lazy" /></picture>
           <div class="hood__label"><h3>Northern Delaware</h3><p>Licensed &amp; Active</p></div>
         </div>
       </div>
@@ -776,17 +776,23 @@ home_value_body = """
 """
 
 pages = [
-    ('home-value.html',  "What's My Home Worth? Free Local Valuation | Adam Druck Group", 'A real local home valuation for York County, PA — actual comparable sales, not an algorithm. Complimentary from the Adam Druck Group at Coldwell Banker Realty.', 'home-value.html',  home_value_body),
-    ('buy.html',         'Buy a Home in York County, PA | Adam Druck Group',           'Expert buyer representation across York County, PA and tri-state MD/DE. First-time buyers, luxury, relocation, and new construction.', 'buy.html',         buy_body),
-    ('sell.html',        'Sell Your Home in York County | Adam Druck Group',           'Top-tier listing marketing and pricing strategy from the Adam Druck Group at Coldwell Banker Realty. Get a complimentary home valuation.', 'sell.html',        sell_body),
-    ('invest.html',      'Real Estate Investment Services | Adam Druck Group',         'York County investor specialist: flips, BRRRR, buy-and-hold, and 1031 strategy. Off-market deal flow, underwriting, and contractor network.', 'invest.html',      invest_body),
-    ('communities.html', 'Communities We Serve: PA, MD & DE | Adam Druck Group',       'York County communities and tri-state neighborhoods — Spring Garden, Dover, Dallastown, Aberdeen, Bel Air, and more.',               'communities.html', communities_body),
-    ('insights.html',    'Market Insights & Reports | Adam Druck Group',               'York County market reports, investor playbooks, and buyer/seller guides from the Adam Druck Group at Coldwell Banker Realty.',       'insights.html',    insights_body),
-    ('about.html',       'About Adam Druck & the Adam Druck Group | Coldwell Banker',  'Deep family roots across York County. 500+ transactions. Licensed in PA, MD, DE. Meet Adam Druck and the Adam Druck Group team.',    'about.html',       about_body),
+    ('home-value.html',  "What's My Home Worth in York, PA | Adam Druck Group",        'A real local home valuation for York County, PA — actual comparable sales, not an algorithm. Complimentary from the Adam Druck Group at Coldwell Banker Realty.', 'home-value.html',  home_value_body, 'Home Value'),
+    ('buy.html',         'Buy a Home in York County, PA | Adam Druck Group',           'Expert buyer representation across York County, PA and tri-state MD/DE. First-time buyers, luxury, relocation, and new construction.', 'buy.html',         buy_body, 'Buy'),
+    ('sell.html',        'Sell Your Home in York, PA | Adam Druck Group',              'Top-tier listing marketing and pricing strategy from the Adam Druck Group at Coldwell Banker Realty. Get a complimentary home valuation.', 'sell.html',        sell_body, 'Sell'),
+    ('invest.html',      'Real Estate Investment Services | Adam Druck Group',         'York County investor specialist: flips, BRRRR, buy-and-hold, and 1031 strategy. Off-market deal flow, underwriting, and contractor network.', 'invest.html',      invest_body, 'Invest'),
+    ('communities.html', 'Communities We Serve: PA, MD & DE | Adam Druck Group',       'York County communities and tri-state neighborhoods — Spring Garden, Dover, Dallastown, Aberdeen, Bel Air, and more.',               'communities.html', communities_body, 'Communities'),
+    ('insights.html',    'Market Insights & Reports | Adam Druck Group',               'York County market reports, investor playbooks, and buyer/seller guides from the Adam Druck Group at Coldwell Banker Realty.',       'insights.html',    insights_body, 'Insights'),
+    ('about.html',       'About Adam Druck & the Adam Druck Group | Coldwell Banker',  'Deep family roots across York County. 500+ transactions. Licensed in PA, MD, DE. Meet Adam Druck and the Adam Druck Group team.',    'about.html',       about_body, 'About'),
 ]
 
-for slug, title, desc, canonical, body in pages:
-    html = shell(title, desc, canonical, body)
+for slug, title, desc, canonical, body, crumb in pages:
+    html = shell(
+        title, desc, canonical, body,
+        breadcrumbs=[
+            ("Home", "https://adamdruckgroup.com/"),
+            (crumb, f"https://adamdruckgroup.com/{canonical}"),
+        ],
+    )
     with open(os.path.join(OUT, slug), 'w') as f:
         f.write(html)
     print(f'✓ {slug} ({len(html):,} bytes)')

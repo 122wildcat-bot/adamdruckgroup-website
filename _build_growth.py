@@ -63,11 +63,18 @@ def build(slug, title, intro, kind, extra=''):
     head = '<link rel="stylesheet" href="/growth.css">'
     if kind=='property':
         head+='<script defer src="/qr.js"></script>'
-    html=shell(title+' | Adam Druck Group',intro,slug,body,head)
+    page_title = title + ' | Adam Druck Group'
+    html=shell(
+        page_title, intro, slug, body, head,
+        breadcrumbs=[
+            ("Home", "https://adamdruckgroup.com/"),
+            (title, "https://adamdruckgroup.com/" + slug),
+        ],
+    )
     (ROOT/slug).write_text(html,encoding='utf8')
 
 if __name__=='__main__':
     build('search.html','Search ADG listings','Filter our team inventory. For other homes, use the full market search.','search',filters)
-    build('property.html','Property details','Explore an ADG listing or ask the team a question.','property')
+    build('property.html','Property details','Explore an Adam Druck Group listing at Coldwell Banker Realty, or ask the team a question about the property.','property')
     build('deal-list.html','Investor Deal List','Tell us what you want to buy. A team member will review your criteria before setting up alerts.','investors',
           '<p>Include your preferred locations, budget, property type, renovation tolerance, financing and investment strategy below.</p>')

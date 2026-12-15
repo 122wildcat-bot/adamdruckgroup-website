@@ -87,7 +87,8 @@ YORK = {
     "slug": "york",
     "town": "York, PA",
     "eyebrow": "Community Guide",
-    "meta_title": "Living in York, PA — The White Rose City | Adam Druck Group",
+    "meta_title": "York, PA Real Estate &amp; Homes for Sale | Adam Druck Group",
+    "meta_description": "The First Capital of the United States and the White Rose City: six school districts and a dozen neighborhoods under one name.",
     "dek": "The First Capital of the United States, the White Rose City, the market where six school districts and a dozen distinct neighborhoods all get called by one name. Here&rsquo;s how to actually read it.",
     "sections": [
         ("What it feels like to live here",
@@ -145,7 +146,8 @@ DALLASTOWN = {
     "slug": "dallastown",
     "town": "Dallastown, PA",
     "eyebrow": "Community Guide",
-    "meta_title": "Living in Dallastown, PA — Borough, Schools &amp; Commute | Adam Druck Group",
+    "meta_title": "Dallastown, PA Real Estate &amp; Schools | Adam Druck Group",
+    "meta_description": "A walkable borough with brick sidewalks, a top-ranked school district beyond the borough line, and a reliable I-83 commute.",
     "dek": "A walkable borough with brick sidewalks, a top-ranked school district that stretches well beyond the borough line, and one of the most reliable I-83 commutes in the county.",
     "sections": [
         ("What it feels like to live here",
@@ -201,7 +203,7 @@ RED_LION = {
     "slug": "red-lion",
     "town": "Red Lion, PA",
     "eyebrow": "Community Guide",
-    "meta_title": "Living in Red Lion, PA — Cigar Town, Rowhouses &amp; Real Value | Adam Druck Group",
+    "meta_title": "Red Lion, PA Real Estate &amp; Homes | Adam Druck Group",
     "dek": "Named for a tavern, built on cigars and furniture, and still one of the best character-per-dollar boroughs in York County.",
     "sections": [
         ("What it feels like to live here",
@@ -258,7 +260,7 @@ HANOVER = {
     "slug": "hanover",
     "town": "Hanover, PA",
     "eyebrow": "Community Guide",
-    "meta_title": "Living in Hanover, PA — Snack Food Capital &amp; Historic Downtown | Adam Druck Group",
+    "meta_title": "Hanover, PA Real Estate &amp; Downtown | Adam Druck Group",
     "dek": "The Snack Food Capital of the World, the site of the first Civil War battle on Northern soil, and one of the largest walkable historic downtowns in the region.",
     "sections": [
         ("What it feels like to live here",
@@ -314,7 +316,8 @@ DILLSBURG = {
     "slug": "dillsburg",
     "town": "Dillsburg, PA",
     "eyebrow": "Community Guide",
-    "meta_title": "Living in Dillsburg, PA — Northern York, Pickle Drop &amp; Harrisburg Commute | Adam Druck Group",
+    "meta_title": "Dillsburg, PA Real Estate &amp; Commute | Adam Druck Group",
+    "meta_description": "A small borough at the base of South Mountain, with an offbeat New Year's tradition and a Harrisburg commute.",
     "dek": "A small borough at the base of South Mountain with a famously offbeat New Year&rsquo;s tradition, top-tier commute access to Harrisburg, and one of the county&rsquo;s quieter housing markets.",
     "sections": [
         ("What it feels like to live here",
@@ -369,7 +372,8 @@ HARRISBURG = {
     "slug": "harrisburg",
     "town": "Harrisburg, PA",
     "eyebrow": "Community Guide",
-    "meta_title": "Living in Harrisburg, PA — State Capital, River Cities &amp; Suburbs | Adam Druck Group",
+    "meta_title": "Harrisburg, PA Real Estate | Adam Druck Group",
+    "meta_description": "Pennsylvania's capital city, a Susquehanna riverfront, and suburbs from historic rowhouses to the East Shore and West Shore.",
     "dek": "Pennsylvania&rsquo;s capital city, a Susquehanna riverfront, and a metro that runs from historic rowhouse neighborhoods to some of the most sought-after school districts on the East Shore and West Shore.",
     "sections": [
         ("What it feels like to live here",
@@ -452,11 +456,19 @@ def main() -> None:
             faqs=c["faqs"],
             related=c["related"],
         )
+        description = c.get("meta_description") or c["dek"].replace("&rsquo;", "'").replace("&ldquo;", '"').replace("&rdquo;", '"')
+        canonical_slug = f"communities/{c['slug']}.html"
+        town_name = c["town"].replace("&amp;", "&")
         html = shell(
             title=c["meta_title"],
-            description=c["dek"].replace("&rsquo;", "'").replace("&ldquo;", '"').replace("&rdquo;", '"'),
-            canonical_slug=f"communities/{c['slug']}.html",
+            description=description,
+            canonical_slug=canonical_slug,
             body_html=body_html,
+            breadcrumbs=[
+                ("Home", "https://adamdruckgroup.com/"),
+                ("Communities", "https://adamdruckgroup.com/communities.html"),
+                (town_name, f"https://adamdruckgroup.com/{canonical_slug}"),
+            ],
         )
         out = os.path.join(OUT_DIR, f"{c['slug']}.html")
         with open(out, "w") as f:

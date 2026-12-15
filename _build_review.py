@@ -74,9 +74,15 @@ BODY = """
 """
 
 TITLE = "Leave a Review | Adam Druck Group"
-DESC = "Share your experience with the Adam Druck Group. Leave a review on Google, Zillow, Realtor.com, Homes.com, or Facebook — it takes about a minute and helps the next York County buyer or seller."
+DESC = "Share your experience with the Adam Druck Group on Google, Zillow, Realtor.com, Homes.com, or Facebook. It takes about a minute."
 
-html = shell(TITLE, DESC, "review.html", BODY)
+html = shell(
+    TITLE, DESC, "review.html", BODY,
+    breadcrumbs=[
+        ("Home", "https://adamdruckgroup.com/"),
+        ("Leave a Review", "https://adamdruckgroup.com/review.html"),
+    ],
+)
 with open(os.path.join(HERE, "review.html"), "w", encoding="utf-8") as f:
     f.write(html)
 print(f"\u2713 review.html ({len(html)} bytes)")
