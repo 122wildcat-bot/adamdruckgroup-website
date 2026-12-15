@@ -7,4 +7,48 @@ Disallow: /_build_contact.py
 Disallow: /_build_thankyou.py
 Disallow: /_page-shell.py
 
+# AI search and retrieval crawlers.
+# A named user-agent group replaces the * group for that crawler, so the
+# Disallow lines are repeated. This does not change what those crawlers may
+# fetch: the * group already allows the rest of the site.
+#
+# Training crawlers are intentionally not named. GPTBot, ClaudeBot,
+# Google-Extended, CCBot, and the others stay on the * group, which allows
+# them. Whether to block training is Adam's decision.
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /_build_pages.py
+Disallow: /_build_contact.py
+Disallow: /_build_thankyou.py
+Disallow: /_page-shell.py
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /_build_pages.py
+Disallow: /_build_contact.py
+Disallow: /_build_thankyou.py
+Disallow: /_page-shell.py
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /_build_pages.py
+Disallow: /_build_contact.py
+Disallow: /_build_thankyou.py
+Disallow: /_page-shell.py
+
+User-agent: Bingbot
+Allow: /
+Disallow: /_build_pages.py
+Disallow: /_build_contact.py
+Disallow: /_build_thankyou.py
+Disallow: /_page-shell.py
+
+User-agent: Googlebot
+Allow: /
+Disallow: /_build_pages.py
+Disallow: /_build_contact.py
+Disallow: /_build_thankyou.py
+Disallow: /_page-shell.py
+
 Sitemap: https://adamdruckgroup.com/sitemap.xml

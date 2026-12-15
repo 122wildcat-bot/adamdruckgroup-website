@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """Generates individual agent bio pages + /team hub for Adam Druck Group."""
+import importlib.util
 import os
 from pathlib import Path
 
 SITE_ROOT = Path(__file__).parent
 TEAM_DIR = SITE_ROOT / "team"
 TEAM_DIR.mkdir(exist_ok=True)
+
+_shell_spec = importlib.util.spec_from_file_location("shell_mod", SITE_ROOT / "_page-shell.py")
+_shell_mod = importlib.util.module_from_spec(_shell_spec)
+_shell_spec.loader.exec_module(_shell_mod)
+breadcrumb_jsonld = _shell_mod.breadcrumb_jsonld
 
 # GSC verification tag (same as rest of site)
 GSC_TAG = '<meta name="google-site-verification" content="1WGCk5WyM1KNoxqdy_fbgdbiVcqvBEbPIqIQ0wHMTqg" />'
@@ -227,8 +233,12 @@ def agent_page(agent):
     slug = agent["slug"]
     name = f"{agent['first']} {agent['last']}"
     url = f"{BASE_URL}/team/{slug}.html"
-    page_title = f"{name} — {agent['role']} | Adam Druck Group"
-    meta_desc = agent["bio_short"] + f" Contact {name} at the Adam Druck Group at Coldwell Banker Realty in York, PA."
+    if slug == "amanda-eisenhart":
+        page_title = "Amanda Eisenhart, Global Luxury Agent | Adam Druck Group"
+    else:
+        page_title = f"{name} — {agent['role']} | Adam Druck Group"
+    # bio_short is already the on-page lede. The old contact sentence pushed descriptions past 160 characters.
+    meta_desc = agent["bio_short"]
 
     # Contact list
     contact_items = []
@@ -254,11 +264,35 @@ def agent_page(agent):
     # Specialties
     spec_html = "\n          ".join(f"<li>{s}</li>" for s in agent["specialties"])
 
-    # Person JSON-LD
+    # Person JSON-LD. Adam is both a Person and a RealEstateAgent so article
+    # author @ids and the profile page describe the same entity.
+    agent_type = '"RealEstateAgent"'
+    adam_extra = ""
+    if slug == "adam-druck":
+        agent_type = '["Person", "RealEstateAgent"]'
+        adam_extra = ''',
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "credentialCategory": "license",
+    "recognizedBy": {
+      "@type": "Organization",
+      "name": "Pennsylvania Real Estate Commission"
+    },
+    "identifier": "RS353456"
+  },
+  "sameAs": [
+    "https://www.zillow.com/profile/adruck6",
+    "https://www.realtor.com/realestateagents/62294176ff484fb0381df987",
+    "https://www.homes.com/real-estate-agents/adam-druck/l2j0s8e/",
+    "https://www.facebook.com/AdamDruckRealtor/",
+    "https://www.instagram.com/adam_druck_realtor/",
+    "https://www.linkedin.com/in/adam-druck-8637a41b5/",
+    "https://www.coldwellbankerhomes.com/pa/york/team/adam-druck-team/tid_4202/"
+  ]'''
     person_ld = f'''
 {{
   "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
+  "@type": {agent_type},
   "@id": "{url}#person",
   "name": "{name}",
   "jobTitle": "{agent['title']}",
@@ -289,8 +323,13 @@ def agent_page(agent):
   "areaServed": [
     {"@type": "AdministrativeArea", "name": "York County, PA"},
     {"@type": "AdministrativeArea", "name": "South Central Pennsylvania"}
-  ]
-}'''
+  ]''' + adam_extra + "\n}"
+
+    crumbs = breadcrumb_jsonld([
+        ("Home", f"{BASE_URL}/"),
+        ("Team", f"{BASE_URL}/team/"),
+        (name, url),
+    ])
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -328,7 +367,7 @@ def agent_page(agent):
 <script type="application/ld+json">
 {person_ld}
 </script>
-
+{crumbs}
 <script data-goatcounter="https://adamdruckgroup.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -430,7 +469,11 @@ def hub_page():
     cards_html = "\n".join(cards)
     url = f"{BASE_URL}/team/"
     title = "Meet the Team | Adam Druck Group at Coldwell Banker Realty"
-    desc = "Six specialists. One standard of service. Meet the agents of the Adam Druck Group — a top-producing real estate team serving York County, Pennsylvania and the surrounding tri-state region."
+    desc = "Six specialists. One standard of service. Meet the Adam Druck Group, a real estate team at Coldwell Banker Realty in York County, PA."
+    crumbs = breadcrumb_jsonld([
+        ("Home", f"{BASE_URL}/"),
+        ("Team", f"{BASE_URL}/team/"),
+    ])
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -451,6 +494,8 @@ def hub_page():
 <meta property="og:type" content="website" />
 <meta property="og:url" content="{url}" />
 <meta property="og:image" content="{BASE_URL}/images/hero/york-hero.jpg" />
+<meta property="og:image:width" content="2560" />
+<meta property="og:image:height" content="1707" />
 <meta property="og:site_name" content="Adam Druck Group" />
 <meta property="og:locale" content="en_US" />
 
@@ -464,7 +509,7 @@ def hub_page():
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/styles.css" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
+{crumbs}
 <script data-goatcounter="https://adamdruckgroup.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </head>
