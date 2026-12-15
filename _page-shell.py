@@ -105,6 +105,34 @@ JSONLD_WEBSITE = """
 """
 
 
+# Housing special ad category: PageView and Lead only. No advanced matching
+# and no form values. The loader also skips URLs that carry a private token
+# or a client property address.
+META_PIXEL = r"""<!-- Meta Pixel -->
+<script>
+(function () {
+  var id = "332722294813343";
+  var path = location.pathname || "";
+  if (path === "/myhome.html" || path.indexOf("/cma/") === 0) return;
+  var blocked = false;
+  try {
+    var denied = /^(email|e-mail|phone|tel|name|firstname|lastname|address|street|message|token|t)$/i;
+    new URLSearchParams(location.search).forEach(function (value, key) {
+      if (denied.test(key)) blocked = true;
+    });
+  } catch (err) {}
+  if (blocked) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("set", "autoConfig", false, id);
+  fbq("init", id);
+  fbq("track", "PageView");
+  if (/\/thank-you\.html$/.test(path)) fbq("track", "Lead");
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" referrerpolicy="no-referrer" src="https://www.facebook.com/tr?id=332722294813343&amp;ev=PageView&amp;noscript=1" /></noscript>
+"""
+
+
 def jsonld_script(data):
     """Serialize a schema.org object as a JSON-LD script tag."""
     return (
@@ -234,6 +262,7 @@ def shell(title, description, canonical_slug, body_html, extra_head="", *, robot
 {JSONLD_WEBSITE}
 {breadcrumb_block}
 {extra_head}
+{META_PIXEL}
 </head>
 <body class="subpage">
 
@@ -329,7 +358,7 @@ def shell(title, description, canonical_slug, body_html, extra_head="", *, robot
   </div>
 
   <div class="footer__legal">
-    <p>© <span id="year"></span> Adam Druck Group. All rights reserved.</p>
+    <p>© <span id="year"></span> Adam Druck Group. All rights reserved. <a href="/privacy.html">Privacy</a></p>
     <p>
       Adam Druck is a licensed real estate agent affiliated with Coldwell Banker Realty.
       Coldwell Banker Realty fully supports the principles of the Fair Housing Act and the

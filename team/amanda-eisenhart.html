@@ -94,6 +94,29 @@
   ]
 }
 </script>
+<!-- Meta Pixel -->
+<script>
+(function () {
+  var id = "332722294813343";
+  var path = location.pathname || "";
+  if (path === "/myhome.html" || path.indexOf("/cma/") === 0) return;
+  var blocked = false;
+  try {
+    var denied = /^(email|e-mail|phone|tel|name|firstname|lastname|address|street|message|token|t)$/i;
+    new URLSearchParams(location.search).forEach(function (value, key) {
+      if (denied.test(key)) blocked = true;
+    });
+  } catch (err) {}
+  if (blocked) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("set", "autoConfig", false, id);
+  fbq("init", id);
+  fbq("track", "PageView");
+  if (/\/thank-you\.html$/.test(path)) fbq("track", "Lead");
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" referrerpolicy="no-referrer" src="https://www.facebook.com/tr?id=332722294813343&amp;ev=PageView&amp;noscript=1" /></noscript>
+
 </head>
 <body>
 
@@ -217,7 +240,7 @@
       <a href="/contact.html">Contact</a>
     </div>
     <p class="footer__legal">
-      © 2026 Adam Druck Group. All rights reserved. Each office is independently owned and operated. Equal Housing Opportunity.
+      © 2026 Adam Druck Group. All rights reserved. Each office is independently owned and operated. Equal Housing Opportunity. <a href="/privacy.html">Privacy</a>
     </p>
   </div>
 </footer>

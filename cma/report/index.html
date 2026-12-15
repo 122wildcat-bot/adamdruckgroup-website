@@ -1,5 +1,28 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Interactive CMA · Adam Druck Group</title><link rel="icon" href="/favicon.svg"><style>html,body{margin:0;height:100%;background:#fbfaf7;color:#012169;font-family:system-ui,sans-serif}iframe{border:0;width:100%;height:100%;display:block}#status{padding:24px;max-width:700px;margin:auto}a{color:#012169}</style></head><body><div id="status"><h1>Adam Druck Group</h1><p>Opening your interactive CMA…</p><noscript>Enable JavaScript to view this interactive report.</noscript></div><script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Interactive CMA · Adam Druck Group</title><link rel="icon" href="/favicon.svg"><style>html,body{margin:0;height:100%;background:#fbfaf7;color:#012169;font-family:system-ui,sans-serif}iframe{border:0;width:100%;height:100%;display:block}#status{padding:24px;max-width:700px;margin:auto}a{color:#012169}</style><!-- Meta Pixel -->
+<script>
+(function () {
+  var id = "332722294813343";
+  var path = location.pathname || "";
+  if (path === "/myhome.html" || path.indexOf("/cma/") === 0) return;
+  var blocked = false;
+  try {
+    var denied = /^(email|e-mail|phone|tel|name|firstname|lastname|address|street|message|token|t)$/i;
+    new URLSearchParams(location.search).forEach(function (value, key) {
+      if (denied.test(key)) blocked = true;
+    });
+  } catch (err) {}
+  if (blocked) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("set", "autoConfig", false, id);
+  fbq("init", id);
+  fbq("track", "PageView");
+  if (/\/thank-you\.html$/.test(path)) fbq("track", "Lead");
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" referrerpolicy="no-referrer" src="https://www.facebook.com/tr?id=332722294813343&amp;ev=PageView&amp;noscript=1" /></noscript>
+
+</head><body><div id="status"><h1>Adam Druck Group</h1><p>Opening your interactive CMA…</p><noscript>Enable JavaScript to view this interactive report.</noscript></div><script>
 (() => {
  const match=location.hash.match(/^#([a-z0-9-]{1,120})\/([0-9a-f-]{36})\/([0-9a-f]{64})$/);
  const status=document.getElementById('status');

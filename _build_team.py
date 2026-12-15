@@ -12,6 +12,7 @@ _shell_spec = importlib.util.spec_from_file_location("shell_mod", SITE_ROOT / "_
 _shell_mod = importlib.util.module_from_spec(_shell_spec)
 _shell_spec.loader.exec_module(_shell_mod)
 breadcrumb_jsonld = _shell_mod.breadcrumb_jsonld
+META_PIXEL = _shell_mod.META_PIXEL
 
 # GSC verification tag (same as rest of site)
 GSC_TAG = '<meta name="google-site-verification" content="1WGCk5WyM1KNoxqdy_fbgdbiVcqvBEbPIqIQ0wHMTqg" />'
@@ -223,7 +224,7 @@ def footer_html():
       <a href="/contact.html">Contact</a>
     </div>
     <p class="footer__legal">
-      © 2026 Adam Druck Group. All rights reserved. Each office is independently owned and operated. Equal Housing Opportunity.
+      © 2026 Adam Druck Group. All rights reserved. Each office is independently owned and operated. Equal Housing Opportunity. <a href="/privacy.html">Privacy</a>
     </p>
   </div>
 </footer>"""
@@ -368,6 +369,7 @@ def agent_page(agent):
 {person_ld}
 </script>
 {crumbs}
+{META_PIXEL}
 <script data-goatcounter="https://adamdruckgroup.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -510,6 +512,7 @@ def hub_page():
 <link rel="stylesheet" href="/styles.css" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 {crumbs}
+{META_PIXEL}
 <script data-goatcounter="https://adamdruckgroup.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </head>
