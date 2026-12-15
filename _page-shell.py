@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Reusable shell for sub-pages. Produces a consistent header + footer."""
+import html as html_lib
 import json
+import re
 
 # ---------------------------------------------------------------------------
 # Site-wide JSON-LD schema. Injected in <head> on every page.
@@ -110,6 +112,32 @@ def jsonld_script(data):
         + json.dumps(data, indent=2, ensure_ascii=False)
         + "\n</script>\n"
     )
+
+
+def plain_text(value):
+    """Visible text of a fragment, for JSON-LD that must match the page."""
+    text = re.sub(r"<[^>]+>", "", value or "")
+    return re.sub(r"\s+", " ", html_lib.unescape(text)).strip()
+
+
+def faq_jsonld(pairs):
+    """FAQPage for questions and answers that are rendered on the page."""
+    entities = []
+    for question, answer in pairs:
+        q = plain_text(question)
+        a = plain_text(answer)
+        if not q or not a:
+            continue
+        entities.append({
+            "@type": "Question",
+            "name": q,
+            "acceptedAnswer": {"@type": "Answer", "text": a},
+        })
+    return jsonld_script({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": entities,
+    })
 
 
 def breadcrumb_jsonld(crumbs):
