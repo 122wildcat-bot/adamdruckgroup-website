@@ -8,6 +8,7 @@ spec = importlib.util.spec_from_file_location("shell_mod", os.path.join(os.path.
 shell_mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(shell_mod)
 shell = shell_mod.shell
+import _build_local_intent as local_intent
 
 OUT = os.path.dirname(__file__)
 
@@ -19,7 +20,7 @@ buy_body = """
   <div class="page-lead__inner">
     <p class="eyebrow page-lead__eyebrow">For Buyers</p>
     <h1 class="page-lead__title">
-      The right home. <span class="italic">The right terms.</span>
+      Buy a home in <span class="italic">York, PA.</span>
     </h1>
     <p class="page-lead__lede">
       From first-home buyers navigating PHFA programs to discerning clients seeking
@@ -136,7 +137,7 @@ buy_body = """
     </div>
   </div>
 </section>
-"""
+""" + local_intent.BUY_SECTION
 
 # ======================================================================
 # SELL
@@ -146,7 +147,7 @@ sell_body = """
   <div class="page-lead__inner">
     <p class="eyebrow page-lead__eyebrow">For Sellers</p>
     <h1 class="page-lead__title">
-      Sell for more. <span class="italic">Sell with confidence.</span>
+      Sell your home in <span class="italic">York, PA.</span>
     </h1>
     <p class="page-lead__lede">
       Coldwell Banker Realty's global reach paired with our York County roots.
@@ -272,7 +273,7 @@ sell_body = """
     </div>
   </div>
 </section>
-"""
+""" + local_intent.SELL_SECTION
 
 # ======================================================================
 # INVEST
@@ -416,6 +417,7 @@ communities_body = """
       doesn't show up in a listing photo.
     </p>
     <div class="page-lead__cta">
+      <a href="/homes-for-sale-york-pa.html" class="btn btn--ghost">Homes for sale</a>
       <a href="/communities/east-york.html" class="btn btn--ghost">17402</a>
       <a href="/communities/york.html" class="btn btn--ghost">York</a>
       <a href="/communities/hanover.html" class="btn btn--ghost">Hanover</a>
@@ -615,6 +617,17 @@ about_body = """
       Pennsylvania, Maryland, and Delaware. One commitment: do right by every
       client, every time.
     </p>
+    <p class="page-lead__lede">
+      Adam Druck is a York, PA real estate agent and REALTOR® with the Adam Druck Group
+      at Coldwell Banker Realty. He grew up in York County and works with buyers and
+      sellers across Pennsylvania, Maryland, and Delaware.
+    </p>
+    <div class="page-lead__cta">
+      <a href="/homes-for-sale-york-pa.html" class="btn btn--ghost">Homes for sale</a>
+      <a href="/buy.html" class="btn btn--ghost">Buy</a>
+      <a href="/sell.html" class="btn btn--ghost">Sell</a>
+      <a href="/contact.html" class="btn btn--primary">Contact Adam</a>
+    </div>
   </div>
 </section>
 
@@ -712,6 +725,7 @@ home_value_body = """
       comparable sales and the market your street is in right now &mdash;
       prepared by the team, usually within one business day.
     </p>
+    <p class="page-lead__lede"><a href="/sell.html#sell-my-house">Selling in York, PA</a> — how listing compares with a cash offer.</p>
   </div>
 </section>
 
@@ -776,18 +790,26 @@ home_value_body = """
 """
 
 pages = [
-    ('home-value.html',  "What's My Home Worth in York, PA | Adam Druck Group",        'A real local home valuation for York County, PA — actual comparable sales, not an algorithm. Complimentary from the Adam Druck Group at Coldwell Banker Realty.', 'home-value.html',  home_value_body, 'Home Value'),
-    ('buy.html',         'Buy a Home in York County, PA | Adam Druck Group',           'Expert buyer representation across York County, PA and tri-state MD/DE. First-time buyers, luxury, relocation, and new construction.', 'buy.html',         buy_body, 'Buy'),
-    ('sell.html',        'Sell Your Home in York, PA | Adam Druck Group',              'Top-tier listing marketing and pricing strategy from the Adam Druck Group at Coldwell Banker Realty. Get a complimentary home valuation.', 'sell.html',        sell_body, 'Sell'),
-    ('invest.html',      'Real Estate Investment Services | Adam Druck Group',         'York County investor specialist: flips, BRRRR, buy-and-hold, and 1031 strategy. Off-market deal flow, underwriting, and contractor network.', 'invest.html',      invest_body, 'Invest'),
-    ('communities.html', 'Communities We Serve: PA, MD & DE | Adam Druck Group',       'York County communities and tri-state neighborhoods — Spring Garden, Dover, Dallastown, Aberdeen, Bel Air, and more.',               'communities.html', communities_body, 'Communities'),
-    ('insights.html',    'Market Insights & Reports | Adam Druck Group',               'York County market reports, investor playbooks, and buyer/seller guides from the Adam Druck Group at Coldwell Banker Realty.',       'insights.html',    insights_body, 'Insights'),
-    ('about.html',       'About Adam Druck & the Adam Druck Group | Coldwell Banker',  'Deep family roots across York County. 500+ transactions. Licensed in PA, MD, DE. Meet Adam Druck and the Adam Druck Group team.',    'about.html',       about_body, 'About'),
+    ('home-value.html',  "What's My Home Worth in York, PA | Adam Druck Group", 'A real local home valuation for York County, PA — actual comparable sales, not an algorithm. Complimentary from the Adam Druck Group at Coldwell Banker Realty.', 'home-value.html', home_value_body, 'Home Value'),
+    ('buy.html',         local_intent.BUY_TITLE, local_intent.BUY_DESC, 'buy.html', buy_body, 'Buy'),
+    ('sell.html',        local_intent.SELL_TITLE, local_intent.SELL_DESC, 'sell.html', sell_body, 'Sell'),
+    ('homes-for-sale-york-pa.html', local_intent.HOMES_TITLE, local_intent.HOMES_DESC, 'homes-for-sale-york-pa.html', local_intent.HOMES_BODY, 'Homes for sale'),
+    ('invest.html',      'Real Estate Investment Services | Adam Druck Group', 'York County investor specialist: flips, BRRRR, buy-and-hold, and 1031 strategy. Off-market deal flow, underwriting, and contractor network.', 'invest.html', invest_body, 'Invest'),
+    ('communities.html', 'Communities We Serve: PA, MD & DE | Adam Druck Group', 'York County communities and tri-state neighborhoods — Spring Garden, Dover, Dallastown, Aberdeen, Bel Air, and more.', 'communities.html', communities_body, 'Communities'),
+    ('insights.html',    'Market Insights & Reports | Adam Druck Group', 'York County market reports, investor playbooks, and buyer/seller guides from the Adam Druck Group at Coldwell Banker Realty.', 'insights.html', insights_body, 'Insights'),
+    ('about.html',       local_intent.ABOUT_TITLE, local_intent.ABOUT_DESC, 'about.html', about_body, 'About'),
 ]
+
+LOCAL_FAQ = {
+    'buy.html': local_intent.faq_jsonld(local_intent.BUY_FAQS),
+    'sell.html': local_intent.faq_jsonld(local_intent.SELL_FAQS),
+    'homes-for-sale-york-pa.html': local_intent.faq_jsonld(local_intent.BUY_FAQS),
+}
 
 for slug, title, desc, canonical, body, crumb in pages:
     html = shell(
         title, desc, canonical, body,
+        LOCAL_FAQ.get(slug, ''),
         breadcrumbs=[
             ("Home", "https://adamdruckgroup.com/"),
             (crumb, f"https://adamdruckgroup.com/{canonical}"),

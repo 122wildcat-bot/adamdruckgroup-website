@@ -87,7 +87,7 @@ YORK = {
     "slug": "york",
     "town": "York, PA",
     "eyebrow": "Community Guide",
-    "meta_title": "York, PA Real Estate &amp; Homes for Sale | Adam Druck Group",
+    "meta_title": "York, PA Homes for Sale &amp; Real Estate | Adam Druck Group",
     "meta_description": "The First Capital of the United States and the White Rose City: six school districts and a dozen neighborhoods under one name.",
     "dek": "The First Capital of the United States, the White Rose City, the market where six school districts and a dozen distinct neighborhoods all get called by one name. Here&rsquo;s how to actually read it.",
     "sections": [
@@ -134,6 +134,7 @@ YORK = {
         ("Red Lion, PA", "/communities/red-lion.html"),
         ("Hanover, PA", "/communities/hanover.html"),
         ("What&rsquo;s my home worth?", "/home-value.html"),
+        ("Homes for sale in York, PA", "/homes-for-sale-york-pa.html"),
     ],
 }
 
@@ -146,7 +147,7 @@ DALLASTOWN = {
     "slug": "dallastown",
     "town": "Dallastown, PA",
     "eyebrow": "Community Guide",
-    "meta_title": "Dallastown, PA Real Estate &amp; Schools | Adam Druck Group",
+    "meta_title": "Dallastown, PA Homes for Sale | Adam Druck Group",
     "meta_description": "A walkable borough with brick sidewalks, a top-ranked school district beyond the borough line, and a reliable I-83 commute.",
     "dek": "A walkable borough with brick sidewalks, a top-ranked school district that stretches well beyond the borough line, and one of the most reliable I-83 commutes in the county.",
     "sections": [
@@ -203,7 +204,7 @@ RED_LION = {
     "slug": "red-lion",
     "town": "Red Lion, PA",
     "eyebrow": "Community Guide",
-    "meta_title": "Red Lion, PA Real Estate &amp; Homes | Adam Druck Group",
+    "meta_title": "Red Lion, PA Homes for Sale | Adam Druck Group",
     "dek": "Named for a tavern, built on cigars and furniture, and still one of the best character-per-dollar boroughs in York County.",
     "sections": [
         ("What it feels like to live here",
@@ -260,7 +261,8 @@ HANOVER = {
     "slug": "hanover",
     "town": "Hanover, PA",
     "eyebrow": "Community Guide",
-    "meta_title": "Hanover, PA Real Estate &amp; Downtown | Adam Druck Group",
+    "meta_title": "Hanover, PA Homes for Sale | Adam Druck Group",
+    "meta_description": "The Snack Food Capital of the World, site of the first Civil War battle on Northern soil, with a large historic downtown.",
     "dek": "The Snack Food Capital of the World, the site of the first Civil War battle on Northern soil, and one of the largest walkable historic downtowns in the region.",
     "sections": [
         ("What it feels like to live here",
@@ -316,7 +318,7 @@ DILLSBURG = {
     "slug": "dillsburg",
     "town": "Dillsburg, PA",
     "eyebrow": "Community Guide",
-    "meta_title": "Dillsburg, PA Real Estate &amp; Commute | Adam Druck Group",
+    "meta_title": "Dillsburg, PA Homes for Sale | Adam Druck Group",
     "meta_description": "A small borough at the base of South Mountain, with an offbeat New Year's tradition and a Harrisburg commute.",
     "dek": "A small borough at the base of South Mountain with a famously offbeat New Year&rsquo;s tradition, top-tier commute access to Harrisburg, and one of the county&rsquo;s quieter housing markets.",
     "sections": [
@@ -372,7 +374,7 @@ HARRISBURG = {
     "slug": "harrisburg",
     "town": "Harrisburg, PA",
     "eyebrow": "Community Guide",
-    "meta_title": "Harrisburg, PA Real Estate | Adam Druck Group",
+    "meta_title": "Harrisburg, PA Homes for Sale | Adam Druck Group",
     "meta_description": "Pennsylvania's capital city, a Susquehanna riverfront, and suburbs from historic rowhouses to the East Shore and West Shore.",
     "dek": "Pennsylvania&rsquo;s capital city, a Susquehanna riverfront, and a metro that runs from historic rowhouse neighborhoods to some of the most sought-after school districts on the East Shore and West Shore.",
     "sections": [
@@ -432,7 +434,7 @@ HARRISBURG = {
 
 EAST_YORK = {
     "slug":"east-york", "town":"East York and 17402", "eyebrow":"York County · 17402",
-    "meta_title":"East York and 17402 homes for sale | Adam Druck Group",
+    "meta_title": "East York &amp; 17402 Homes for Sale | Adam Druck Group",
     "dek":"Explore ADG listings in ZIP code 17402 and compare your home with similar nearby sales.",
     "sections":[
         ("Search by ZIP code",P('<a href="/search.html?place=17402">See current ADG listings in 17402</a>. This search uses postal addresses. It does not define a municipal or school district boundary.')),
@@ -464,6 +466,7 @@ def main() -> None:
             description=description,
             canonical_slug=canonical_slug,
             body_html=body_html,
+            extra_head=shell_mod.faq_jsonld(c["faqs"]),
             breadcrumbs=[
                 ("Home", "https://adamdruckgroup.com/"),
                 ("Communities", "https://adamdruckgroup.com/communities.html"),
