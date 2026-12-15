@@ -1,0 +1,12 @@
+#growth .container{max-width:1160px;width:92%;margin:auto}
+#growth #filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px;align-items:end;margin-bottom:20px}
+#growth :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;font:inherit;min-height:44px;padding:10px;background:white;border:1px solid #69778c}
+#growth #request{display:grid;max-width:680px;margin:32px auto;gap:16px}
+#growth #request input[type=checkbox]{display:inline;width:auto}
+#growth [hidden]{display:none!important}
+#growth :is(#details,#feedback){margin:20px 0;overflow-wrap:anywhere}
+#growth .photos{display:flex;gap:16px;overflow:auto;margin:20px 0}
+#growth .photos img{max-width:95%;max-height:68vh;object-fit:contain}
+#growth #details>img{display:block;margin-top:24px;max-width:100%}
+#growth .listing-card__link>img{width:100%;aspect-ratio:3/2;object-fit:cover}
+#growth a:focus-visible,#growth input:focus-visible{outline:3px solid #012169;outline-offset:3px}

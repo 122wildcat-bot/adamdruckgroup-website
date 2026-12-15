@@ -43,6 +43,8 @@ def community_body(town: str, eyebrow: str, dek: str, sections: list, faqs: list
     <p class="eyebrow page-lead__eyebrow">{eyebrow}</p>
     <h1 class="page-lead__title">{town}</h1>
     <p class="page-lead__lede">{dek}</p>
+    <p><a class="btn btn--ghost" href="/search.html?place={("17402" if town.startswith("East York") else town.split(",")[0].replace(" ","%20"))}">Browse ADG listings by postal location</a></p>
+    <!-- ADG editorial --><!-- ADG editorial -->
   </div>
 </section>
 
@@ -424,7 +426,19 @@ HARRISBURG = {
 }
 
 
-COMMUNITIES = [YORK, DALLASTOWN, RED_LION, HANOVER, DILLSBURG, HARRISBURG]
+EAST_YORK = {
+    "slug":"east-york", "town":"East York and 17402", "eyebrow":"York County · 17402",
+    "meta_title":"East York and 17402 homes for sale | Adam Druck Group",
+    "dek":"Explore ADG listings in ZIP code 17402 and compare your home with similar nearby sales.",
+    "sections":[
+        ("Search by ZIP code",P('<a href="/search.html?place=17402">See current ADG listings in 17402</a>. This search uses postal addresses. It does not define a municipal or school district boundary.')),
+        ("What could your home sell for?",P('Start with recent closed sales of similar homes. Compare finished living area, lot size, condition and updates before drawing conclusions from a neighborhood average. <a href="/home-value.html">Request a valuation for your address</a>.')),
+        ("Read the local market",P('<a href="/insights/york-county-market-indicators.html">Explore York County market indicators</a> and ask us for the latest comparable sales for your property.'))
+    ],
+    "faqs":[("How do I see listings from other brokerages?",'Use the <a href="https://adamdruck.sites.cbmoxi.com/search">full market search</a> and enter 17402.'),("What should I include with a valuation request?","Include the property address, significant renovations, approximate completion dates and your preferred timeline.")],
+    "related":[("York","/communities/york.html"),("Dallastown","/communities/dallastown.html")]
+}
+COMMUNITIES = [EAST_YORK,YORK, DALLASTOWN, RED_LION, HANOVER, DILLSBURG, HARRISBURG]
 
 
 def main() -> None:

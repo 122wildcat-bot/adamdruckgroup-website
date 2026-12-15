@@ -21,7 +21,7 @@ AGENTS = [
         "phone_tel": "+17174872579",
         "email": "yourrealtoradamd@gmail.com",
         "photo": "/images/team/adam.jpg",
-        "license": "RS-0038815 (PA) · Licensed in PA, MD, DE",
+        "license": "RS353456 (PA) · Licensed in PA, MD, DE",
         "specialties": [
             "Seller strategy & pricing",
             "Investment & flip analysis",

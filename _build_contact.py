@@ -17,7 +17,7 @@ AGENTS = [
         "phone_href": "+17174872579",
         "email": "yourrealtoradamd@gmail.com",
         "licenses": "PA · MD · DE",
-        "license_num": "RS-0038815 (PA)",
+        "license_num": "RS353456 (PA)",
         "lead": True,
     },
     {

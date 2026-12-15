@@ -56,6 +56,18 @@ if (_yearEl) _yearEl.textContent = new Date().getFullYear();
 // Keep the browser's validated POST as the only delivery path.
 // Ignore quick repeat clicks or Enter while navigation is pending.
 document.querySelectorAll('form[action^="https://formsubmit.co/"]').forEach(form => {
+  // Keep the original native submission and owner notification path.
+  const params=new URLSearchParams(location.search);
+  const receipt=window.crypto?.randomUUID?.() || '';
+  function tag(name,value){
+    if(form.elements.namedItem(name)) return;
+    const item=document.createElement('input');
+    item.type='hidden';item.name=name;item.value=value;form.append(item);
+  }
+  tag('source', (params.get('utm_source')||'website').slice(0,80));
+  tag('page',location.pathname);
+  tag('campaign',(params.get('utm_campaign')||'').slice(0,120));
+  if(receipt)tag('inquiry_ref',receipt);
   const button = form.querySelector('button[type="submit"]');
   const label = button?.textContent;
   let timer = null;
@@ -352,7 +364,8 @@ revealEls.forEach(el => io.observe(el));
     if (names.length) article.dataset.agents = names.join('|');
     const href = safeUrl(listing.url || '');
     const linked = Boolean(href) && (!sold || /\/listing\//.test(href));
-    const destination = linked ? href : (sold ? '' : SEARCH_URL);
+    const detail = !sold && /^[A-Z0-9-]{3,32}$/.test(listing.mls||'') && ['Active','Coming Soon','Pending','Under Contract'].includes(listing.status);
+    const destination = detail ? '/property.html?mls='+encodeURIComponent(listing.mls) : (linked ? href : (sold ? '' : SEARCH_URL));
     const shell = document.createElement(destination ? 'a' : 'div');
     shell.className = 'listing-card__link';
     if (destination) {
