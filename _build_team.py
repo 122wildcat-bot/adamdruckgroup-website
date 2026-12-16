@@ -120,8 +120,8 @@ AGENTS = [
         "last": "Eisenhart",
         "role": "REALTOR® · Certified Global Luxury Agent",
         "title": "REALTOR® · Certified Global Luxury Agent",
-        "phone": "(717) 916-9222",
-        "phone_tel": "+17179169222",
+        "phone": "(717) 487-2579",
+        "phone_tel": "+17174872579",
         "email": None,
         "photo": "/images/team/amanda.jpg",
         "license": "Licensed REALTOR® in Pennsylvania · Coldwell Banker Global Luxury Certified",
@@ -309,7 +309,12 @@ def agent_page(agent):
     "name": "Coldwell Banker Realty"
   }},'''
     if agent["phone"]:
-        person_ld += f'\n  "telephone": "{agent["phone_tel"]}",'
+        schema_phone = (
+            "+1-717-487-2579"
+            if agent["phone_tel"] == "+17174872579"
+            else agent["phone_tel"]
+        )
+        person_ld += f'\n  "telephone": "{schema_phone}",'
     if agent["email"]:
         person_ld += f'\n  "email": "{agent["email"]}",'
     person_ld += '''
