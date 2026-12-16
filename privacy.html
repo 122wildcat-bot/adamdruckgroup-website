@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Privacy | Adam Druck Group</title>
-<meta name="description" content="How the Adam Druck Group site uses the Meta Pixel and cookies to measure visits and show ads on Facebook and Instagram." />
+<meta name="description" content="How the Adam Druck Group site uses the Meta Pixel and Google Analytics to measure visits, without sending what you type into a form." />
 <meta name="theme-color" content="#012169" />
 <meta name="author" content="Adam Druck Group" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -15,7 +15,7 @@
 
 <!-- Open Graph -->
 <meta property="og:title" content="Privacy | Adam Druck Group" />
-<meta property="og:description" content="How the Adam Druck Group site uses the Meta Pixel and cookies to measure visits and show ads on Facebook and Instagram." />
+<meta property="og:description" content="How the Adam Druck Group site uses the Meta Pixel and Google Analytics to measure visits, without sending what you type into a form." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://adamdruckgroup.com/privacy.html" />
 <meta property="og:image" content="https://adamdruckgroup.com/images/hero/york-hero.jpg" />
@@ -27,7 +27,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Privacy | Adam Druck Group" />
-<meta name="twitter:description" content="How the Adam Druck Group site uses the Meta Pixel and cookies to measure visits and show ads on Facebook and Instagram." />
+<meta name="twitter:description" content="How the Adam Druck Group site uses the Meta Pixel and Google Analytics to measure visits, without sending what you type into a form." />
 <meta name="twitter:image" content="https://adamdruckgroup.com/images/hero/york-hero.jpg" />
 
 <!-- Fonts: Fraunces (serif display) + Inter (sans body) -->
@@ -177,6 +177,36 @@
 })();
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" referrerpolicy="no-referrer" src="https://www.facebook.com/tr?id=332722294813343&amp;ev=PageView&amp;noscript=1" /></noscript>
+<!-- Google tag (gtag.js) -->
+<script>
+(function () {
+  var id = "G-M1W19LSSBR";
+  var path = location.pathname || "";
+  if (path === "/myhome.html" || path.indexOf("/cma/") === 0) return;
+  var blocked = false;
+  try {
+    var denied = /^(email|e-mail|phone|tel|name|firstname|lastname|address|street|message|token|t)$/i;
+    new URLSearchParams(location.search).forEach(function (value, key) {
+      if (denied.test(key)) blocked = true;
+    });
+  } catch (err) {}
+  if (blocked) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  window.gtag = gtag;
+  gtag("js", new Date());
+  gtag("config", id, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=G-M1W19LSSBR";
+  var n = document.getElementsByTagName("script")[0];
+  n.parentNode.insertBefore(s, n);
+  if (/\/thank-you\.html$/.test(path)) gtag("event", "generate_lead");
+})();
+</script>
 
 </head>
 <body class="subpage">
@@ -219,7 +249,7 @@
     <p class="eyebrow page-lead__eyebrow">Privacy</p>
     <h1 class="page-lead__title">Privacy</h1>
     <p class="page-lead__lede">
-      How this site uses the Meta Pixel. Adam Druck Group at Coldwell Banker Realty,
+      How this site uses the Meta Pixel and Google Analytics. Adam Druck Group at Coldwell Banker Realty,
       2451 Kingston Ct, York, PA 17402.
     </p>
   </div>
@@ -239,8 +269,19 @@
       You can review or opt out of ads from Meta in
       <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener">Meta’s ad preferences</a>.
     </p>
+    <h2 style="font-family: var(--serif); color: var(--ink); font-weight: 400; font-size: 1.8rem; margin: 2rem 0 0.8rem;">Google Analytics</h2>
     <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
-      Pages on this site also load fonts from Google and a visit counter from GoatCounter. Those are separate from the Meta Pixel.
+      This site also uses Google Analytics to count visits and see which pages people open.
+      It is not given the name, email, phone number, or address you type into a form.
+      A visit to the thank-you page is counted as a lead. That count does not include what you typed.
+      Advertising and personalization signals are turned off.
+    </p>
+    <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
+      You can opt out of Google Analytics with the
+      <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out add-on</a>.
+    </p>
+    <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
+      Pages on this site also load fonts from Google and a visit counter from GoatCounter. Those are separate from the Meta Pixel and Google Analytics.
     </p>
   </div>
 </section>
