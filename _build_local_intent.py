@@ -11,6 +11,12 @@ import importlib.util
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+_snap_spec = importlib.util.spec_from_file_location(
+    "market_snapshot", os.path.join(HERE, "_market_snapshot.py")
+)
+_snap = importlib.util.module_from_spec(_snap_spec)
+_snap_spec.loader.exec_module(_snap)
+snapshot_html = _snap.snapshot_html
 _spec = importlib.util.spec_from_file_location("shell_mod", os.path.join(HERE, "_page-shell.py"))
 _shell = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_shell)
@@ -166,6 +172,7 @@ SELL_SECTION = f"""
       is higher or lower than listing until we have compared them for your address, and we
       will not promise a closing date.
     </p>
+    {snapshot_html()}
     {render_faqs(SELL_FAQS, "Questions sellers ask")}
     {_links()}
   </div>
@@ -255,6 +262,7 @@ HOMES_BODY = f"""
       <a href="/home-value.html" style="color: var(--cb-blue);">a home valuation</a> are the
       other place to start.
     </p>
+    {snapshot_html()}
     {render_faqs(BUY_FAQS, "Questions buyers ask")}
     {_links()}
   </div>

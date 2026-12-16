@@ -18,6 +18,12 @@ spec = importlib.util.spec_from_file_location(
 shell_mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(shell_mod)
 shell = shell_mod.shell
+_snap_spec = importlib.util.spec_from_file_location(
+    "market_snapshot", os.path.join(os.path.dirname(__file__), "_market_snapshot.py")
+)
+_snap = importlib.util.module_from_spec(_snap_spec)
+_snap_spec.loader.exec_module(_snap)
+snapshot_html = _snap.snapshot_html
 
 OUT_DIR = os.path.join(os.path.dirname(__file__), "insights")
 
@@ -221,11 +227,14 @@ def main() -> None:
             date_published=published,
             date_modified=modified,
         )
+        article = a["body"]
+        if a["slug"] == "york-county-market-indicators":
+            article = article + snapshot_html()
         html = shell(
             title=a["meta_title"],
             description=a["dek"],
             canonical_slug=canonical_slug,
-            body_html=article_body(a["eyebrow"], a["title"], a["dek"], a["body"]),
+            body_html=article_body(a["eyebrow"], a["title"], a["dek"], article),
             extra_head=posting,
             og_type="article",
             breadcrumbs=[
