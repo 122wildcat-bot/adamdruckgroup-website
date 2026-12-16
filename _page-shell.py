@@ -107,7 +107,8 @@ JSONLD_WEBSITE = """
 
 # Housing special ad category: PageView and Lead only. No advanced matching
 # and no form values. The loader also skips URLs that carry a private token
-# or a client property address.
+# or a client property address. Google Analytics uses the same gate. It does
+# not strip other query strings, because the pixel does not either.
 META_PIXEL = r"""<!-- Meta Pixel -->
 <script>
 (function () {
@@ -130,6 +131,36 @@ META_PIXEL = r"""<!-- Meta Pixel -->
 })();
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" referrerpolicy="no-referrer" src="https://www.facebook.com/tr?id=332722294813343&amp;ev=PageView&amp;noscript=1" /></noscript>
+<!-- Google tag (gtag.js) -->
+<script>
+(function () {
+  var id = "G-M1W19LSSBR";
+  var path = location.pathname || "";
+  if (path === "/myhome.html" || path.indexOf("/cma/") === 0) return;
+  var blocked = false;
+  try {
+    var denied = /^(email|e-mail|phone|tel|name|firstname|lastname|address|street|message|token|t)$/i;
+    new URLSearchParams(location.search).forEach(function (value, key) {
+      if (denied.test(key)) blocked = true;
+    });
+  } catch (err) {}
+  if (blocked) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  window.gtag = gtag;
+  gtag("js", new Date());
+  gtag("config", id, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=G-M1W19LSSBR";
+  var n = document.getElementsByTagName("script")[0];
+  n.parentNode.insertBefore(s, n);
+  if (/\/thank-you\.html$/.test(path)) gtag("event", "generate_lead");
+})();
+</script>
 """
 
 

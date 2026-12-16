@@ -795,7 +795,7 @@ privacy_body = """
     <p class="eyebrow page-lead__eyebrow">Privacy</p>
     <h1 class="page-lead__title">Privacy</h1>
     <p class="page-lead__lede">
-      How this site uses the Meta Pixel. Adam Druck Group at Coldwell Banker Realty,
+      How this site uses the Meta Pixel and Google Analytics. Adam Druck Group at Coldwell Banker Realty,
       2451 Kingston Ct, York, PA 17402.
     </p>
   </div>
@@ -815,8 +815,19 @@ privacy_body = """
       You can review or opt out of ads from Meta in
       <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener">Meta’s ad preferences</a>.
     </p>
+    <h2 style="font-family: var(--serif); color: var(--ink); font-weight: 400; font-size: 1.8rem; margin: 2rem 0 0.8rem;">Google Analytics</h2>
     <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
-      Pages on this site also load fonts from Google and a visit counter from GoatCounter. Those are separate from the Meta Pixel.
+      This site also uses Google Analytics to count visits and see which pages people open.
+      It is not given the name, email, phone number, or address you type into a form.
+      A visit to the thank-you page is counted as a lead. That count does not include what you typed.
+      Advertising and personalization signals are turned off.
+    </p>
+    <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
+      You can opt out of Google Analytics with the
+      <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out add-on</a>.
+    </p>
+    <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
+      Pages on this site also load fonts from Google and a visit counter from GoatCounter. Those are separate from the Meta Pixel and Google Analytics.
     </p>
   </div>
 </section>
@@ -831,7 +842,7 @@ pages = [
     ('communities.html', 'Communities We Serve: PA, MD & DE | Adam Druck Group', 'York County communities and tri-state neighborhoods — Spring Garden, Dover, Dallastown, Aberdeen, Bel Air, and more.', 'communities.html', communities_body, 'Communities'),
     ('insights.html',    'Market Insights & Reports | Adam Druck Group', 'York County market reports, investor playbooks, and buyer/seller guides from the Adam Druck Group at Coldwell Banker Realty.', 'insights.html', insights_body, 'Insights'),
     ('about.html',       local_intent.ABOUT_TITLE, local_intent.ABOUT_DESC, 'about.html', about_body, 'About'),
-    ('privacy.html',     'Privacy | Adam Druck Group', 'How the Adam Druck Group site uses the Meta Pixel and cookies to measure visits and show ads on Facebook and Instagram.', 'privacy.html', privacy_body, 'Privacy'),
+    ('privacy.html',     'Privacy | Adam Druck Group', 'How the Adam Druck Group site uses the Meta Pixel and Google Analytics to measure visits, without sending what you type into a form.', 'privacy.html', privacy_body, 'Privacy'),
 ]
 
 LOCAL_FAQ = {

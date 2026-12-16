@@ -22,5 +22,35 @@
 })();
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" referrerpolicy="no-referrer" src="https://www.facebook.com/tr?id=332722294813343&amp;ev=PageView&amp;noscript=1" /></noscript>
+<!-- Google tag (gtag.js) -->
+<script>
+(function () {
+  var id = "G-M1W19LSSBR";
+  var path = location.pathname || "";
+  if (path === "/myhome.html" || path.indexOf("/cma/") === 0) return;
+  var blocked = false;
+  try {
+    var denied = /^(email|e-mail|phone|tel|name|firstname|lastname|address|street|message|token|t)$/i;
+    new URLSearchParams(location.search).forEach(function (value, key) {
+      if (denied.test(key)) blocked = true;
+    });
+  } catch (err) {}
+  if (blocked) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  window.gtag = gtag;
+  gtag("js", new Date());
+  gtag("config", id, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=G-M1W19LSSBR";
+  var n = document.getElementsByTagName("script")[0];
+  n.parentNode.insertBefore(s, n);
+  if (/\/thank-you\.html$/.test(path)) gtag("event", "generate_lead");
+})();
+</script>
 
 </head><body><header><div class="wrap nav"><a class="brand" href="/katiekopp/">Katie Kopp<small>Adam Druck Group · Coldwell Banker Realty</small></a><a class="btn btn-primary" href="/katiekopp/">Back to home</a></div></header><main class="wrap legal-page"><p class="eyebrow">YOUR INFORMATION</p><h1>Privacy notice</h1><p>Updated October 24, 2026.</p><h2>What you choose to share</h2><p>The contact form collects your name, email, and any phone number, real estate interests, location, timeline, and message you provide. Please avoid including financial account details or other sensitive personal information.</p><h2>How inquiries are handled</h2><p>Your submission is processed by FormSubmit and emailed to the Adam Druck Group, with Katie Kopp copied, so the team can respond to your real estate inquiry. The form may use the provider’s verification or spam protection. Read <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">FormSubmit’s privacy policy</a> for its practices.</p><h2>Other websites and services</h2><p>Listings and home search open on the Adam Druck Group and Coldwell Banker websites, whose privacy policies apply when you visit. The page loads fonts from Google Fonts; your browser may send standard connection information to that service. This site uses the Meta Pixel and cookies to measure visits and to show ads on Facebook and Instagram to people who have visited. The pixel is not given the name, email, phone number, or address you type into a form. You can review or opt out of those ads in <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener">Meta’s ad preferences</a>.</p><h2>Questions or requests</h2><p>To ask about information you submitted, request a correction or deletion, or ask us to stop contacting you, email <a href="mailto:katie.kopp@cbrealty.com">katie.kopp@cbrealty.com</a> or call <a href="tel:+17175784183">(717) 578-4183</a>.</p><a class="btn btn-primary" href="/katiekopp/">Back to Katie’s page <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></main></body></html>
