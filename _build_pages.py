@@ -789,6 +789,39 @@ home_value_body = """
 </section>
 """
 
+privacy_body = """
+<section class="page-lead">
+  <div class="page-lead__inner">
+    <p class="eyebrow page-lead__eyebrow">Privacy</p>
+    <h1 class="page-lead__title">Privacy</h1>
+    <p class="page-lead__lede">
+      How this site uses the Meta Pixel. Adam Druck Group at Coldwell Banker Realty,
+      2451 Kingston Ct, York, PA 17402.
+    </p>
+  </div>
+</section>
+<section class="section">
+  <div class="section__inner" style="max-width: 720px;">
+    <h2 style="font-family: var(--serif); color: var(--ink); font-weight: 400; font-size: 1.8rem; margin: 0 0 0.8rem;">Advertising and the Meta Pixel</h2>
+    <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
+      This site uses the Meta Pixel, a cookie from Meta, the company behind Facebook and Instagram.
+      The pixel measures visits. It also lets the team show ads on Facebook and Instagram to people who have visited the site.
+    </p>
+    <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
+      The pixel is not given the name, email, phone number, or address you type into a form.
+      A visit to the thank-you page is counted as a lead. That count does not include what you typed.
+    </p>
+    <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
+      You can review or opt out of ads from Meta in
+      <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener">Meta’s ad preferences</a>.
+    </p>
+    <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
+      Pages on this site also load fonts from Google and a visit counter from GoatCounter. Those are separate from the Meta Pixel.
+    </p>
+  </div>
+</section>
+"""
+
 pages = [
     ('home-value.html',  "What's My Home Worth in York, PA | Adam Druck Group", 'A real local home valuation for York County, PA — actual comparable sales, not an algorithm. Complimentary from the Adam Druck Group at Coldwell Banker Realty.', 'home-value.html', home_value_body, 'Home Value'),
     ('buy.html',         local_intent.BUY_TITLE, local_intent.BUY_DESC, 'buy.html', buy_body, 'Buy'),
@@ -798,6 +831,7 @@ pages = [
     ('communities.html', 'Communities We Serve: PA, MD & DE | Adam Druck Group', 'York County communities and tri-state neighborhoods — Spring Garden, Dover, Dallastown, Aberdeen, Bel Air, and more.', 'communities.html', communities_body, 'Communities'),
     ('insights.html',    'Market Insights & Reports | Adam Druck Group', 'York County market reports, investor playbooks, and buyer/seller guides from the Adam Druck Group at Coldwell Banker Realty.', 'insights.html', insights_body, 'Insights'),
     ('about.html',       local_intent.ABOUT_TITLE, local_intent.ABOUT_DESC, 'about.html', about_body, 'About'),
+    ('privacy.html',     'Privacy | Adam Druck Group', 'How the Adam Druck Group site uses the Meta Pixel and cookies to measure visits and show ads on Facebook and Instagram.', 'privacy.html', privacy_body, 'Privacy'),
 ]
 
 LOCAL_FAQ = {
