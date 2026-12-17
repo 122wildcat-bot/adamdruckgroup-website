@@ -1343,6 +1343,12 @@ a.contact__value:hover { color: var(--celestial) !important; }
   cursor: default;
   background: var(--cb-blue);
 }
+a.hood {
+  display: block;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
 .hood img, .hood .hood-bg {
   position: absolute; inset: 0;
   width: 100%; height: 100%;

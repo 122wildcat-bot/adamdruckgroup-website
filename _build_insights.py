@@ -64,6 +64,22 @@ LI = lambda *items: "<ul style='margin: 0 0 1.1rem; padding-left: 1.2rem;'>" + "
 
 ARTICLES = [
     {
+        "slug": "east-york-and-17402",
+        "eyebrow": "Neighborhood",
+        "title": 'East York and 17402, <span class="italic">York, PA</span>',
+        "meta_title": "East York and 17402, York, PA | Adam Druck Group",
+        "dek": "Springettsbury Township and ZIP 17402 as our guide already describes them, plus the York County November 2026 snapshot. Countywide figures, not ZIP 17402.",
+        "body": (
+            P('Our office is at 2451 Kingston Ct, York, PA 17402. Call or text <a href="tel:+17174872579">(717) 487-2579</a>.')
+            + H("What the guide already says")
+            + P('The <a href="/communities/east-york.html">East York and 17402 guide</a> describes East York / Springettsbury Township (17402) as postwar to modern subdivisions along the Route 30 corridor, with ranches, splits, and colonials, convenient to shopping and I-83. The <a href="/communities/york.html">York guide</a> uses the same description.')
+            + P("A 17402 postal search does not define a municipal or school district boundary. School assignment is parcel-level.")
+            + H("York County, November 2026")
+            + P("Every figure in the table is York County countywide, from the RAYAC November 2026 Housing Snapshot, source Bright MLS, published Dec 8, 2026. These are not ZIP 17402 figures. No 17402 data is stated on this page.")
+            + P('More on the county read: <a href="/insights/york-county-market-indicators.html">York County market indicators</a>. If you are selling: <a href="/sell.html">sell a home in York, PA</a>.')
+        ),
+    },
+    {
         "slug": "york-county-market-indicators",
         "eyebrow": "Market Report",
         "title": 'Q1 York County: Inventory, Pricing &amp; What Spring <span class="italic">Actually Looks Like</span>',
@@ -228,7 +244,7 @@ def main() -> None:
             date_modified=modified,
         )
         article = a["body"]
-        if a["slug"] == "york-county-market-indicators":
+        if a["slug"] in ("york-county-market-indicators", "east-york-and-17402"):
             article = article + snapshot_html()
         html = shell(
             title=a["meta_title"],

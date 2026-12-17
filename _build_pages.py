@@ -436,26 +436,26 @@ communities_body = """
     <div class="hoods-group">
       <h2 class="hoods-group__title">Pennsylvania</h2>
       <div class="hoods">
-        <div class="hood">
+        <a class="hood" href="/communities/york.html">
           <img src="images/communities/york.jpg" alt="Historic downtown York, Pennsylvania" loading="lazy" />
           <div class="hood__label"><h3>Spring Garden &middot; York</h3><p>Historic · Walkable</p></div>
-        </div>
+        </a>
         <div class="hood">
           <img src="images/communities/dover.jpg" alt="Dover Township neighborhood at sunset" loading="lazy" />
           <div class="hood__label"><h3>Dover Township</h3><p>Township · Route 30</p></div>
         </div>
-        <div class="hood">
+        <a class="hood" href="/communities/dallastown.html">
           <img src="images/communities/redlion.jpg" alt="Pennsylvania small-town main street" loading="lazy" />
           <div class="hood__label"><h3>Dallastown</h3><p>Borough · Walkable</p></div>
-        </div>
-        <div class="hood">
+        </a>
+        <a class="hood" href="/communities/red-lion.html">
           <img src="images/communities/redlion.jpg" alt="Red Lion, Pennsylvania streetscape" loading="lazy" />
           <div class="hood__label"><h3>Red Lion</h3><p>Value · Acreage</p></div>
-        </div>
-        <div class="hood">
+        </a>
+        <a class="hood" href="/communities/hanover.html">
           <img src="images/communities/hanover.jpg" alt="Hanover area aerial view" loading="lazy" />
           <div class="hood__label"><h3>Hanover &amp; West Manchester</h3><p>Commuter · Active</p></div>
-        </div>
+        </a>
         <div class="hood">
           <img src="images/communities/stewartstown.jpg" alt="Rural Pennsylvania road in autumn" loading="lazy" />
           <div class="hood__label"><h3>Stewartstown</h3><p>Rural · Maryland Border</p></div>
@@ -464,10 +464,10 @@ communities_body = """
           <img src="images/communities/hanover.jpg" alt="Small-town Pennsylvania aerial" loading="lazy" />
           <div class="hood__label"><h3>East Berlin &amp; Wrightsville</h3><p>River · Character</p></div>
         </div>
-        <div class="hood">
+        <a class="hood" href="/communities/harrisburg.html">
           <picture><source srcset="images/communities/harrisburg.webp" type="image/webp" /><img src="images/communities/harrisburg.jpg" alt="Pennsylvania State Capitol in Harrisburg" loading="lazy" /></picture>
           <div class="hood__label"><h3>Harrisburg Metro</h3><p>Capital Region</p></div>
-        </div>
+        </a>
       </div>
     </div>
 
@@ -527,6 +527,16 @@ insights_body = """
 <section class="section">
   <div class="section__inner">
     <div class="posts">
+      <article class="post">
+        <div class="post__cover post__cover--p1"><span class="post__cover-mark">&ldquo;</span></div>
+        <div class="post__body">
+          <p class="post__meta">Neighborhood</p>
+          <h3 class="post__title"><a href="/insights/east-york-and-17402.html" style="color: inherit; text-decoration: none;">East York and 17402, York, PA</a></h3>
+          <p class="post__dek">Springettsbury Township and ZIP 17402 as our guide already describes them, plus the York County November 2026 snapshot. Countywide figures, not ZIP 17402.</p>
+          <a class="post__tag" href="/insights/east-york-and-17402.html">Read the article &rarr;</a>
+        </div>
+      </article>
+
       <article class="post">
         <div class="post__cover post__cover--p1"><span class="post__cover-mark">&ldquo;</span></div>
         <div class="post__body">
