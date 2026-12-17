@@ -172,6 +172,13 @@ SELL_SECTION = f"""
       is higher or lower than listing until we have compared them for your address, and we
       will not promise a closing date.
     </p>
+    <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
+      Countywide context is on the
+      <a href="/insights/york-county-market-indicators.html" style="color: var(--cb-blue);">York County market indicators</a>
+      page. Pricing from comparable sales is covered in
+      <a href="/insights/pricing-strategy-list-high-costs-money.html" style="color: var(--cb-blue);">why listing high can cost money</a>.
+      The <a href="/communities/york.html" style="color: var(--cb-blue);">York, PA guide</a> is the neighborhood read.
+    </p>
     {snapshot_html()}
     {render_faqs(SELL_FAQS, "Questions sellers ask")}
     {_links()}
@@ -195,6 +202,9 @@ BUY_SECTION = f"""
       <li style="margin-bottom: 0.45rem;"><a href="https://adamdruck.sites.cbmoxi.com/search" style="color: var(--cb-blue);" target="_blank" rel="noopener">Full market search</a></li>
       <li style="margin-bottom: 0.45rem;"><a href="/homes-for-sale-york-pa.html" style="color: var(--cb-blue);">Homes for sale in York, PA</a></li>
       <li style="margin-bottom: 0.45rem;"><a href="/communities.html" style="color: var(--cb-blue);">Communities we serve</a></li>
+      <li style="margin-bottom: 0.45rem;"><a href="/communities/york.html" style="color: var(--cb-blue);">York, PA guide</a></li>
+      <li style="margin-bottom: 0.45rem;"><a href="/insights/york-county-market-indicators.html" style="color: var(--cb-blue);">York County market indicators</a></li>
+      <li style="margin-bottom: 0.45rem;"><a href="/insights/pa-first-time-buyer-programs.html" style="color: var(--cb-blue);">Pennsylvania first-time buyer programs</a></li>
       <li style="margin-bottom: 0.45rem;"><a href="/home-value.html" style="color: var(--cb-blue);">What's my home worth</a></li>
       <li style="margin-bottom: 0.45rem;"><a href="/sell.html" style="color: var(--cb-blue);">Selling a home in York, PA</a></li>
     </ul>

@@ -99,7 +99,7 @@ YORK = {
             LI(
                 "<strong>Downtown / Center City</strong> — brick rowhomes, Victorian singles, and loft-style conversions in former factory buildings. Walkable, historic, city taxes and city schools.",
                 "<strong>Spring Garden Township (17403)</strong> — established mid-century capes and colonials, tree-lined streets, walkable to downtown; York Suburban schools.",
-                "<strong>East York / Springettsbury Township (17402)</strong> — postwar to modern subdivisions along the Route 30 corridor. Ranches, splits, colonials; convenient to shopping and I-83.",
+                "<strong><a href=\"/communities/east-york.html\">East York / Springettsbury Township (17402)</a></strong> — postwar to modern subdivisions along the Route 30 corridor. Ranches, splits, colonials; convenient to shopping and I-83.",
                 "<strong>West York / West Manchester</strong> — older borough rowhomes plus newer development pushing west along Route 30.",
                 "<strong>Manchester Township &amp; north</strong> — newer construction, larger lots.",
             )
@@ -118,6 +118,15 @@ YORK = {
         ("What to do here",
             P("<strong>Central Market York</strong> (operating since 1888) anchors downtown three days a week. <strong>PeoplesBank Park</strong> is home to York Revolution baseball in the Atlantic League. The <strong>Heritage Rail Trail County Park</strong> runs 21+ miles south to the Maryland line — cycling, running, or a Saturday morning walk. <strong>Codorus State Park</strong> is 20 minutes south for boating and camping. York is also called the <em>Factory Tour Capital of the World</em> — Harley-Davidson runs a tour, Wolfgang Candy is nearby, and Utz is 30 minutes over in Hanover.")
         ),
+        ("Local resources",
+            P("Official sites for the county, the township, and the city:")
+            + LI(
+                '<a href="https://www.yorkcountypa.gov/" target="_blank" rel="noopener">York County</a>',
+                '<a href="https://www.springettsbury.com/" target="_blank" rel="noopener">Springettsbury Township</a>',
+                '<a href="https://www.yorkcity.org/" target="_blank" rel="noopener">City of York</a>',
+                '<a href="https://www.ycpc.org/" target="_blank" rel="noopener">York County Planning Commission</a>',
+            )
+        ),
     ],
     "faqs": [
         ("Is York, PA a good place to live?",
@@ -130,6 +139,8 @@ YORK = {
             "York Suburban, Central York, and Dallastown Area come up most often in the mid-to-upper price bands — each with its own personality. But school assignment is parcel-level, not zip-code-level, so we always verify the actual assigned schools before you write an offer."),
     ],
     "related": [
+        ("East York and 17402", "/communities/east-york.html"),
+        ("York County market indicators", "/insights/york-county-market-indicators.html"),
         ("Dallastown, PA", "/communities/dallastown.html"),
         ("Red Lion, PA", "/communities/red-lion.html"),
         ("Hanover, PA", "/communities/hanover.html"),
@@ -439,7 +450,16 @@ EAST_YORK = {
     "sections":[
         ("Search by ZIP code",P('<a href="/search.html?place=17402">See current ADG listings in 17402</a>. This search uses postal addresses. It does not define a municipal or school district boundary.')),
         ("What could your home sell for?",P('Start with recent closed sales of similar homes. Compare finished living area, lot size, condition and updates before drawing conclusions from a neighborhood average. <a href="/home-value.html">Request a valuation for your address</a>.')),
-        ("Read the local market",P('<a href="/insights/york-county-market-indicators.html">Explore York County market indicators</a> and ask us for the latest comparable sales for your property.'))
+        ("Read the local market",P('<a href="/insights/york-county-market-indicators.html">Explore York County market indicators</a> and ask us for the latest comparable sales for your property.')),
+        ("Local resources",
+            P("Official sites for the county, the township, and the city:")
+            + LI(
+                '<a href="https://www.yorkcountypa.gov/" target="_blank" rel="noopener">York County</a>',
+                '<a href="https://www.springettsbury.com/" target="_blank" rel="noopener">Springettsbury Township</a>',
+                '<a href="https://www.yorkcity.org/" target="_blank" rel="noopener">City of York</a>',
+                '<a href="https://www.ycpc.org/" target="_blank" rel="noopener">York County Planning Commission</a>',
+            )
+        ),
     ],
     "faqs":[("How do I see listings from other brokerages?",'Use the <a href="https://adamdruck.sites.cbmoxi.com/search">full market search</a> and enter 17402.'),("What should I include with a valuation request?","Include the property address, significant renovations, approximate completion dates and your preferred timeline.")],
     "related":[("York","/communities/york.html"),("Dallastown","/communities/dallastown.html")]
