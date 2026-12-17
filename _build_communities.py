@@ -101,7 +101,7 @@ YORK = {
                 "<strong>Spring Garden Township (17403)</strong> — established mid-century capes and colonials, tree-lined streets, walkable to downtown; York Suburban schools.",
                 "<strong>East York / Springettsbury Township (17402)</strong> — postwar to modern subdivisions along the Route 30 corridor. Ranches, splits, colonials; convenient to shopping and I-83.",
                 "<strong>West York / West Manchester</strong> — older borough rowhomes plus newer development pushing west along Route 30.",
-                "<strong>Manchester Township &amp; north</strong> — newer construction, larger lots, quieter feel.",
+                "<strong>Manchester Township &amp; north</strong> — newer construction, larger lots.",
             )
         ),
         ("Schools — the piece most buyers misread",
@@ -163,7 +163,7 @@ DALLASTOWN = {
             )
         ),
         ("Schools — the biggest reason people move here",
-            P("Dallastown Area School District covers roughly 52 square miles — the borough plus York Township and pieces of Springfield and Jacobus. It consistently ranks in the top tier of Pennsylvania districts for proficiency, graduation rate, and college-and-career readiness, with a broad slate of AP and dual-enrollment offerings and strong athletics and arts programs. Every out-of-state buyer we work with who has kids in school asks about Dallastown — and once they tour, they usually understand why.")
+            P("Dallastown Area School District covers roughly 52 square miles — the borough plus York Township and pieces of Springfield and Jacobus. It consistently ranks in the top tier of Pennsylvania districts for proficiency, graduation rate, and college-and-career readiness, with a broad slate of AP and dual-enrollment offerings and strong athletics and arts programs. School assignment is parcel-level, including for a Dallastown mailing address in York Township.")
         ),
         ("Commute &amp; connectivity",
             LI(
@@ -183,7 +183,7 @@ DALLASTOWN = {
         ("How&rsquo;s the commute to York, Harrisburg, and Baltimore?",
             "This is Dallastown&rsquo;s hidden superpower. Route 74 puts you in York in 12&ndash;15 minutes, the I-83 on-ramp is a few minutes from the borough, and from there you&rsquo;re roughly 35 to Harrisburg and an hour to Baltimore. It&rsquo;s the reason so many two-income households pick this district."),
         ("How is the Dallastown Area school district?",
-            "Consistently one of the top-performing districts in York County across the metrics that matter to buyers — proficiency, graduation rate, AP and dual enrollment, and strong athletics and arts. Whether that fits your family is a personal fit question, but the objective performance is not the concern here."),
+            "Consistently one of the top-performing districts in York County on proficiency, graduation rate, AP and dual enrollment, and athletics and arts. School assignment is parcel-level."),
         ("Can I walk to things, or do I have to drive everywhere?",
             "In the borough itself, quite a bit is walkable — post office, coffee, pizza, church, park, library. Once you&rsquo;re out into York Township you&rsquo;re back in the car for anything. That&rsquo;s the borough-vs-township tradeoff in a sentence."),
     ],
@@ -240,7 +240,7 @@ RED_LION = {
         ("What&rsquo;s the commute to York like?",
             "Straightforward — Route 74 is a direct shot in, 15&ndash;20 minutes to downtown or East York. That&rsquo;s why the borough works so well for people who want small-town at home and city amenities during the day."),
         ("How is the Red Lion Area school district?",
-            "Well-regarded, with a particular strength in music and arts programming and a genuine STEAM initiative. It&rsquo;s a district families move <em>toward</em> for a reason, but as always we&rsquo;ll walk you through what fits your kids and where the assigned school actually sits."),
+            "Well-regarded, with a particular strength in music and arts programming and a genuine STEAM initiative. The district covers more than the borough, and school assignment is parcel-level."),
         ("Rowhouses or single-family — what should I look at in Red Lion?",
             "Depends on what you value. Rowhouses give you the walkable, historic borough experience at the lowest price point in the district; single-family in the outlying townships gets you space and a garage. Both make sense, for different reasons. We&rsquo;ll show you the tradeoffs on the block level."),
     ],
@@ -295,7 +295,7 @@ HANOVER = {
         ("Is Hanover in York County or Adams County?",
             "The borough is in York County, but the greater Hanover area spills over into Adams County (west) — mailing addresses can read &ldquo;Hanover&rdquo; on either side of the line. Different county, different tax jurisdiction, sometimes a different school district. Always something to confirm before writing an offer."),
         ("What&rsquo;s the difference between Hanover Public and South Western schools?",
-            "Hanover Public is the borough district — smaller, tighter, roughly 1,950 students. South Western covers the surrounding townships — larger, roughly 4,350 students, broader course catalog. Both are well-regarded; they&rsquo;re different scales for different families. The dividing line is parcel-level."),
+            "Hanover Public is the borough district — smaller, tighter, roughly 1,950 students. South Western covers the surrounding townships — larger, roughly 4,350 students, broader course catalog. Both are well-regarded; they&rsquo;re different scales. The dividing line is parcel-level."),
         ("Is downtown Hanover actually walkable?",
             "For a town this size, yes — genuinely walkable, with restaurants, shops, and the Eichelberger anchoring the district. It&rsquo;s one of the reasons the borough gets attention from buyers moving out of Baltimore and DC for a slower pace without giving up a walkable Saturday."),
         ("How&rsquo;s the commute to Baltimore or Gettysburg?",
@@ -333,7 +333,7 @@ DILLSBURG = {
             )
         ),
         ("Schools",
-            P("<strong>Northern York County School District</strong> — Northern High School and Northern Middle School sit inside the borough itself. The district is community-supportive, athletically strong (the Polar Bears), and consistently posts reading and math proficiency above the Pennsylvania average. It&rsquo;s the kind of district families move to specifically for the size and the scale.")
+            P("<strong>Northern York County School District</strong> — Northern High School and Northern Middle School sit inside the borough itself. The district is community-supportive, athletically strong (the Polar Bears), and consistently posts reading and math proficiency above the Pennsylvania average.")
         ),
         ("Commute &amp; connectivity",
             LI(
@@ -351,7 +351,7 @@ DILLSBURG = {
         ("Is Dillsburg a realistic Harrisburg commute?",
             "It&rsquo;s one of the best short commutes to downtown Harrisburg you can find without living inside the city — 15&ndash;20 minutes up Route 15, no interstate, no toll. For state government employees and Capitol-complex workers, Dillsburg is a well-worn choice for exactly this reason."),
         ("How is the Northern York County school district?",
-            "Well-regarded, community-supportive, and structurally on the smaller side — which some families specifically want. Reading and math proficiency runs above the Pennsylvania average, and the athletic and extracurricular scene is strong for a district this size."),
+            "Well-regarded, community-supportive, and structurally on the smaller side. Reading and math proficiency runs above the Pennsylvania average, and the athletic and extracurricular scene is strong for a district this size."),
         ("Is Dillsburg rural, small-town, or suburban?",
             "The borough itself is genuine small-town — 2,700 people, a square, a couple of streets of downtown. Step a few minutes outside the borough into Carroll Township and it turns into a mix of newer suburban development and rural acreage. You can pick your flavor within a five-mile radius."),
         ("What about outdoor recreation?",
@@ -376,7 +376,7 @@ HARRISBURG = {
     "eyebrow": "Community Guide",
     "meta_title": "Harrisburg, PA Homes for Sale | Adam Druck Group",
     "meta_description": "Pennsylvania's capital city, a Susquehanna riverfront, and suburbs from historic rowhouses to the East Shore and West Shore.",
-    "dek": "Pennsylvania&rsquo;s capital city, a Susquehanna riverfront, and a metro that runs from historic rowhouse neighborhoods to some of the most sought-after school districts on the East Shore and West Shore.",
+    "dek": "Pennsylvania&rsquo;s capital city, a Susquehanna riverfront, and a metro that runs from historic rowhouse neighborhoods to the East Shore and West Shore school districts.",
     "sections": [
         ("What it feels like to live here",
             P("Harrisburg has been the state capital since 1812, and the whole city is organized around that fact — the domed Capitol building, the state office complex, the ring of professional services and law firms and lobbying shops that state government pulls in. The Susquehanna runs the entire western edge of the city, which is why so many of the postcards start with Riverfront Park or City Island. The <strong>City Beautiful</strong> movement — kicked off locally by Mira Lloyd Dock&rsquo;s 1900 speech — is why the park system, the esplanade, and the Capitol dedication (attended by Teddy Roosevelt in 1906) look the way they do today.")
@@ -391,7 +391,7 @@ HARRISBURG = {
             )
         ),
         ("School districts",
-            P("The metro is covered by a set of very different districts. Inside the city: <strong>Harrisburg City School District</strong>. On the East Shore: <strong>Central Dauphin</strong>, <strong>Susquehanna Township</strong>, and <strong>Lower Dauphin</strong> (Hummelstown area) each have their own character and scale. On the West Shore: <strong>Cumberland Valley</strong> and <strong>Camp Hill</strong> both draw families specifically for the schools. The metro-wide rule holds: parcel-level assignment, verify before you fall in love.")
+            P("The metro is covered by a set of very different districts. Inside the city: <strong>Harrisburg City School District</strong>. On the East Shore: <strong>Central Dauphin</strong>, <strong>Susquehanna Township</strong>, and <strong>Lower Dauphin</strong> (Hummelstown area) each have their own character and scale. On the West Shore: <strong>Cumberland Valley</strong> and <strong>Camp Hill</strong> are separate districts from the city. The metro-wide rule holds: parcel-level assignment, verify before you fall in love.")
         ),
         ("Commute &amp; connectivity",
             LI(
@@ -415,7 +415,7 @@ HARRISBURG = {
     ],
     "faqs": [
         ("Is Harrisburg city or the suburbs the better move?",
-            "Depends entirely on what you want. The city gives you rowhouse living, walkability, arts, restaurants, and the shortest possible commute to Capitol jobs — plus the Broad Street Market and the riverfront. The suburbs (especially Camp Hill, Cumberland Valley, and Lower Dauphin) give you the school districts and space that families with kids often prioritize. We work both sides of the river."),
+            "Depends entirely on what you want. The city gives you rowhouse living, walkability, arts, restaurants, and the shortest possible commute to Capitol jobs — plus the Broad Street Market and the riverfront. The suburbs (especially Camp Hill, Cumberland Valley, and Lower Dauphin) are separate school districts, with postwar and newer houses rather than city rowhouses. We work both sides of the river."),
         ("Can you commute from Harrisburg to Philadelphia?",
             "Yes, and a real number of people do. The Amtrak Keystone runs up to 13 weekday trains and hits Philadelphia in about 1h45m, with strong on-time performance. It&rsquo;s the reason Harrisburg is one of the more viable &ldquo;live cheaper, work in the city&rdquo; plays on the East Coast for hybrid schedules."),
         ("How stable is the local economy?",
