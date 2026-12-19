@@ -80,3 +80,10 @@ test('cancelled navigation releases the guard', async () => {
   assert.equal(ui.button.textContent,'Send');
   assert.ok(ui.submit());
 });
+test('Home Value offers the existing office phone without copying form data', () => {
+  const html = read('home-value.html');
+  const form = html.match(/<form\b[\s\S]*?<\/form>/)[0];
+  const phone = html.split('<footer')[1].match(/href="(tel:\+?\d{10,11})"/)[1];
+  assert.ok(form.includes('href="' + phone + '"'));
+  assert.doesNotMatch(form, /onclick|javascript:|mailto:/i);
+});
