@@ -23,6 +23,7 @@ buy_body = """
       Buy a home in <span class="italic">York, PA.</span>
     </h1>
     <p class="page-lead__lede">
+      Work with a York, PA real estate agent on the Adam Druck Group.
       From first-home buyers navigating PHFA programs to discerning clients seeking
       discreet representation — we negotiate, inspect, and advocate like the keys
       are our own. Licensed across Pennsylvania, Maryland, and Delaware.
@@ -150,6 +151,7 @@ sell_body = """
       Sell your home in <span class="italic">York, PA.</span>
     </h1>
     <p class="page-lead__lede">
+      Sell with a York, PA real estate agent at Coldwell Banker Realty.
       Coldwell Banker Realty's global reach paired with our York County roots.
       We price with precision, stage with purpose, and market with the same rigor
       we'd bring to our own homes.
@@ -178,6 +180,7 @@ sell_body = """
         <input type="hidden" name="_subject" value="Home Valuation Request from adamdruckgroup.com" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_blacklist" value="Please contact me by email — adam druck group, Please contact me by email - adam druck group" />
         <input type="hidden" name="_next" value="https://adamdruckgroup.com/thank-you.html" />
         <!-- Honeypot to block spam bots (real users don't see this field) -->
         <p class="contact__form-honeypot" aria-hidden="true">
@@ -847,7 +850,7 @@ pages = [
     ('home-value.html',  "What's My Home Worth in York, PA | Adam Druck Group", 'A real local home valuation for York County, PA — actual comparable sales, not an algorithm. Complimentary from the Adam Druck Group at Coldwell Banker Realty.', 'home-value.html', home_value_body, 'Home Value'),
     ('buy.html',         local_intent.BUY_TITLE, local_intent.BUY_DESC, 'buy.html', buy_body, 'Buy'),
     ('sell.html',        local_intent.SELL_TITLE, local_intent.SELL_DESC, 'sell.html', sell_body, 'Sell'),
-    ('homes-for-sale-york-pa.html', local_intent.HOMES_TITLE, local_intent.HOMES_DESC, 'homes-for-sale-york-pa.html', local_intent.HOMES_BODY, 'Homes for sale'),
+    ('homes-for-sale-york-pa.html', local_intent.HOMES_TITLE, local_intent.HOMES_DESC, 'homes-for-sale-york-pa.html', local_intent.homes_body(), 'Homes for sale'),
     ('invest.html',      'Real Estate Investment Services | Adam Druck Group', 'York County investor specialist: flips, BRRRR, buy-and-hold, and 1031 strategy. Off-market deal flow, underwriting, and contractor network.', 'invest.html', invest_body, 'Invest'),
     ('communities.html', 'Communities We Serve: PA, MD & DE | Adam Druck Group', 'York County communities and tri-state neighborhoods — Spring Garden, Dover, Dallastown, Aberdeen, Bel Air, and more.', 'communities.html', communities_body, 'Communities'),
     ('insights.html',    'Market Insights & Reports | Adam Druck Group', 'York County market reports, investor playbooks, and buyer/seller guides from the Adam Druck Group at Coldwell Banker Realty.', 'insights.html', insights_body, 'Insights'),

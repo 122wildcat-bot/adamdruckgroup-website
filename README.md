@@ -14,6 +14,15 @@ The contact form keeps its existing FormSubmit recipient and Katie's CC, with it
 
 The home page and [sales.html](sales.html) both read [`listings.json`](listings.json). There is no live MLS or IDX feed. A live feed would need an IDX agreement approved by Adam's office.
 
+The same file is also written into the HTML of `index.html`, `sales.html`, and `homes-for-sale-york-pa.html` so the current listings can be read without JavaScript. After any change to `listings.json`, rebuild those cards:
+
+```bash
+python3 _build_listings.py
+python3 _build_pages.py
+```
+
+`script.js` still replaces the listing grids when it loads. No GitHub workflow updates `listings.json`; listing changes are pull requests.
+
 One array, `listings`, drives every section. A daily update adds a row, removes a row, or changes `status` and the dates and prices that go with it.
 
 | `status` | Where it shows | Sorted by |
