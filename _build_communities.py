@@ -448,9 +448,32 @@ EAST_YORK = {
     "meta_title": "East York &amp; 17402 Homes for Sale | Adam Druck Group",
     "dek":"Explore ADG listings in ZIP code 17402 and compare your home with similar nearby sales.",
     "sections":[
+        ("East York, Springettsbury Township, and 17402",
+            P('The <a href="/communities/york.html">York, PA guide</a> describes East York / Springettsbury Township (17402) as postwar to modern subdivisions along the Route 30 corridor, with ranches, splits, and colonials, convenient to shopping and I-83.')
+            + P('Our office is at 2451 Kingston Ct, York, PA 17402. Call or text <a href="tel:+17174872579">(717) 487-2579</a>.')
+            + P('A longer read of the same facts is on <a href="/insights/east-york-and-17402.html">East York and 17402, York, PA</a>.')
+        ),
+        ("How 17402 relates to York City and Spring Garden",
+            P('The York guide notes that &ldquo;York&rdquo; is not one market. York City proper is the historic urban core, with a different school district, a different tax profile, and denser housing. East York (Springettsbury Township) is the postwar and modern suburb along the Route 30 corridor. Spring Garden Township sits between them.')
+            + P("A 17402 postal search does not define a municipal or school district boundary. School assignment is parcel-level.")
+        ),
+        ("Housing and roads already named on this site",
+            P("Housing types named for East York / Springettsbury Township (17402) are ranches, splits, and colonials in postwar to modern subdivisions along Route 30.")
+            + LI(
+                "<strong>Route 30</strong> — the corridor named for these East York subdivisions. The York guide lists Lancaster about 35 minutes east and Gettysburg about 30 minutes west on Route 30.",
+                "<strong>I-83</strong> — named as convenient from this area. The York guide lists I-83 as 25 minutes to Harrisburg, roughly 50 to Baltimore, and 90+ to DC.",
+                "<strong>Route 74</strong> — the Dallastown guide describes Route 74 as a direct shot, 15&ndash;20 minutes to downtown York or East York.",
+            )
+        ),
+        ("Schools named on the York guide",
+            P("There is no single York school district. The York guide names York Suburban for Spring Garden and parts of East York, and Central York for the northeast Route 30 corridor. Every parcel still needs its assigned schools verified. This page does not rank districts.")
+        ),
         ("Search by ZIP code",P('<a href="/search.html?place=17402">See current ADG listings in 17402</a>. This search uses postal addresses. It does not define a municipal or school district boundary.')),
         ("What could your home sell for?",P('Start with recent closed sales of similar homes. Compare finished living area, lot size, condition and updates before drawing conclusions from a neighborhood average. <a href="/home-value.html">Request a valuation for your address</a>.')),
-        ("Read the local market",P('<a href="/insights/york-county-market-indicators.html">Explore York County market indicators</a> and ask us for the latest comparable sales for your property.')),
+        ("Read the local market",
+            P('<a href="/insights/east-york-and-17402.html">Read East York and 17402, York, PA</a> for the guide facts and the York County November 2026 snapshot. Those figures are York County countywide, from the RAYAC November 2026 Housing Snapshot, source Bright MLS. They are not ZIP 17402 figures. Information deemed reliable but not guaranteed.')
+            + P('<a href="/insights/york-county-market-indicators.html">Explore York County market indicators</a> and ask us for the latest comparable sales for your property.')
+        ),
         ("Local resources",
             P("Official sites for the county, the township, and the city:")
             + LI(
@@ -461,8 +484,16 @@ EAST_YORK = {
             )
         ),
     ],
-    "faqs":[("How do I see listings from other brokerages?",'Use the <a href="https://adamdruck.sites.cbmoxi.com/search">full market search</a> and enter 17402.'),("What should I include with a valuation request?","Include the property address, significant renovations, approximate completion dates and your preferred timeline.")],
-    "related":[("York","/communities/york.html"),("Dallastown","/communities/dallastown.html")]
+    "faqs":[
+        ("How do I see listings from other brokerages?",'Use the <a href="https://adamdruck.sites.cbmoxi.com/search">full market search</a> and enter 17402.'),
+        ("What should I include with a valuation request?","Include the property address, significant renovations, approximate completion dates and your preferred timeline."),
+        ("Does a 17402 search define East York or a school district?", "No. A 17402 postal search does not define a municipal or school district boundary. School assignment is parcel-level."),
+    ],
+    "related":[
+        ("York","/communities/york.html"),
+        ("Dallastown","/communities/dallastown.html"),
+        ("East York and 17402, York, PA","/insights/east-york-and-17402.html"),
+    ]
 }
 COMMUNITIES = [EAST_YORK,YORK, DALLASTOWN, RED_LION, HANOVER, DILLSBURG, HARRISBURG]
 

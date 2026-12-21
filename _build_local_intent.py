@@ -10,6 +10,8 @@ import html
 import importlib.util
 import os
 
+from _listing_cards import grid_html
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 _snap_spec = importlib.util.spec_from_file_location(
     "market_snapshot", os.path.join(HERE, "_market_snapshot.py")
@@ -143,8 +145,8 @@ SELL_SECTION = f"""
     <p class="eyebrow">Sell my house in York, PA</p>
     <h2 style="font-family: var(--serif); color: var(--ink); font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.15; margin: 0 0 1rem;">List it, or compare a cash offer.</h2>
     <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
-      If you are selling in York, PA, two paths are worth comparing: list the home with
-      an agent, or accept a cash offer. The Adam Druck Group at Coldwell Banker Realty
+      If you are selling real estate in York, PA, two paths are worth comparing: list the home with
+      a real estate agent, or accept a cash offer. The Adam Druck Group at Coldwell Banker Realty
       will walk through both. One is not automatically the better deal. It depends on
       the house, what you need to net, and how you want the sale to go.
     </p>
@@ -192,7 +194,7 @@ BUY_SECTION = f"""
     <p class="eyebrow">I want to buy a house in York, PA</p>
     <h2 style="font-family: var(--serif); color: var(--ink); font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.15; margin: 0 0 1rem;">What to expect.</h2>
     <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
-      Buying in York, PA starts with a search and a conversation, not a stack of paperwork.
+      Buying real estate in York, PA starts with a search and a conversation, not a stack of paperwork.
       Search the homes our team has listed, or the full market if you want listings from
       other brokerages. Read the neighborhood guides. If you also need a sense of what
       your current home could sell for, ask for a valuation.
@@ -219,13 +221,17 @@ BUY_SECTION = f"""
 </section>
 """
 
-HOMES_BODY = f"""
+def homes_body():
+    newest = grid_html("newest")
+    pending = grid_html("pending")
+    return f"""
 <section class="page-lead">
   <div class="page-lead__inner">
     <p class="eyebrow page-lead__eyebrow">York, PA</p>
     <h1 class="page-lead__title">Homes for sale in <span class="italic">York, PA.</span></h1>
     <p class="page-lead__lede">
-      The Adam Druck Group is a real estate team at Coldwell Banker Realty in York.
+      The Adam Druck Group is a York, PA real estate team at Coldwell Banker Realty.
+      Adam Druck is a real estate agent serving buyers and sellers in York, PA.
       If you want to buy a house in York, PA, start with the listings, the neighborhoods,
       or a conversation. We are licensed in Pennsylvania, Maryland, and Delaware.
     </p>
@@ -234,6 +240,47 @@ HOMES_BODY = f"""
       <a href="https://adamdruck.sites.cbmoxi.com/search" class="btn btn--ghost" target="_blank" rel="noopener">Full market search</a>
       <a href="/buy.html" class="btn btn--ghost">How buying works</a>
     </div>
+  </div>
+</section>
+
+<section class="listings" id="listings" data-listing-section="newest" aria-labelledby="listings-title">
+  <div class="listings__inner">
+    <div class="listings__header">
+      <div>
+        <p class="eyebrow">On the market</p>
+        <h2 class="section-title" id="listings-title">
+          <span class="serif">Current listings.</span>
+          <span class="serif italic">Active and coming soon.</span>
+        </h2>
+      </div>
+      <a href="/search.html" class="btn btn--primary">Search ADG listings</a>
+    </div>
+    <div class="listings__grid" id="listings-grid" data-group="newest" aria-live="polite">
+      {newest}
+    </div>
+    <p class="listings__compliance">
+      Equal Housing Opportunity. Listed by Coldwell Banker Realty. Each office is independently owned and operated.
+    </p>
+  </div>
+</section>
+
+<section class="listings listings--plain" id="pending" data-listing-section="pending" aria-labelledby="pending-title">
+  <div class="listings__inner">
+    <div class="listings__header">
+      <div>
+        <p class="eyebrow">Under contract</p>
+        <h2 class="section-title" id="pending-title">
+          <span class="serif">Pending.</span>
+          <span class="serif italic">On the way to closing.</span>
+        </h2>
+      </div>
+    </div>
+    <div class="listings__grid" id="pending-grid" data-group="pending" aria-live="polite">
+      {pending}
+    </div>
+    <p class="listings__compliance">
+      Equal Housing Opportunity. Listed by Coldwell Banker Realty. Each office is independently owned and operated.
+    </p>
   </div>
 </section>
 
@@ -280,13 +327,17 @@ HOMES_BODY = f"""
 """
 
 
+# Kept for callers that still read a module-level body. Prefer homes_body().
+HOMES_BODY = None
+
+
 def write_homes_page(path=None):
     """Write the buyer landing page. Safe to call from the page builder."""
     html_out = shell(
         HOMES_TITLE,
         HOMES_DESC,
         "homes-for-sale-york-pa.html",
-        HOMES_BODY,
+        homes_body(),
         faq_jsonld(BUY_FAQS),
         breadcrumbs=[
             ("Home", "https://adamdruckgroup.com/"),

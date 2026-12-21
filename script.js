@@ -550,7 +550,10 @@ revealEls.forEach(el => io.observe(el));
       }
     })
     .catch(() => {
-      grids.forEach((grid) => showMessage(grid, 'Listings could not be loaded.'));
+      grids.forEach((grid) => {
+        if (grid.querySelector('.listing-card')) return;
+        showMessage(grid, 'Listings could not be loaded.');
+      });
     });
 })();
 
