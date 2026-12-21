@@ -1,8 +1,33 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-21",
   "source": "On-market rows come from the Bright MLS export. Sold rows come from the team closed-sales importer.",
   "searchUrl": "https://adamdruck.sites.cbmoxi.com/search",
   "listings": [
+    {
+      "mls": "PAYK2116726",
+      "status": "Coming Soon",
+      "price": 534900,
+      "address": "704 Seaton Dr",
+      "city": "York",
+      "state": "PA",
+      "zip": "17402",
+      "beds": 4,
+      "bathsFull": 3,
+      "bathsHalf": 1,
+      "sqft": 2372,
+      "listed": "2026-12-19",
+      "brokerage": "Coldwell Banker Realty",
+      "url": "https://adamdruck.sites.cbmoxi.com/search",
+      "image": "images/listings/payk2116726/front.jpg",
+      "gallery": [],
+      "side": "listing",
+      "propertyType": "Residential",
+      "soldPrice": null,
+      "closeDate": null,
+      "pendingDate": null,
+      "photoAllowed": true,
+      "imageAlt": "Front of 704 Seaton Dr, York, PA"
+    },
     {
       "mls": "PAYK2116424",
       "status": "Active",
@@ -30,7 +55,7 @@
     },
     {
       "mls": "PAYK2116208",
-      "status": "Coming Soon",
+      "status": "Active",
       "price": 274990,
       "address": "180 Winners Cir Dr, Unit 180",
       "city": "Red Lion",
@@ -106,7 +131,7 @@
     {
       "mls": "PAYK2115524",
       "status": "Active",
-      "price": 439900,
+      "price": 434900,
       "address": "13975 Wolf Rd",
       "city": "Felton",
       "state": "PA",
