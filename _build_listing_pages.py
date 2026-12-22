@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Generate one static HTML page per listing in listings.json.
 
-Pages live at listings/<slug>.html. Facts come only from listings.json.
-Sold listings stay labeled Sold and keep the credited team agents.
+Pages live at listings/<slug>.html. Card facts come from listings.json.
+Rich public details and photo galleries come from listing-details.json when
+that file has a matching MLS entry. Sold listings fall back to the card
+fields and keep the credited team agents.
 """
 from __future__ import annotations
 
@@ -11,6 +13,8 @@ import importlib.util
 import json
 import os
 import re
+from urllib.parse import quote_plus
+
 from _listing_cards import (
     _agent_label,
     _agent_names,
@@ -30,6 +34,7 @@ from _listing_cards import (
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LISTINGS_DIR = os.path.join(HERE, "listings")
+DETAILS_PATH = os.path.join(HERE, "listing-details.json")
 SITE = "https://adamdruckgroup.com"
 OFFICE_PHONE = "(717) 487-2579"
 OFFICE_TEL = "+17174872579"
@@ -89,6 +94,21 @@ shell = _shell_mod.shell
 jsonld_script = _shell_mod.jsonld_script
 
 
+def load_listing_details(path=None):
+    details_path = path or DETAILS_PATH
+    if not os.path.isfile(details_path):
+        return {}
+    with open(details_path, encoding="utf-8") as handle:
+        data = json.load(handle)
+    return data if isinstance(data, dict) else {}
+
+
+def details_for(listing, details_map):
+    mls = str(listing.get("mls") or "").strip()
+    row = details_map.get(mls) if mls else None
+    return row if isinstance(row, dict) else {}
+
+
 def _clip(text, limit):
     value = re.sub(r"\s+", " ", str(text or "")).strip()
     if len(value) <= limit:
@@ -146,7 +166,8 @@ def page_title(listing, used=None):
     return title
 
 
-def page_description(listing):
+def page_description(listing, details=None):
+    details = details or {}
     status = str(listing.get("status") or "Listing").strip()
     sold = group_of(listing) == "sold"
     amount = listing.get("soldPrice") if sold else listing.get("price")
@@ -156,9 +177,10 @@ def page_description(listing):
         facts.append(f"{listing.get('beds')} bed")
     if listing.get("bathsFull") is not None or listing.get("bathsHalf") is not None:
         facts.append(f"{_baths_label(listing)} bath")
-    if listing.get("sqft"):
+    sqft = details.get("sqftAboveGrade") or listing.get("sqft")
+    if sqft:
         try:
-            facts.append(f"{int(listing.get('sqft')):,} sq ft")
+            facts.append(f"{int(sqft):,} sq ft")
         except (TypeError, ValueError):
             pass
     mls = str(listing.get("mls") or "").strip()
@@ -173,7 +195,6 @@ def page_description(listing):
     text = " ".join(parts)
     if len(text) <= 160:
         return text
-    # Keep the MLS number when the full sentence is too long.
     short = " ".join(parts[:-1] + ["Adam Druck Group."])
     return short if len(short) <= 160 else _clip(short, 160)
 
@@ -202,6 +223,15 @@ def _local_image(src):
     if path.startswith("http://") or path.startswith("https://"):
         return path
     return "/" + path.lstrip("/")
+
+
+def _file_ok(src):
+    path = _safe_image(src)
+    if not path:
+        return False
+    if path.startswith("http://") or path.startswith("https://"):
+        return True
+    return os.path.isfile(os.path.join(HERE, path.lstrip("/")))
 
 
 def _photo_ok(listing):
@@ -243,7 +273,65 @@ def _availability(status):
     return ""
 
 
-def listing_jsonld(listing, slug, title, description, image_url):
+def _intish(value):
+    try:
+        return int(float(value))
+    except (TypeError, ValueError):
+        return None
+
+
+def _fmt_sqft(value):
+    number = _intish(value)
+    return f"{number:,}" if number is not None else ""
+
+
+def _fmt_acres(value):
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return ""
+    if number <= 0:
+        return ""
+    text = f"{number:.2f}".rstrip("0").rstrip(".")
+    return f"{text} acres"
+
+
+def _present(value):
+    if value in (None, "", [], {}):
+        return False
+    if isinstance(value, str) and not value.strip():
+        return False
+    return True
+
+
+def gallery_photos(listing, details):
+    photos = []
+    if listing.get("photoAllowed") is False:
+        return photos
+    gallery = details.get("gallery") if details else None
+    if isinstance(gallery, list):
+        for src in gallery:
+            path = _safe_image(src)
+            if path and path not in photos and _file_ok(path):
+                photos.append(path)
+    if photos:
+        return photos
+    if _photo_ok(listing):
+        lead = _safe_image(listing.get("image"))
+        if lead:
+            photos.append(lead)
+    extra = listing.get("gallery")
+    if isinstance(extra, list) and listing.get("photoAllowed") is not False:
+        for src in extra:
+            path = _safe_image(src)
+            if path and path not in photos and _file_ok(path):
+                photos.append(path)
+    return photos
+
+
+def listing_jsonld(listing, slug, title, description, image_url, details=None, photos=None):
+    details = details or {}
+    photos = photos or []
     canonical = f"{SITE}/listings/{slug}.html"
     sold = group_of(listing) == "sold"
     address = {
@@ -269,30 +357,45 @@ def listing_jsonld(listing, slug, title, description, image_url):
             baths = None
     if baths is not None:
         residence["numberOfBathroomsTotal"] = baths
-    if listing.get("sqft"):
+    sqft = details.get("sqftAboveGrade") or listing.get("sqft")
+    if sqft:
         try:
             residence["floorSize"] = {
                 "@type": "QuantitativeValue",
-                "value": int(listing.get("sqft")),
+                "value": int(sqft),
                 "unitCode": "FTK",
             }
         except (TypeError, ValueError):
             pass
-    if image_url:
+    if details.get("yearBuilt"):
+        residence["yearBuilt"] = details.get("yearBuilt")
+    gallery_urls = [_abs_image(src) for src in photos[:8] if _abs_image(src)]
+    if gallery_urls:
+        residence["image"] = gallery_urls if len(gallery_urls) > 1 else gallery_urls[0]
+    elif image_url:
         residence["image"] = image_url
+    if details.get("latitude") not in (None, "") and details.get("longitude") not in (None, ""):
+        residence["geo"] = {
+            "@type": "GeoCoordinates",
+            "latitude": details.get("latitude"),
+            "longitude": details.get("longitude"),
+        }
 
+    public_description = details.get("remarks") or description
     listing_node = {
         "@type": "RealEstateListing",
         "@id": canonical + "#listing",
         "name": title,
         "url": canonical,
-        "description": description,
+        "description": _clip(public_description, 5000),
         "about": residence,
         "broker": {"@id": f"{SITE}/#organization"},
     }
     if listing.get("listed"):
         listing_node["datePosted"] = listing.get("listed")
-    if image_url:
+    if gallery_urls:
+        listing_node["image"] = gallery_urls if len(gallery_urls) > 1 else gallery_urls[0]
+    elif image_url:
         listing_node["image"] = image_url
     if listing.get("mls"):
         listing_node["identifier"] = str(listing.get("mls"))
@@ -312,7 +415,43 @@ def listing_jsonld(listing, slug, title, description, image_url):
     return jsonld_script({"@context": "https://schema.org", **listing_node})
 
 
-def _facts_rows(listing):
+def _baths_detail(listing):
+    bits = []
+    if listing.get("bathsFull") is not None:
+        bits.append(f"{listing.get('bathsFull')} full")
+    if listing.get("bathsHalf") is not None:
+        bits.append(f"{listing.get('bathsHalf')} half")
+    label = _baths_label(listing)
+    if bits:
+        return f"{label} ({', '.join(bits)})"
+    return label
+
+
+def _sqft_highlight(listing, details):
+    above = details.get("sqftAboveGrade") or listing.get("sqft")
+    total = details.get("sqftTotalFinished")
+    below = details.get("sqftBelowGradeFinished")
+    above_label = _fmt_sqft(above)
+    total_label = _fmt_sqft(total)
+    below_n = _intish(below) or 0
+    if above_label and total_label and below_n > 0 and total_label != above_label:
+        return f"{above_label} sq ft above grade · {total_label} sq ft total finished"
+    if above_label:
+        return f"{above_label} sq ft"
+    if total_label:
+        return f"{total_label} sq ft"
+    return ""
+
+
+def _lot_label(details):
+    acres = _fmt_acres(details.get("lotAcres"))
+    lot_sqft = _fmt_sqft(details.get("lotSqft"))
+    if acres and lot_sqft:
+        return f"{acres} · {lot_sqft} sq ft"
+    return acres or (f"{lot_sqft} sq ft" if lot_sqft else "")
+
+
+def _facts_rows(listing, details):
     sold = group_of(listing) == "sold"
     rows = [
         ("Status", listing.get("status") or ""),
@@ -340,17 +479,10 @@ def _facts_rows(listing):
     if listing.get("beds") not in (None, ""):
         rows.append(("Bedrooms", listing.get("beds")))
     if listing.get("bathsFull") is not None or listing.get("bathsHalf") is not None:
-        bath_bits = []
-        if listing.get("bathsFull") is not None:
-            bath_bits.append(f"{listing.get('bathsFull')} full")
-        if listing.get("bathsHalf") is not None:
-            bath_bits.append(f"{listing.get('bathsHalf')} half")
-        rows.append(("Bathrooms", f"{_baths_label(listing)} ({', '.join(bath_bits)})" if bath_bits else _baths_label(listing)))
-    if listing.get("sqft"):
-        try:
-            rows.append(("Square feet", f"{int(listing.get('sqft')):,}"))
-        except (TypeError, ValueError):
-            pass
+        rows.append(("Bathrooms", _baths_detail(listing)))
+    sqft_label = _sqft_highlight(listing, details)
+    if sqft_label:
+        rows.append(("Square feet", sqft_label.replace(" sq ft", "")))
     if listing.get("mls"):
         rows.append(("MLS #", listing.get("mls")))
     if listing.get("brokerage"):
@@ -388,40 +520,269 @@ def _agent_block(listing):
     )
 
 
-def _gallery_html(listing):
-    photos = []
-    if _photo_ok(listing):
-        photos.append(_safe_image(listing.get("image")))
-    gallery = listing.get("gallery")
-    if isinstance(gallery, list) and listing.get("photoAllowed") is not False:
-        for src in gallery:
-            path = _safe_image(src)
-            if path and path not in photos:
-                local = path.lstrip("/")
-                if path.startswith("http") or os.path.isfile(os.path.join(HERE, local)):
-                    photos.append(path)
+def _remarks_html(remarks):
+    text = str(remarks or "").strip()
+    if not text:
+        return ""
+    blocks = [part.strip() for part in re.split(r"\n\s*\n", text) if part.strip()]
+    if len(blocks) == 1 and len(blocks[0]) > 420:
+        sentences = re.split(r"(?<=[.!?])\s+", blocks[0])
+        grouped = []
+        current = []
+        for sentence in sentences:
+            current.append(sentence)
+            if len(current) >= 3:
+                grouped.append(" ".join(current))
+                current = []
+        if current:
+            grouped.append(" ".join(current))
+        blocks = grouped or blocks
+    paragraphs = "".join(f"<p>{_esc(block)}</p>" for block in blocks)
+    return (
+        '<section class="listing-copy">'
+        "<h2>About this home</h2>"
+        f'<div class="listing-copy__remarks">{paragraphs}</div>'
+        "</section>"
+    )
+
+
+def _detail_grid(title, rows):
+    items = [(label, value) for label, value in rows if _present(value)]
+    if not items:
+        return ""
+    cells = "".join(
+        "<div class='listing-specs__item'>"
+        f"<dt>{_esc(label)}</dt><dd>{_esc(value)}</dd>"
+        "</div>"
+        for label, value in items
+    )
+    return (
+        f'<section class="listing-specs"><h2>{_esc(title)}</h2>'
+        f'<dl class="listing-specs__grid">{cells}</dl></section>'
+    )
+
+
+def _hoa_label(details):
+    fee = details.get("hoaFee")
+    includes = details.get("hoaIncludes")
+    money = _money(fee) if fee not in (None, "") else ""
+    if money and includes:
+        return f"{money}/month · {includes}"
+    if money:
+        return f"{money}/month"
+    return includes or ""
+
+
+def _structured_details(listing, details):
+    sold = group_of(listing) == "sold"
+    overview = [
+        ("Status", listing.get("status") or ""),
+        ("Property type", listing.get("propertyType") or ""),
+        ("Style", details.get("style") or ""),
+        ("Stories / levels", details.get("stories") or ""),
+        ("Year built", details.get("yearBuilt") or ""),
+        ("Subdivision", details.get("subdivision") or ""),
+        ("County", details.get("county") or ""),
+        ("Listed date", _format_date(listing.get("listed")) or listing.get("listed") or ""),
+        ("MLS #", listing.get("mls") or ""),
+    ]
+    if sold:
+        overview = [row for row in overview if row[0] != "Listed date"]
+        if listing.get("closeDate"):
+            overview.append(("Close date", _format_date(listing.get("closeDate")) or listing.get("closeDate")))
+    interior = [
+        ("Above-grade sq ft", _fmt_sqft(details.get("sqftAboveGrade") or listing.get("sqft"))),
+        ("Below-grade finished sq ft", _fmt_sqft(details.get("sqftBelowGradeFinished")) if (_intish(details.get("sqftBelowGradeFinished")) or 0) > 0 else ""),
+        ("Total finished sq ft", _fmt_sqft(details.get("sqftTotalFinished"))),
+        ("Bedrooms", listing.get("beds") if listing.get("beds") not in (None, "") else ""),
+        ("Bathrooms", _baths_detail(listing) if listing.get("bathsFull") is not None or listing.get("bathsHalf") is not None else ""),
+        ("Basement", details.get("basement") or ""),
+        ("Heating", details.get("heating") or ""),
+        ("Cooling", details.get("cooling") or ""),
+        ("Fuel", details.get("fuel") or ""),
+        ("Flooring", details.get("flooring") or ""),
+        ("Fireplace", details.get("fireplace") or ""),
+        ("Appliances", details.get("appliances") or ""),
+        ("Rooms", details.get("rooms") or ""),
+    ]
+    exterior = [
+        ("Lot size", _lot_label(details)),
+        ("Exterior", details.get("exterior") or ""),
+        ("Roof", details.get("roof") or ""),
+        ("Garage and parking", details.get("garage") or details.get("parking") or ""),
+        ("Water", details.get("water") or ""),
+        ("Sewer", details.get("sewer") or ""),
+    ]
+    taxes = details.get("annualTaxes")
+    schools = [
+        ("Annual taxes", _money(taxes) if taxes not in (None, "") else ""),
+        ("HOA / condo fee", _hoa_label(details)),
+        ("School district", details.get("schoolDistrict") or ""),
+        ("Elementary school", details.get("elementarySchool") or ""),
+        ("Middle school", details.get("middleSchool") or ""),
+        ("High school", details.get("highSchool") or ""),
+    ]
+    blocks = [
+        _detail_grid("Property overview", overview),
+        _detail_grid("Interior and systems", interior),
+        _detail_grid("Exterior, lot, and utilities", exterior),
+        _detail_grid("Taxes, HOA, and schools", schools),
+    ]
+    html_blocks = "".join(block for block in blocks if block)
+    if html_blocks:
+        return html_blocks
+    facts = "".join(
+        f"<tr><th scope='row'>{_esc(label)}</th><td>{_esc(value)}</td></tr>"
+        for label, value in _facts_rows(listing, details)
+    )
+    return (
+        "<section class='listing-specs'><h2>Property facts</h2>"
+        "<table class='listing-detail__facts'><tbody>"
+        f"{facts}</tbody></table></section>"
+    )
+
+
+def _hero_html(listing, photos):
     street = listing.get("address") or "this property"
+    count = len(photos)
     if not photos:
         sold = group_of(listing) == "sold"
         label = "Adam Druck Group" if sold else "Photo coming soon"
         return (
-            '<div class="listing-detail__placeholder">'
-            f"<span>{_esc(label)}</span></div>"
+            '<div class="listing-hero listing-hero--empty">'
+            f'<div class="listing-detail__placeholder"><span>{_esc(label)}</span></div>'
+            "</div>"
         )
-    figures = []
-    for index, src in enumerate(photos):
-        alt = listing.get("imageAlt") if index == 0 else f"Photo of {street}"
-        figures.append(
-            "<figure>"
+
+    def img_tag(src, index, extra=""):
+        alt = listing.get("imageAlt") if index == 0 else f"Photo {index + 1} of {street}"
+        loading = "" if index == 0 else ' loading="lazy"'
+        return (
             f'<img src="{_esc(_local_image(src))}" alt="{_esc(alt or f"Photo of {street}")}" '
-            'width="1280" height="854" decoding="async"'
-            + (' loading="lazy"' if index else "")
-            + " /></figure>"
+            f'width="1200" height="800" decoding="async"{loading}{extra} />'
         )
-    return f'<div class="listing-detail__gallery">{"".join(figures)}</div>'
+
+    layout = (
+        "is-one" if count == 1
+        else "is-two" if count == 2
+        else "is-three" if count == 3
+        else "is-four" if count == 4
+        else "is-many"
+    )
+    tiles = []
+    preview = photos[:5] if count >= 5 else photos
+    for index, src in enumerate(preview):
+        role = "listing-hero__main" if index == 0 else "listing-hero__tile"
+        tiles.append(
+            f'<button type="button" class="{role}" data-gallery-open="{index}" '
+            f'aria-label="Open photo {index + 1} of {count}">'
+            f"{img_tag(src, index)}</button>"
+        )
+    thumbs = []
+    if count > 1:
+        for index, src in enumerate(photos):
+            thumbs.append(
+                f'<button type="button" class="listing-hero__thumb" data-gallery-open="{index}" '
+                f'aria-label="Show photo {index + 1}">'
+                f"{img_tag(src, index)}</button>"
+            )
+    see_all = ""
+    if count > 1:
+        see_all = (
+            f'<button type="button" class="listing-hero__all" data-gallery-open="0">'
+            f"See all {count} photos</button>"
+        )
+    thumbs_html = (
+        f'<div class="listing-hero__thumbs" aria-label="Listing photos">{"".join(thumbs)}</div>'
+        if thumbs
+        else ""
+    )
+    payload = html.escape(json.dumps([_local_image(src) for src in photos]), quote=True)
+    return f"""
+<div class="listing-hero {layout}" data-listing-gallery data-gallery="{payload}">
+  <div class="listing-hero__stage">
+    {''.join(tiles)}
+    <span class="listing-hero__count">1 / {count}</span>
+    {see_all}
+  </div>
+  {thumbs_html}
+</div>
+<div class="listing-lightbox" id="listingLightbox" hidden>
+  <div class="listing-lightbox__dialog" role="dialog" aria-modal="true" aria-label="Listing photo gallery">
+    <button type="button" class="listing-lightbox__close" data-gallery-close aria-label="Close gallery">Close</button>
+    <button type="button" class="listing-lightbox__nav listing-lightbox__nav--prev" data-gallery-prev aria-label="Previous photo">Prev</button>
+    <img class="listing-lightbox__image" alt="" />
+    <button type="button" class="listing-lightbox__nav listing-lightbox__nav--next" data-gallery-next aria-label="Next photo">Next</button>
+    <p class="listing-lightbox__count" data-gallery-count></p>
+  </div>
+</div>
+"""
 
 
-def listing_body(listing, slug):
+def _highlights_html(listing, details):
+    sold = group_of(listing) == "sold"
+    status = str(listing.get("status") or "Listing")
+    amount = listing.get("soldPrice") if sold else listing.get("price")
+    price = _money(amount) if amount not in (None, "") else ""
+    items = []
+    if price:
+        items.append(("Price", price))
+    items.append(("Status", status))
+    if listing.get("beds") not in (None, ""):
+        items.append(("Beds", listing.get("beds")))
+    if listing.get("bathsFull") is not None or listing.get("bathsHalf") is not None:
+        items.append(("Baths", _baths_detail(listing)))
+    sqft = _sqft_highlight(listing, details)
+    if sqft:
+        items.append(("Sq ft", sqft))
+    lot = _lot_label(details)
+    if lot:
+        items.append(("Lot", lot))
+    if details.get("yearBuilt"):
+        items.append(("Year built", details.get("yearBuilt")))
+    if listing.get("mls"):
+        items.append(("MLS #", listing.get("mls")))
+    cells = []
+    for label, value in items:
+        extra = ""
+        if label == "Status":
+            extra = f' <span class="listing-card__status {status_class(status)}">{_esc(value)}</span>'
+            cells.append(
+                f'<div class="listing-highlights__item"><span>{_esc(label)}</span>{extra}</div>'
+            )
+        else:
+            cells.append(
+                f'<div class="listing-highlights__item"><span>{_esc(label)}</span><strong>{_esc(value)}</strong></div>'
+            )
+    return f'<div class="listing-highlights">{"".join(cells)}</div>'
+
+
+def _tour_map_html(listing, details):
+    buttons = []
+    tour = _safe_http_url(details.get("virtualTourUrl") or "")
+    if tour:
+        buttons.append(
+            f'<a class="btn btn--primary" href="{_esc(tour)}" target="_blank" rel="noopener">3D / Virtual Tour</a>'
+        )
+    lat = details.get("latitude")
+    lng = details.get("longitude")
+    if lat not in (None, "") and lng not in (None, ""):
+        maps = f"https://www.google.com/maps/search/?api=1&query={lat},{lng}"
+    else:
+        maps = "https://www.google.com/maps/search/?api=1&query=" + quote_plus(full_address(listing))
+    buttons.append(
+        f'<a class="btn btn--ghost" href="{_esc(maps)}" target="_blank" rel="noopener">View on Google Maps</a>'
+    )
+    return (
+        '<section class="listing-tour">'
+        "<h2>Tour and map</h2>"
+        f'<div class="page-lead__cta listing-tour__cta">{"".join(buttons)}</div>'
+        "</section>"
+    )
+
+
+def listing_body(listing, slug, details=None):
+    details = details or {}
     sold = group_of(listing) == "sold"
     status = str(listing.get("status") or "Listing")
     street = listing.get("address") or "Listing"
@@ -432,6 +793,7 @@ def listing_body(listing, slug):
     parent_label = "Recent Sales" if sold else "Homes for Sale"
     moxi = _safe_http_url(listing.get("url") or "")
     community = _community_links(listing)
+    photos = gallery_photos(listing, details)
 
     notice = ""
     if sold:
@@ -456,11 +818,6 @@ def listing_body(listing, slug):
             "This listing is Coming Soon."
             "</p>"
         )
-
-    facts = "".join(
-        f"<tr><th scope='row'>{_esc(label)}</th><td>{_esc(value)}</td></tr>"
-        for label, value in _facts_rows(listing)
-    )
 
     cta = []
     if moxi:
@@ -502,6 +859,8 @@ def listing_body(listing, slug):
     if listing.get("closeDate"):
         date_bits.append(f"Closed {_format_date(listing.get('closeDate')) or listing.get('closeDate')}")
     date_context = " · ".join(date_bits)
+    credit = details.get("listingCredit") or ""
+    credit_html = f"<p>{_esc(credit)}</p>" if credit else ""
 
     return f"""
 <nav class="listing-detail__crumb" aria-label="Breadcrumb">
@@ -521,23 +880,20 @@ def listing_body(listing, slug):
     <h1 class="page-lead__title">{_esc(address)}</h1>
     {f'<p class="listing-detail__price">{_esc(price)}</p>' if price else ""}
     {notice}
+    {_highlights_html(listing, details)}
     <p class="page-lead__lede">{_esc(BROKERAGE_LINE)} · {OFFICE_ADDRESS} · {OFFICE_PHONE}</p>
     <div class="page-lead__cta">{"".join(cta)}</div>
   </div>
 </section>
 
-<section class="section">
-  <div class="section__inner listing-detail__layout">
-    {_gallery_html(listing)}
-    <div>
-      <h2>Property facts</h2>
-      <table class="listing-detail__facts">
-        <tbody>
-          {facts}
-        </tbody>
-      </table>
-      {_agent_block(listing)}
-    </div>
+<section class="section listing-detail">
+  <div class="section__inner">
+    {_hero_html(listing, photos)}
+    {_remarks_html(details.get("remarks"))}
+    {_structured_details(listing, details)}
+    {_tour_map_html(listing, details)}
+    {_agent_block(listing)}
+    <div class="page-lead__cta listing-detail__cta-bottom">{"".join(cta)}</div>
   </div>
 </section>
 
@@ -547,6 +903,7 @@ def listing_body(listing, slug):
     <p class="listing-detail__links">{" · ".join(related)}</p>
     <div class="listing-detail__compliance">
       <p><strong>{_esc(BROKERAGE_LINE)}</strong></p>
+      {credit_html}
       <p>{_esc(OFFICE_ADDRESS)}</p>
       <p>Public business phone: <a href="tel:{OFFICE_TEL}">{OFFICE_PHONE}</a></p>
       <p>Equal Housing Opportunity</p>
@@ -558,19 +915,29 @@ def listing_body(listing, slug):
 """
 
 
-def render_listing_page(listing, slug, title, description):
+def render_listing_page(listing, slug, title, description, details=None):
+    details = details or {}
     sold = group_of(listing) == "sold"
     parent_name = "Recent Sales" if sold else "Homes for Sale"
     parent_url = f"{SITE}/sales.html" if sold else f"{SITE}/homes-for-sale-york-pa.html"
     canonical_slug = f"listings/{slug}.html"
     canonical = f"{SITE}/{canonical_slug}"
-    image_url = _abs_image(listing.get("image")) if _photo_ok(listing) else HERO_IMAGE
-    extra = listing_jsonld(listing, slug, title, description, image_url if _photo_ok(listing) else "")
+    photos = gallery_photos(listing, details)
+    image_url = _abs_image(photos[0]) if photos else (_abs_image(listing.get("image")) if _photo_ok(listing) else HERO_IMAGE)
+    extra = listing_jsonld(
+        listing,
+        slug,
+        title,
+        description,
+        image_url if photos or _photo_ok(listing) else "",
+        details,
+        photos,
+    )
     return shell(
         html.escape(title, quote=True),
         html.escape(description, quote=True),
         canonical_slug,
-        listing_body(listing, slug),
+        listing_body(listing, slug, details),
         extra,
         breadcrumbs=[
             ("Home", f"{SITE}/"),
@@ -578,8 +945,8 @@ def render_listing_page(listing, slug, title, description):
             (str(listing.get("address") or "Listing"), canonical),
         ],
         og_image=image_url,
-        og_image_width="1280" if _photo_ok(listing) else "2560",
-        og_image_height="854" if _photo_ok(listing) else "1707",
+        og_image_width="1200" if photos or _photo_ok(listing) else "2560",
+        og_image_height="800" if photos or _photo_ok(listing) else "1707",
     )
 
 
@@ -594,6 +961,7 @@ def write_slug_map(mapping):
 
 def build_listing_pages():
     listings, _limit = load_listings()
+    details_map = load_listing_details()
     mapping = listing_slugs(listings)
     os.makedirs(LISTINGS_DIR, exist_ok=True)
     used_titles = set()
@@ -606,9 +974,10 @@ def build_listing_pages():
         slug = mapping.get(mls)
         if not slug:
             continue
+        details = details_for(listing, details_map)
         title = page_title(listing, used_titles)
-        description = page_description(listing)
-        html_out = render_listing_page(listing, slug, title, description)
+        description = page_description(listing, details)
+        html_out = render_listing_page(listing, slug, title, description, details)
         filename = f"{slug}.html"
         path = os.path.join(LISTINGS_DIR, filename)
         with open(path, "w", encoding="utf-8") as handle:
