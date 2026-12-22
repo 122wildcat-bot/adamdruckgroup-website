@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - listings.json
+      - listing-details.json
       - _listing_cards.py
       - _build_listings.py
       - _build_listing_pages.py

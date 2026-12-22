@@ -14,9 +14,10 @@ The contact form keeps its existing FormSubmit recipient and Katie's CC, with it
 
 The home page and [sales.html](sales.html) both read [`listings.json`](listings.json). There is no live MLS or IDX feed. A live feed would need an IDX agreement approved by Adam's office.
 
-The same file is also written into the HTML of `index.html`, `sales.html`, and `homes-for-sale-york-pa.html` so the current listings can be read without JavaScript. `_build_listings.py` also writes one static page per listing at `listings/<slug>.html` and rebuilds `sitemap.xml`. After any change to `listings.json`, rebuild those files:
+The same file is also written into the HTML of `index.html`, `sales.html`, and `homes-for-sale-york-pa.html` so the current listings can be read without JavaScript. `_build_listings.py` also writes one static page per listing at `listings/<slug>.html` and rebuilds `sitemap.xml`. Current listing pages also read public remarks, MLS facts, and gallery paths from [`listing-details.json`](listing-details.json). Sold listings fall back to the card fields when that file has no matching MLS entry. After any change to `listings.json` or `listing-details.json`, rebuild those files:
 
 ```bash
+python3 scripts/sync_listing_details.py
 python3 _build_pages.py
 python3 _build_listings.py
 ```
@@ -57,7 +58,7 @@ Active, Coming Soon, and Pending cards already have an `image` field. Leave it `
 "imageAlt": "Front of 653 Broadway, Hanover, PA"
 ```
 
-Use the lowercase MLS number in the path. `photoAllowed` stays `true` on these rows. One card photo is enough. Do not fill `gallery`.
+Use the lowercase MLS number in the path. `photoAllowed` stays `true` on these rows. One card photo is enough for the home and sales grids. Full galleries for current listings live in `listing-details.json` and `images/listings/<mls>/01.jpg` and after. Do not add gallery photos to buyer-side sold rows.
 
 These eight listings now use a photo from Adam's own gallery. `01.jpg` is the front, except 426 Jennifer Dr and 478 Rear Wasp St. Those `01` files are twilight shots with a replaced sky, so the card uses `02` instead: the daytime front on Jennifer, and the side entry on Wasp. A small Bright MLS mark sat in the bottom-left corner and was cropped off the lawn.
 
@@ -101,7 +102,7 @@ Copy an existing Active or Pending object and replace the values from the MLS sh
 - `sqft` is a number. Use null when the sheet has no square footage.
 - `url` is the Moxi listing page when one exists. Otherwise use `searchUrl`.
 - `image` is a path such as `images/listings/payk2113766/front.jpg`, or `null`.
-- Use a photo only when you know it is that property. Resize it to about 1280 pixels on the long side, JPEG quality around 70. The card loads `image` only. `gallery` is optional and is not shown.
+- Use a photo only when you know it is that property. Resize the card photo to about 1280 pixels on the long side, JPEG quality around 70. The card loads `image` only. After the Moxi listing page exists, run `python3 scripts/sync_listing_details.py` to save the public details and the full gallery.
 - The twilight front of 13925 Wolf Rd is AI-altered. Do not use it. The card photo is the daytime front.
 
 ### Sold rows and the importer
