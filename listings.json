@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "source": "On-market rows come from the Bright MLS export. Sold rows come from the team closed-sales importer.",
   "searchUrl": "https://adamdruck.sites.cbmoxi.com/search",
   "listings": [
@@ -481,6 +481,33 @@
       "pendingDate": null,
       "photoAllowed": true,
       "imageAlt": "Front of 24 Lincoln Ave, Baltimore, MD"
+    },
+    {
+      "mls": "PAYK2113142",
+      "status": "Sold",
+      "side": "buyer",
+      "agents": [
+        "Adam Druck"
+      ],
+      "propertyType": "Residential",
+      "price": 305000,
+      "soldPrice": 305000,
+      "closeDate": "2026-12-21",
+      "pendingDate": null,
+      "address": "2343 Heather Rd",
+      "city": "York",
+      "state": "PA",
+      "zip": "17408",
+      "beds": 3,
+      "bathsFull": 2,
+      "bathsHalf": 0,
+      "sqft": 1536,
+      "listed": null,
+      "brokerage": "Coldwell Banker Realty",
+      "url": null,
+      "image": null,
+      "imageAlt": null,
+      "photoAllowed": false
     },
     {
       "mls": "PAYK2107306",
