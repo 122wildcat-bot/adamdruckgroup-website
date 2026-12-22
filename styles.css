@@ -2334,6 +2334,15 @@ a.hood {
   line-height: 1.8;
 }
 .listing-detail__links a { color: var(--cb-blue); }
+
+/* Long listing CTAs must wrap instead of overflowing the viewport. */
+.page-lead.listing-detail .page-lead__cta .btn {
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
+}
 .listing-detail__compliance {
   margin-top: 1.75rem;
   max-width: 75ch;
@@ -2344,6 +2353,21 @@ a.hood {
 .listing-detail__compliance p { margin: 0 0 0.45rem; }
 @media (max-width: 860px) {
   .listing-detail__layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .page-lead.listing-detail .page-lead__inner {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .page-lead.listing-detail .page-lead__cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .page-lead.listing-detail .page-lead__cta .btn {
+    width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
 }
 
 /* Light controls on dark photography and ink bands.
