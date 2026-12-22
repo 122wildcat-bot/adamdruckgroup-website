@@ -335,6 +335,47 @@ revealEls.forEach(el => io.observe(el));
     return Number.isInteger(total) ? String(total) : String(total);
   };
 
+  const slugifyPart = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const listingBaseSlug = (listing) => {
+    const parts = [listing.address, listing.city, listing.state, listing.zip].map(slugifyPart).filter(Boolean);
+    return parts.join('-') || slugifyPart(listing.mls || 'listing');
+  };
+  const listingSlugs = (listings) => {
+    const bases = new Map();
+    listings.forEach((listing) => {
+      const mls = String(listing.mls || '').trim();
+      if (!mls) return;
+      const base = listingBaseSlug(listing);
+      if (!bases.has(base)) bases.set(base, []);
+      bases.get(base).push(mls);
+    });
+    const mapping = {};
+    const used = new Set();
+    listings.forEach((listing) => {
+      const mls = String(listing.mls || '').trim();
+      if (!mls) return;
+      const base = listingBaseSlug(listing);
+      let slug = base;
+      if ((bases.get(base) || []).length > 1) {
+        const suffix = slugifyPart(mls);
+        slug = suffix ? `${base}-${suffix}` : base;
+      }
+      if (used.has(slug)) {
+        const suffix = slugifyPart(mls) || 'listing';
+        slug = `${base}-${suffix}`;
+        let n = 2;
+        while (used.has(slug)) {
+          slug = `${base}-${suffix}-${n}`;
+          n += 1;
+        }
+      }
+      used.add(slug);
+      mapping[mls] = slug;
+    });
+    return mapping;
+  };
+  let slugMap = {};
+
   const el = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -364,14 +405,18 @@ revealEls.forEach(el => io.observe(el));
     if (names.length) article.dataset.agents = names.join('|');
     const href = safeUrl(listing.url || '');
     const linked = Boolean(href) && (!sold || /\/listing\//.test(href));
-    const detail = !sold && /^[A-Z0-9-]{3,32}$/.test(listing.mls||'') && ['Active','Coming Soon','Pending','Under Contract'].includes(listing.status);
-    const destination = detail ? '/property.html?mls='+encodeURIComponent(listing.mls) : (linked ? href : (sold ? '' : SEARCH_URL));
+    const pageSlug = slugMap[listing.mls];
+    const page = pageSlug ? `/listings/${pageSlug}.html` : '';
+    const destination = page || (linked ? href : (sold ? '' : SEARCH_URL));
+    const internal = Boolean(page);
     const shell = document.createElement(destination ? 'a' : 'div');
     shell.className = 'listing-card__link';
     if (destination) {
       shell.href = destination;
-      shell.target = '_blank';
-      shell.rel = 'noopener';
+      if (!internal) {
+        shell.target = '_blank';
+        shell.rel = 'noopener';
+      }
     }
 
     const street = listing.address || 'Listing';
@@ -430,9 +475,9 @@ revealEls.forEach(el => io.observe(el));
 
     body.appendChild(el('p', 'listing-card__broker', String(listing.brokerage || BROKERAGE).trim() || BROKERAGE));
     if (listing.mls) body.appendChild(el('p', 'listing-card__mls', `MLS #${listing.mls}`));
-    if (destination && !sold) {
+    if (destination) {
       shell.appendChild(body);
-      const onListingPage = /\/listing\//.test(destination);
+      const onListingPage = internal || /\/listing\//.test(destination);
       body.appendChild(el('p', 'listing-card__cta', onListingPage ? 'View listing' : 'Search listings'));
     } else {
       shell.appendChild(body);
@@ -512,6 +557,7 @@ revealEls.forEach(el => io.observe(el));
     })
     .then((data) => {
       const listings = Array.isArray(data.listings) ? data.listings : [];
+      slugMap = listingSlugs(listings);
       const grouped = { newest: [], pending: [], sold: [] };
       listings.forEach((listing) => {
         const group = groupOf(listing);

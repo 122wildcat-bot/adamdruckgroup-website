@@ -8,12 +8,14 @@ Adam Druck is a York County native and team owner of the Adam Druck Group at Col
 
 - [Buy a home in York County](https://adamdruckgroup.com/buy.html)
 - [Homes for sale in York, PA](https://adamdruckgroup.com/homes-for-sale-york-pa.html): Adam Druck Group listings, neighborhood guides, and how buying works in York, PA.
+- [Individual listing pages](https://adamdruckgroup.com/listings/): One crawlable page per team listing, with address, status, price, and MLS number from the listing file. Sold pages stay labeled Sold.
+- [Sitemap](https://adamdruckgroup.com/sitemap.xml): Public URLs, including every `/listings/<slug>.html` page.
 - [Sell your home in York, PA](https://adamdruckgroup.com/sell.html)
 - [What's my home worth](https://adamdruckgroup.com/home-value.html)
 - [Invest in York County real estate](https://adamdruckgroup.com/invest.html)
 - [Communities we serve](https://adamdruckgroup.com/communities.html)
 - [Market insights](https://adamdruckgroup.com/insights.html)
-- [Recent sales](https://adamdruckgroup.com/sales.html)
+- [Recent sales](https://adamdruckgroup.com/sales.html): Closed sales, each linking to its `/listings/<slug>.html` page.
 - [Team](https://adamdruckgroup.com/team/)
 - [About](https://adamdruckgroup.com/about.html)
 - [Contact](https://adamdruckgroup.com/contact.html)

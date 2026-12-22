@@ -13,7 +13,7 @@ import json
 import os
 import re
 from datetime import datetime
-from urllib.parse import quote, urlparse
+from urllib.parse import urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LISTINGS_PATH = os.path.join(HERE, "listings.json")
@@ -21,6 +21,7 @@ SEARCH_URL = "https://adamdruck.sites.cbmoxi.com/search"
 BROKERAGE = "Coldwell Banker Realty"
 DETAIL_STATUSES = ("Active", "Coming Soon", "Pending", "Under Contract")
 MLS_RE = re.compile(r"^[A-Z0-9-]{3,32}$")
+SLUG_RE = re.compile(r"[^a-z0-9]+")
 
 PLACEHOLDER = (
     '<div class="listing-card__placeholder">'
@@ -80,6 +81,66 @@ def sort_key(listing, group):
     if group == "pending":
         return str(listing.get("pendingDate") or listing.get("listed") or "")
     return str(listing.get("listed") or "")
+
+
+def slugify_part(value):
+    text = SLUG_RE.sub("-", str(value or "").lower()).strip("-")
+    return text
+
+
+def listing_base_slug(listing):
+    parts = [
+        slugify_part(listing.get("address")),
+        slugify_part(listing.get("city")),
+        slugify_part(listing.get("state")),
+        slugify_part(listing.get("zip")),
+    ]
+    slug = "-".join(part for part in parts if part)
+    return slug or slugify_part(listing.get("mls") or "listing")
+
+
+def listing_slugs(listings):
+    """Map MLS number to a unique /listings/<slug>.html slug."""
+    rows = [row for row in listings if isinstance(row, dict)]
+    bases = {}
+    for listing in rows:
+        mls = str(listing.get("mls") or "").strip()
+        if not mls:
+            continue
+        bases.setdefault(listing_base_slug(listing), []).append(mls)
+
+    mapping = {}
+    used = set()
+    for listing in rows:
+        mls = str(listing.get("mls") or "").strip()
+        if not mls:
+            continue
+        base = listing_base_slug(listing)
+        slug = base
+        if len(bases.get(base) or []) > 1:
+            suffix = slugify_part(mls)
+            slug = f"{base}-{suffix}" if suffix else base
+        if slug in used:
+            suffix = slugify_part(mls) or "listing"
+            slug = f"{base}-{suffix}"
+            n = 2
+            while slug in used:
+                slug = f"{base}-{suffix}-{n}"
+                n += 1
+        used.add(slug)
+        mapping[mls] = slug
+    return mapping
+
+
+def listing_page_path(listing, slugs=None):
+    mls = str(listing.get("mls") or "").strip()
+    if not mls:
+        return ""
+    if slugs is None:
+        loaded, _limit = load_listings()
+        slugs = listing_slugs(loaded)
+    slug = slugs.get(mls)
+    return f"/listings/{slug}.html" if slug else ""
 
 
 def grouped_listings(listings):
@@ -181,7 +242,7 @@ def _side_label(listing):
     return ""
 
 
-def card_html(listing):
+def card_html(listing, slugs=None):
     sold = group_of(listing) == "sold"
     street = listing.get("address") or "Listing"
     place = ", ".join(part for part in (listing.get("city"), listing.get("state")) if part)
@@ -189,13 +250,10 @@ def card_html(listing):
     href = _safe_http_url(listing.get("url") or "")
     linked = bool(href) and (not sold or "/listing/" in href)
     mls = str(listing.get("mls") or "")
-    detail = (
-        (not sold)
-        and bool(MLS_RE.match(mls))
-        and listing.get("status") in DETAIL_STATUSES
-    )
-    if detail:
-        destination = "/property.html?mls=" + quote(mls, safe="")
+    page = listing_page_path(listing, slugs)
+    internal = bool(page)
+    if page:
+        destination = page
     elif linked:
         destination = href
     elif sold:
@@ -265,18 +323,21 @@ def card_html(listing):
     body_parts.append(f'<p class="listing-card__broker">{_esc(brokerage)}</p>')
     if mls:
         body_parts.append(f'<p class="listing-card__mls">MLS #{_esc(mls)}</p>')
-    if destination and not sold:
-        cta = "View listing" if "/listing/" in destination else "Search listings"
-        # Match the current script.js label: property.html links are not /listing/ URLs.
-        if destination.startswith("/property.html?"):
+    if destination:
+        if internal:
+            cta = "View listing"
+        elif "/listing/" in destination:
+            cta = "View listing"
+        else:
             cta = "Search listings"
         body_parts.append(f'<p class="listing-card__cta">{cta}</p>')
 
     body = f'<div class="listing-card__body">{"".join(body_parts)}</div>'
     if destination:
+        extra = "" if internal else ' target="_blank" rel="noopener"'
         shell = (
-            f'<a class="listing-card__link" href="{_esc(destination)}" '
-            f'target="_blank" rel="noopener">{media}{body}</a>'
+            f'<a class="listing-card__link" href="{_esc(destination)}"{extra}>'
+            f"{media}{body}</a>"
         )
     else:
         shell = f'<div class="listing-card__link">{media}{body}</div>'
@@ -295,7 +356,8 @@ def grid_html(group, listings=None, limit=None):
     if not rows:
         message = "No listings to show right now." if group == "newest" else "Nothing to show yet."
         return f'<p class="listings__status">{message}</p>'
-    return "\n      ".join(card_html(row) for row in rows)
+    slugs = listing_slugs(listings)
+    return "\n      ".join(card_html(row, slugs) for row in rows)
 
 
 def _find_grid_open(page_html, group, limit_attr=None):

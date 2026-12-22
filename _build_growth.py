@@ -66,6 +66,7 @@ def build(slug, title, intro, kind, extra=''):
     page_title = title + ' | Adam Druck Group'
     html=shell(
         page_title, intro, slug, body, head,
+        robots='noindex, follow' if kind=='property' else None,
         breadcrumbs=[
             ("Home", "https://adamdruckgroup.com/"),
             (title, "https://adamdruckgroup.com/" + slug),
