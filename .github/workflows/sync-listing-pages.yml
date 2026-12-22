@@ -1,0 +1,51 @@
+# Rebuild crawlable listing pages after listings.json (or the listing
+# builders) land on main. Listing data still arrives as pull requests.
+# This workflow only regenerates HTML, cards, and the sitemap.
+name: Sync listing pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - listings.json
+      - _listing_cards.py
+      - _build_listings.py
+      - _build_listing_pages.py
+      - _build_pages.py
+      - _build_sitemap.py
+      - _page-shell.py
+      - _build_local_intent.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-listing-pages
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    if: ${{ !contains(github.event.head_commit.message, '[skip listing-sync]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild listing pages, cards, and sitemap
+        run: |
+          python3 _build_listings.py
+          python3 -c "from _build_local_intent import write_homes_page; write_homes_page()"
+      - name: Commit generated files when they changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add listings index.html sales.html homes-for-sale-york-pa.html sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No listing page changes."
+            exit 0
+          fi
+          git commit -m "Sync listing pages from listings.json [skip listing-sync]"
+          git push

@@ -241,10 +241,18 @@ def blog_posting_jsonld(headline, canonical, description=None, date_published=No
     return jsonld_script(data)
 
 
-def shell(title, description, canonical_slug, body_html, extra_head="", *, robots=None, breadcrumbs=None, og_type="website"):
+def shell(title, description, canonical_slug, body_html, extra_head="", *, robots=None, breadcrumbs=None, og_type="website", og_image=None, og_image_width=None, og_image_height=None):
     canonical_url = f"https://adamdruckgroup.com/{canonical_slug}"
-    og_image = "https://adamdruckgroup.com/images/hero/york-hero.jpg"
+    og_image = og_image or "https://adamdruckgroup.com/images/hero/york-hero.jpg"
     # york-hero.jpg is 2560×1707. Do not advertise it as 1200×630.
+    og_image_width = og_image_width or ("2560" if og_image.endswith("/images/hero/york-hero.jpg") else "")
+    og_image_height = og_image_height or ("1707" if og_image.endswith("/images/hero/york-hero.jpg") else "")
+    og_size = ""
+    if og_image_width and og_image_height:
+        og_size = (
+            f'\n<meta property="og:image:width" content="{og_image_width}" />'
+            f'\n<meta property="og:image:height" content="{og_image_height}" />'
+        )
     robots_content = robots or "index, follow, max-image-preview:large"
     breadcrumb_block = breadcrumb_jsonld(breadcrumbs) if breadcrumbs else ""
 
@@ -268,9 +276,7 @@ def shell(title, description, canonical_slug, body_html, extra_head="", *, robot
 <meta property="og:description" content="{description}" />
 <meta property="og:type" content="{og_type}" />
 <meta property="og:url" content="{canonical_url}" />
-<meta property="og:image" content="{og_image}" />
-<meta property="og:image:width" content="2560" />
-<meta property="og:image:height" content="1707" />
+<meta property="og:image" content="{og_image}" />{og_size}
 <meta property="og:site_name" content="Adam Druck Group" />
 <meta property="og:locale" content="en_US" />
 
@@ -399,7 +405,7 @@ def shell(title, description, canonical_slug, body_html, extra_head="", *, robot
   </div>
 </footer>
 
-<script src="/script.js?v=20260702a"></script>
+<script src="/script.js?v=20261222a"></script>
 <!-- Privacy-friendly analytics (GoatCounter). Claim the site code
      'adamdruckgroup' at goatcounter.com to activate; harmless no-op until then. -->
 <script data-goatcounter="https://adamdruckgroup.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

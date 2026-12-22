@@ -17,6 +17,7 @@ const catalog=require('../listings.json').listings;
  const active=catalog.filter(x=>['Active','Coming Soon'].includes(x.status));
  await p.waitForSelector('#results article',{timeout:4000});
  assert.equal(await p.locator('#results article').count(),active.length);
+ assert.match(await p.locator('#results article a').first().getAttribute('href'), /^\/listings\/.+\.html$/);
  await p.fill('#filters [name=place]','No such place');assert.equal(await p.locator('#results article').count(),0);
  await p.click('#filters [type=reset]');await p.waitForSelector('#results article',{timeout:2000});
  await p.selectOption('#filters [name=status]','Pending');
@@ -24,16 +25,20 @@ const catalog=require('../listings.json').listings;
  for(const width of [390,1280]){
    await p.setViewportSize({width,height:844});
    await p.goto(origin+'property.html?mls='+active[0].mls+'&open=1&utm_campaign=test');
-   await p.waitForSelector('#details a[download]',{timeout:3000});
-   assert.equal(await p.inputValue('[name=mls]'),active[0].mls);
-   assert.equal(await p.inputValue('[name=request]'),'Open house sign-in');
-   assert.equal(await p.inputValue('[name=campaign]'),'test');
+   await p.waitForURL(/\/listings\/.+\.html$/,{timeout:4000});
+   assert.match(p.url(), /\/listings\/.+\.html$/);
+   assert.equal(await p.locator('h1').count(),1);
    assert.equal(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),true);
-   assert.equal(await p.locator('#details img[alt^="Scan"]').evaluate(img=>img.naturalWidth>0),true);
  }
- for(const mls of ['bogus',catalog.find(x=>x.status==='Sold').mls]){
+ for(const mls of ['bogus']){
    await p.goto(origin+'property.html?mls='+mls);await p.waitForFunction(()=>document.querySelector('#feedback').textContent!=='Loading listings…');
    assert.equal(await p.isVisible('#inquiry'),false);
+ }
+ {
+   const sold=catalog.find(x=>x.status==='Sold');
+   await p.goto(origin+'property.html?mls='+sold.mls);
+   await p.waitForURL(/\/listings\/.+\.html$/,{timeout:4000});
+   assert.match(await p.locator('body').innerText(), /sold/i);
  }
  for(const file of ['deal-list','index','contact','sell','home-value','communities/east-york']){
    await p.goto(origin+file+'.html');

@@ -2231,6 +2231,121 @@ a.hood {
   max-width: 62ch;
 }
 
+.listing-detail__crumb {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 0;
+}
+.listing-detail__crumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.55rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.listing-detail__crumb li:not(:last-child)::after {
+  content: ">";
+  margin-left: 0.55rem;
+  color: var(--line);
+}
+.listing-detail__crumb a { color: var(--cb-blue); }
+.listing-detail .listing-card__status {
+  position: static;
+  display: inline-block;
+}
+.listing-detail__price {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin: 0.4rem 0 0.8rem;
+  color: var(--ink);
+}
+.listing-detail__notice {
+  max-width: 62ch;
+  margin: 0 0 1rem;
+  color: var(--slate);
+  font-weight: 600;
+}
+.listing-detail__notice--sold { color: var(--ink); }
+.listing-detail__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.listing-detail__gallery {
+  display: grid;
+  gap: 0.85rem;
+}
+.listing-detail__gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--cream-dark);
+}
+.listing-detail__placeholder {
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cb-blue);
+  color: #fff;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.listing-detail h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.6rem;
+  margin: 0 0 1rem;
+  color: var(--ink);
+}
+.listing-detail__facts {
+  width: 100%;
+  border-collapse: collapse;
+}
+.listing-detail__facts th,
+.listing-detail__facts td {
+  text-align: left;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.listing-detail__facts th {
+  width: 42%;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.listing-detail__agents { margin-top: 1.75rem; }
+.listing-detail__agents ul {
+  margin: 0.6rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--slate);
+}
+.listing-detail__links {
+  color: var(--slate);
+  line-height: 1.8;
+}
+.listing-detail__links a { color: var(--cb-blue); }
+.listing-detail__compliance {
+  margin-top: 1.75rem;
+  max-width: 75ch;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.listing-detail__compliance p { margin: 0 0 0.45rem; }
+@media (max-width: 860px) {
+  .listing-detail__layout { grid-template-columns: 1fr; }
+}
+
 /* Light controls on dark photography and ink bands.
    Navy #012169 on white is 14.8:1. White on navy is 14.8:1.
    White on ink #0E1420 is 18.4:1. All clear WCAG AA (4.5:1). */

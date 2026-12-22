@@ -8,7 +8,46 @@
  const money=n=>Number(n)>0?Number(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}):'Price unavailable';
  const baths=r=>Number(r.bathsFull??r.baths??0)+Number(r.bathsHalf||0)*.5;
  const link=(title,url)=>{const a=create('a',title,'btn btn--ghost');a.href=url;return a;};
- const path=r=>'/property.html?mls='+encodeURIComponent(r.mls);
+ const slugifyPart=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const listingBaseSlug=r=>{
+   const parts=[r.address,r.city,r.state,r.zip].map(slugifyPart).filter(Boolean);
+   return parts.join('-')||slugifyPart(r.mls||'listing');
+ };
+ const listingSlugs=rows=>{
+   const bases=new Map();
+   rows.forEach(r=>{
+     const mls=String(r.mls||'').trim();
+     if(!mls)return;
+     const base=listingBaseSlug(r);
+     if(!bases.has(base))bases.set(base,[]);
+     bases.get(base).push(mls);
+   });
+   const mapping={}, used=new Set();
+   rows.forEach(r=>{
+     const mls=String(r.mls||'').trim();
+     if(!mls)return;
+     const base=listingBaseSlug(r);
+     let slug=base;
+     if((bases.get(base)||[]).length>1){
+       const suffix=slugifyPart(mls);
+       slug=suffix?`${base}-${suffix}`:base;
+     }
+     if(used.has(slug)){
+       const suffix=slugifyPart(mls)||'listing';
+       slug=`${base}-${suffix}`;
+       let n=2;
+       while(used.has(slug)){slug=`${base}-${suffix}-${n}`;n+=1;}
+     }
+     used.add(slug);
+     mapping[mls]=slug;
+   });
+   return mapping;
+ };
+ let slugMap={};
+ const path=r=>{
+   const slug=slugMap[r.mls];
+   return slug?('/listings/'+slug+'.html'):('/property.html?mls='+encodeURIComponent(r.mls));
+ };
  const address=r=>[r.address,r.city,r.state,r.zip].filter(Boolean).join(', ');
  const facts=r=>[r.status,money(amount(r)),r.propertyType,r.beds!=null?r.beds+' beds':'',r.bathsFull!=null||r.baths!=null?baths(r)+' baths':'',r.sqft?Number(r.sqft).toLocaleString()+' sq ft':''].filter(Boolean).join(' · ');
  function photo(r,src){
@@ -73,8 +112,13 @@
  if(view==='investors'){status.textContent='';el('inquiry').hidden=false;return;}
  fetch('/listings.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
    const rows=data.listings.filter(r=>/^[A-Z0-9-]{3,32}$/.test(r.mls||'')&&['Active','Coming Soon','Pending','Under Contract','Sold'].includes(r.status));
+   slugMap=listingSlugs(rows);
    if(view==='search')return search(rows,data.updated);
    const matches=rows.filter(r=>r.mls===query.get('mls'));
+   if(matches.length===1 && slugMap[matches[0].mls]){
+     location.replace('/listings/'+slugMap[matches[0].mls]+'.html');
+     return;
+   }
    status.textContent=matches.length===1?'Updated '+data.updated:'Listing unavailable. Please contact the team or search current listings.';
    if(matches.length===1)identify(matches[0]);
  }).catch(()=>{status.textContent='Unable to load listings. Please try again or use full market search.'});
