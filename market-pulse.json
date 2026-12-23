@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "updated": null,
+  "source": "7-county Home Platform export",
+  "notes": "Nightly automation writes this file. Leave a metric null until a real figure is available. Do not invent median prices, days on market, or counts.",
+  "areas": [
+    {
+      "id": "17402",
+      "label": "17402",
+      "kind": "zip",
+      "match": { "zip": "17402" },
+      "medianListPrice": null,
+      "medianSoldPrice": null,
+      "medianDaysOnMarket": null,
+      "activeCount": null,
+      "comingSoonCount": null,
+      "pendingCount": null,
+      "priceDropCount": null,
+      "backOnMarketCount": null
+    },
+    {
+      "id": "york-suburban",
+      "label": "York Suburban",
+      "kind": "school-district",
+      "match": { "schoolDistrict": "York Suburban" },
+      "medianListPrice": null,
+      "medianSoldPrice": null,
+      "medianDaysOnMarket": null,
+      "activeCount": null,
+      "comingSoonCount": null,
+      "pendingCount": null,
+      "priceDropCount": null,
+      "backOnMarketCount": null
+    },
+    {
+      "id": "dallastown",
+      "label": "Dallastown",
+      "kind": "school-district",
+      "match": { "schoolDistrict": "Dallastown", "city": "Dallastown" },
+      "medianListPrice": null,
+      "medianSoldPrice": null,
+      "medianDaysOnMarket": null,
+      "activeCount": null,
+      "comingSoonCount": null,
+      "pendingCount": null,
+      "priceDropCount": null,
+      "backOnMarketCount": null
+    },
+    {
+      "id": "red-lion",
+      "label": "Red Lion",
+      "kind": "school-district",
+      "match": { "schoolDistrict": "Red Lion", "city": "Red Lion" },
+      "medianListPrice": null,
+      "medianSoldPrice": null,
+      "medianDaysOnMarket": null,
+      "activeCount": null,
+      "comingSoonCount": null,
+      "pendingCount": null,
+      "priceDropCount": null,
+      "backOnMarketCount": null
+    },
+    {
+      "id": "spring-grove",
+      "label": "Spring Grove",
+      "kind": "school-district",
+      "match": { "schoolDistrict": "Spring Grove", "city": "Spring Grove" },
+      "medianListPrice": null,
+      "medianSoldPrice": null,
+      "medianDaysOnMarket": null,
+      "activeCount": null,
+      "comingSoonCount": null,
+      "pendingCount": null,
+      "priceDropCount": null,
+      "backOnMarketCount": null
+    },
+    {
+      "id": "central-york",
+      "label": "Central York",
+      "kind": "school-district",
+      "match": { "schoolDistrict": "Central York" },
+      "medianListPrice": null,
+      "medianSoldPrice": null,
+      "medianDaysOnMarket": null,
+      "activeCount": null,
+      "comingSoonCount": null,
+      "pendingCount": null,
+      "priceDropCount": null,
+      "backOnMarketCount": null
+    }
+  ],
+  "highlights": {
+    "comingSoon": [],
+    "priceDrops": [],
+    "backOnMarket": []
+  }
+}

@@ -22,6 +22,7 @@ STATIC_PAGES = [
     ("https://adamdruckgroup.com/sell.html", "weekly", "0.9"),
     ("https://adamdruckgroup.com/invest.html", "weekly", "0.9"),
     ("https://adamdruckgroup.com/home-value.html", "weekly", "0.9"),
+    ("https://adamdruckgroup.com/market-pulse.html", "weekly", "0.8"),
     ("https://adamdruckgroup.com/communities.html", "weekly", "0.8"),
     ("https://adamdruckgroup.com/insights.html", "weekly", "0.8"),
     ("https://adamdruckgroup.com/about.html", "monthly", "0.7"),

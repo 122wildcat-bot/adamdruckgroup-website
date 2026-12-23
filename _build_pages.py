@@ -31,7 +31,7 @@ buy_body = """
     <div class="page-lead__cta">
       <a href="/search.html" class="btn btn--ghost">Search ADG listings</a>
       <a href="https://adamdruck.sites.cbmoxi.com/search" target="_blank" rel="noopener" class="btn btn--primary">Search Homes</a>
-      <a href="/#contact" class="btn btn--ghost">Start a Buyer Call</a>
+      <a href="/market-pulse.html#alerts" class="btn btn--ghost">Price-drop alerts</a>
     </div>
   </div>
 </section>
@@ -168,21 +168,20 @@ sell_body = """
     <div class="valuation-cta">
       <div>
         <p class="eyebrow">Complimentary &amp; No Obligation</p>
-        <h2>What's your home worth <span style="font-style:italic; color: var(--celestial-light);">in today's market?</span></h2>
+        <h2>Real local home valuation. <span style="font-style:italic; color: var(--celestial-light);">Not a Zestimate.</span></h2>
         <p>
           A real local valuation — not an algorithmic estimate. We'll send a side-by-side
           analysis of recent comparable sales, active competition in your market, and a
           realistic price range. Usually within one business day.
         </p>
       </div>
-      <form class="valuation-form" method="POST" action="https://formsubmit.co/yourrealtoradamd@gmail.com">
-        <!-- FormSubmit configuration -->
+      <form class="valuation-form lead-form" method="POST" action="https://formsubmit.co/yourrealtoradamd@gmail.com" data-lead-type="seller_valuation">
         <input type="hidden" name="_subject" value="Home Valuation Request from adamdruckgroup.com" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_blacklist" value="Please contact me by email — adam druck group, Please contact me by email - adam druck group" />
         <input type="hidden" name="_next" value="https://adamdruckgroup.com/thank-you.html" />
-        <!-- Honeypot to block spam bots (real users don't see this field) -->
+        <input type="hidden" name="type" value="seller_valuation" />
         <p class="contact__form-honeypot" aria-hidden="true">
           <label>Don't fill this out if you're human: <input name="_honey" tabindex="-1" autocomplete="off" /></label>
         </p>
@@ -191,23 +190,51 @@ sell_body = """
           <input name="address" placeholder="123 Main St, York PA 17402" required />
         </div>
         <div>
+          <label>School district / area</label>
+          <select name="schoolDistrict" required>
+            <option value="">Select a district or area</option>
+            <option>York Suburban</option>
+            <option>Dallastown</option>
+            <option>Red Lion</option>
+            <option>Spring Grove</option>
+            <option>Central York</option>
+            <option>Northeastern</option>
+            <option>West York</option>
+            <option>Dover</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label>Selling timeline</label>
+          <select name="timeline" required>
+            <option>ASAP / 0-3 months</option>
+            <option>3-6 months</option>
+            <option>6-12 months</option>
+            <option>Just curious</option>
+          </select>
+        </div>
+        <div>
+          <label>Full name</label>
+          <input name="name" autocomplete="name" required />
+        </div>
+        <div>
           <label>Email</label>
           <input type="email" name="email" placeholder="you@example.com" required />
         </div>
         <div>
-          <label>Phone (optional)</label>
-          <input type="tel" name="phone" placeholder="(717) 487-2579" />
+          <label>Phone</label>
+          <input type="tel" name="phone" placeholder="(717) 487-2579" required />
         </div>
         <div>
-          <label>Timeline</label>
-          <select name="timeline">
-            <option>Within 30 days</option>
-            <option>1–3 months</option>
-            <option>3–6 months</option>
-            <option>Just curious for now</option>
-          </select>
+          <label>Property notes (optional)</label>
+          <textarea name="notes" rows="3" placeholder="Condition, updates, or timing notes"></textarea>
         </div>
         <button type="submit" class="btn btn--primary">Request My Valuation</button>
+        <p class="lead-status" data-lead-status hidden></p>
+        <div class="lead-success" data-lead-success hidden>
+          <h3>Request received.</h3>
+          <p data-lead-success-copy></p>
+        </div>
       </form>
     </div>
   </div>
@@ -731,7 +758,7 @@ home_value_body = """
   <div class="page-lead__inner">
     <p class="eyebrow page-lead__eyebrow">Complimentary &amp; No Obligation</p>
     <h1 class="page-lead__title">
-      What&rsquo;s your home <span class="italic">actually worth?</span>
+      Real local home valuation. <span class="italic">Not a Zestimate.</span>
     </h1>
     <p class="page-lead__lede">
       Not an algorithm&rsquo;s guess. A real local valuation built from actual
@@ -751,7 +778,7 @@ home_value_body = """
         <ul class="feature-list" style="margin-top: 2rem;">
           <li><div class="ico">1</div><div>
             <h3>Tell us the address</h3>
-            <p>That&rsquo;s genuinely all we need to start &mdash; the form takes under a minute.</p>
+            <p>Share the property, school district, and how soon you might sell. The form takes about a minute.</p>
           </div></li>
           <li><div class="ico">2</div><div>
             <h3>We run the real analysis</h3>
@@ -763,11 +790,12 @@ home_value_body = """
           </div></li>
         </ul>
       </div>
-      <form class="contact__form" method="POST" action="https://formsubmit.co/yourrealtoradamd@gmail.com">
+      <form class="contact__form lead-form" method="POST" action="https://formsubmit.co/yourrealtoradamd@gmail.com" data-lead-type="seller_valuation" id="valuation">
         <input type="hidden" name="_subject" value="Home Value Request from adamdruckgroup.com" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_next" value="https://adamdruckgroup.com/thank-you.html" />
+        <input type="hidden" name="type" value="seller_valuation" />
         <p class="contact__form-honeypot" aria-hidden="true">
           <label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="_honey" tabindex="-1" autocomplete="off" /></label>
         </p>
@@ -775,24 +803,52 @@ home_value_body = """
           <span>Property address</span>
           <input type="text" name="address" placeholder="123 Main St, York PA 17402" required />
         </label>
+        <label class="contact__form-full">
+          <span>School district / area</span>
+          <select name="schoolDistrict" required>
+            <option value="">Select a district or area</option>
+            <option>York Suburban</option>
+            <option>Dallastown</option>
+            <option>Red Lion</option>
+            <option>Spring Grove</option>
+            <option>Central York</option>
+            <option>Northeastern</option>
+            <option>West York</option>
+            <option>Dover</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="contact__form-full">
+          <span>Selling timeline</span>
+          <select name="timeline" required>
+            <option>ASAP / 0-3 months</option>
+            <option>3-6 months</option>
+            <option>6-12 months</option>
+            <option>Just curious</option>
+          </select>
+        </label>
+        <label class="contact__form-full">
+          <span>Full name</span>
+          <input type="text" name="name" autocomplete="name" required />
+        </label>
         <label>
           <span>Email</span>
           <input type="email" name="email" required />
         </label>
         <label>
-          <span>Phone (optional)</span>
-          <input type="tel" name="phone" />
+          <span>Phone</span>
+          <input type="tel" name="phone" required />
         </label>
         <label class="contact__form-full">
-          <span>Timeline</span>
-          <select name="timeline">
-            <option>Within 30 days</option>
-            <option>1&ndash;3 months</option>
-            <option>3&ndash;6 months</option>
-            <option>Just curious for now</option>
-          </select>
+          <span>Property notes (optional)</span>
+          <textarea name="notes" rows="3" placeholder="Condition, updates, or timing notes"></textarea>
         </label>
         <button type="submit" class="btn btn--primary contact__form-full">Get My Home&rsquo;s Value</button>
+        <p class="lead-status contact__form-full" data-lead-status hidden></p>
+        <div class="lead-success" data-lead-success hidden>
+          <h3>Request received.</h3>
+          <p data-lead-success-copy></p>
+        </div>
         <p class="contact__form-note contact__form-full">
           By submitting, you agree to be contacted by the Adam Druck Group. We never share your information.
         </p>
@@ -822,7 +878,8 @@ privacy_body = """
     </p>
     <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
       The pixel is not given the name, email, phone number, or address you type into a form.
-      A visit to the thank-you page is counted as a lead. That count does not include what you typed.
+      When you open a listing card, the pixel may receive that listing&rsquo;s public address, status, and MLS number.
+      A seller valuation or buyer-alert request is counted as a lead. That count does not include what you typed.
     </p>
     <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
       You can review or opt out of ads from Meta in
@@ -846,8 +903,125 @@ privacy_body = """
 </section>
 """
 
+market_pulse_body = """
+<section class="page-lead">
+  <div class="page-lead__inner">
+    <p class="eyebrow page-lead__eyebrow">York County Market Pulse</p>
+    <h1 class="page-lead__title">
+      Price drops, back-on-market homes, <span class="italic">and local counts.</span>
+    </h1>
+    <p class="page-lead__lede">
+      Team listing counts come from the current Adam Druck Group listings file.
+      Price-drop, back-on-market, and median figures appear only after the nightly
+      Home Platform export writes them. Empty figures stay unpublished.
+    </p>
+    <div class="page-lead__cta">
+      <a href="#alerts" class="btn btn--primary">Get buyer alerts</a>
+      <a href="/home-value.html" class="btn btn--ghost">What&rsquo;s my home worth</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pulse" data-market-pulse>
+  <div class="section__inner">
+    <p class="eyebrow">School districts and 17402</p>
+    <h2 class="section-title">York County <span class="italic">market pulse.</span></h2>
+    <p class="pulse-updated" data-pulse-updated>Loading current listing counts.</p>
+    <div class="pulse-grid" data-pulse-areas></div>
+    <div class="pulse-highlights" data-pulse-highlights></div>
+  </div>
+</section>
+
+<section class="section section--cream" id="alerts">
+  <div class="section__inner">
+    <div class="two-col">
+      <div>
+        <p class="eyebrow">Buyer alerts</p>
+        <h2 class="section-title">York County price drops <span class="italic">and back-on-market homes.</span></h2>
+        <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.7; max-width: 55ch;">
+          Ask for instant alerts on Coming Soon, price drops, and back-on-market homes
+          in York and Central PA. Tell us the price range, school districts, and property type
+          you want, and the Adam Druck Group will follow up.
+        </p>
+      </div>
+      <form class="contact__form lead-form" method="POST" action="https://formsubmit.co/yourrealtoradamd@gmail.com" data-lead-type="buyer_alert">
+        <input type="hidden" name="_subject" value="Buyer Alert Request from adamdruckgroup.com" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" value="https://adamdruckgroup.com/thank-you.html" />
+        <input type="hidden" name="type" value="buyer_alert" />
+        <p class="contact__form-honeypot" aria-hidden="true">
+          <label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="_honey" tabindex="-1" autocomplete="off" /></label>
+        </p>
+        <label class="contact__form-full">
+          <span>Full name</span>
+          <input type="text" name="name" autocomplete="name" required />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" required />
+        </label>
+        <label>
+          <span>Phone</span>
+          <input type="tel" name="phone" required />
+        </label>
+        <label class="contact__form-full">
+          <span>Target price range</span>
+          <select name="priceRange" required>
+            <option value="">Select a range</option>
+            <option>Under $250,000</option>
+            <option>$250,000 – $350,000</option>
+            <option>$350,000 – $500,000</option>
+            <option>$500,000 – $750,000</option>
+            <option>$750,000+</option>
+          </select>
+        </label>
+        <fieldset class="contact__form-full" style="border:0; padding:0; margin:0;">
+          <legend style="font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--slate); margin-bottom:0.6rem;">Preferred school districts / areas</legend>
+          <div class="form-checkgrid">
+            <label><input type="checkbox" name="schoolDistricts" value="York Suburban" /> York Suburban</label>
+            <label><input type="checkbox" name="schoolDistricts" value="Dallastown" /> Dallastown</label>
+            <label><input type="checkbox" name="schoolDistricts" value="Red Lion" /> Red Lion</label>
+            <label><input type="checkbox" name="schoolDistricts" value="Spring Grove" /> Spring Grove</label>
+            <label><input type="checkbox" name="schoolDistricts" value="Central York" /> Central York</label>
+            <label><input type="checkbox" name="schoolDistricts" value="Northeastern" /> Northeastern</label>
+            <label><input type="checkbox" name="schoolDistricts" value="West York" /> West York</label>
+            <label><input type="checkbox" name="schoolDistricts" value="Dover" /> Dover</label>
+            <label><input type="checkbox" name="schoolDistricts" value="17402" /> 17402</label>
+            <label><input type="checkbox" name="schoolDistricts" value="Other" /> Other</label>
+          </div>
+        </fieldset>
+        <label class="contact__form-full">
+          <span>Property type</span>
+          <select name="propertyType" required>
+            <option value="">Select a type</option>
+            <option>Any</option>
+            <option>Residential</option>
+            <option>Townhouse</option>
+            <option>Condo</option>
+            <option>Multi-Family</option>
+            <option>Land</option>
+            <option>Commercial</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn--primary contact__form-full">Send me alerts</button>
+        <p class="lead-status contact__form-full" data-lead-status hidden></p>
+        <div class="lead-success" data-lead-success hidden>
+          <h3>You&rsquo;re on the list.</h3>
+          <p data-lead-success-copy></p>
+        </div>
+        <p class="contact__form-note contact__form-full">
+          By submitting, you agree to be contacted by the Adam Druck Group. We never share your information.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+"""
+
 pages = [
     ('home-value.html',  "What's My Home Worth in York, PA | Adam Druck Group", 'A real local home valuation for York County, PA — actual comparable sales, not an algorithm. Complimentary from the Adam Druck Group at Coldwell Banker Realty.', 'home-value.html', home_value_body, 'Home Value'),
+    ('market-pulse.html', 'York County Market Pulse & Buyer Alerts | Adam Druck Group', 'York County price-drop and back-on-market alerts, plus a market pulse for 17402, York Suburban, Dallastown, Red Lion, Spring Grove, and Central York. Figures appear only when the listing and market files contain them.', 'market-pulse.html', market_pulse_body, 'Market Pulse'),
     ('buy.html',         local_intent.BUY_TITLE, local_intent.BUY_DESC, 'buy.html', buy_body, 'Buy'),
     ('sell.html',        local_intent.SELL_TITLE, local_intent.SELL_DESC, 'sell.html', sell_body, 'Sell'),
     ('homes-for-sale-york-pa.html', local_intent.HOMES_TITLE, local_intent.HOMES_DESC, 'homes-for-sale-york-pa.html', local_intent.homes_body(), 'Homes for sale'),

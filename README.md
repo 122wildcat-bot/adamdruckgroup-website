@@ -163,3 +163,67 @@ Buyer-side rows stay `side: "buyer"`. An import keeps a front photo already save
 | `url` | Moxi page or search | null unless a real listing page is known |
 | `image` | path or null | path, or null when no usable photo |
 | `photoAllowed` | true | true when a front photo is saved; false on a buyer-side row with no photo |
+
+## Lead intake webhook
+
+Seller valuation and buyer-alert forms read one setting from [`site-config.js`](site-config.js):
+
+```js
+window.ADG_SITE_CONFIG = {
+  leadIntakeUrl: ""
+};
+```
+
+Paste the ADG Team Suite CMA / lead intake URL into `leadIntakeUrl`. Leave it blank until that endpoint is ready. Blank keeps the current FormSubmit email path, so the submit button still works.
+
+When `leadIntakeUrl` is set, the browser POSTs `application/json`:
+
+Seller valuation (`/home-value.html` and `/sell.html#valuation`):
+
+```json
+{
+  "type": "seller_valuation",
+  "address": "123 Main St, York PA 17402",
+  "schoolDistrict": "York Suburban",
+  "timeline": "ASAP / 0-3 months",
+  "name": "Full Name",
+  "email": "name@example.com",
+  "phone": "(717) 487-2579",
+  "notes": "",
+  "page": "/home-value.html",
+  "source": "website",
+  "submittedAt": "2026-12-23T18:00:00.000Z"
+}
+```
+
+Buyer alerts (`/market-pulse.html#alerts`):
+
+```json
+{
+  "type": "buyer_alert",
+  "name": "Full Name",
+  "email": "name@example.com",
+  "phone": "(717) 487-2579",
+  "priceRange": "$250,000 – $350,000",
+  "schoolDistricts": ["York Suburban", "17402"],
+  "propertyType": "Residential",
+  "page": "/market-pulse.html",
+  "source": "website",
+  "submittedAt": "2026-12-23T18:00:00.000Z"
+}
+```
+
+The intake endpoint must allow CORS from `https://adamdruckgroup.com`. If the POST fails, the form falls back to FormSubmit.
+
+## Market pulse file
+
+[`market-pulse.json`](market-pulse.json) is the nightly Home Platform drop. The home page and [`market-pulse.html`](market-pulse.html) read it with `listings.json`.
+
+- `updated`: ISO date or `null`
+- `source`: text label for the export
+- `areas[]`: one object per highlighted area (`17402`, York Suburban, Dallastown, Red Lion, Spring Grove, Central York)
+- Area metrics (`medianListPrice`, `medianSoldPrice`, `medianDaysOnMarket`, `activeCount`, `comingSoonCount`, `pendingCount`, `priceDropCount`, `backOnMarketCount`) stay `null` until a real figure is written. The page then shows “Not published yet.”
+- `match.zip` or `match.city` lets the page count current team listings from `listings.json`. School-district team counts stay unpublished unless `listings.json` later stores a district, because that file has city and ZIP only.
+- `highlights.comingSoon`, `highlights.priceDrops`, and `highlights.backOnMarket` are arrays. Each item may include `mls`, `address`, `city`, `state`, `zip`, `status`, `price`, `previousPrice`, `url`, and `schoolDistrict`. Empty arrays render a waiting state.
+
+Do not invent median prices, days on market, or counts. Do not change the `listings.json` schema to feed this section.

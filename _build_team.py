@@ -189,6 +189,7 @@ def nav_html():
       <a href="/communities.html">Communities</a>
       <a href="/team/">Team</a>
       <a href="/home-value.html">Home Value</a>
+      <a href="/market-pulse.html">Market Pulse</a>
       <a href="/insights.html">Insights</a>
       <a href="/contact.html">Contact</a>
       <a href="https://adamdruck.sites.cbmoxi.com/search" class="nav__cta" target="_blank" rel="noopener">Search Homes</a>
@@ -219,6 +220,7 @@ def footer_html():
       <a href="/communities.html">Communities</a>
       <a href="/team/">Team</a>
       <a href="/home-value.html">Home Value</a>
+      <a href="/market-pulse.html">Market Pulse</a>
       <a href="/insights.html">Insights</a>
       <a href="/review.html">Leave a Review</a>
       <a href="/contact.html">Contact</a>

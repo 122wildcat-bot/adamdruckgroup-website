@@ -133,7 +133,6 @@
 }
 </script>
 
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -154,6 +153,8 @@
   ]
 }
 </script>
+
+
 <!-- Meta Pixel -->
 <script>
 (function () {
@@ -172,7 +173,14 @@
   fbq("set", "autoConfig", false, id);
   fbq("init", id);
   fbq("track", "PageView");
-  if (/\/thank-you\.html$/.test(path)) fbq("track", "Lead");
+  if (/\/thank-you\.html$/.test(path)) {
+    var already = false;
+    try {
+      already = sessionStorage.getItem("adgLeadTracked") === "1";
+      sessionStorage.removeItem("adgLeadTracked");
+    } catch (err) {}
+    if (!already) fbq("track", "Lead");
+  }
 })();
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" referrerpolicy="no-referrer" src="https://www.facebook.com/tr?id=332722294813343&amp;ev=PageView&amp;noscript=1" /></noscript>
@@ -231,6 +239,7 @@
       <a href="/invest.html">Invest</a>
       <a href="/communities.html">Communities</a>
       <a href="/home-value.html">Home Value</a>
+      <a href="/market-pulse.html">Market Pulse</a>
       <a href="/insights.html">Insights</a>
       <a href="/about.html">About</a>
       <a href="/contact.html">Contact</a>
@@ -247,7 +256,7 @@
   <div class="page-lead__inner">
     <p class="eyebrow page-lead__eyebrow">Complimentary &amp; No Obligation</p>
     <h1 class="page-lead__title">
-      What&rsquo;s your home <span class="italic">actually worth?</span>
+      Real local home valuation. <span class="italic">Not a Zestimate.</span>
     </h1>
     <p class="page-lead__lede">
       Not an algorithm&rsquo;s guess. A real local valuation built from actual
@@ -267,7 +276,7 @@
         <ul class="feature-list" style="margin-top: 2rem;">
           <li><div class="ico">1</div><div>
             <h3>Tell us the address</h3>
-            <p>That&rsquo;s genuinely all we need to start &mdash; the form takes under a minute.</p>
+            <p>Share the property, school district, and how soon you might sell. The form takes about a minute.</p>
           </div></li>
           <li><div class="ico">2</div><div>
             <h3>We run the real analysis</h3>
@@ -279,12 +288,12 @@
           </div></li>
         </ul>
       </div>
-      <form class="contact__form" method="POST" action="https://formsubmit.co/yourrealtoradamd@gmail.com">
+      <form class="contact__form lead-form" method="POST" action="https://formsubmit.co/yourrealtoradamd@gmail.com" data-lead-type="seller_valuation" id="valuation">
         <input type="hidden" name="_subject" value="Home Value Request from adamdruckgroup.com" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_blacklist" value="Please contact me by email — adam druck group, Please contact me by email - adam druck group" />
         <input type="hidden" name="_next" value="https://adamdruckgroup.com/thank-you.html" />
+        <input type="hidden" name="type" value="seller_valuation" />
         <p class="contact__form-honeypot" aria-hidden="true">
           <label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="_honey" tabindex="-1" autocomplete="off" /></label>
         </p>
@@ -292,24 +301,52 @@
           <span>Property address</span>
           <input type="text" name="address" placeholder="123 Main St, York PA 17402" required />
         </label>
+        <label class="contact__form-full">
+          <span>School district / area</span>
+          <select name="schoolDistrict" required>
+            <option value="">Select a district or area</option>
+            <option>York Suburban</option>
+            <option>Dallastown</option>
+            <option>Red Lion</option>
+            <option>Spring Grove</option>
+            <option>Central York</option>
+            <option>Northeastern</option>
+            <option>West York</option>
+            <option>Dover</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="contact__form-full">
+          <span>Selling timeline</span>
+          <select name="timeline" required>
+            <option>ASAP / 0-3 months</option>
+            <option>3-6 months</option>
+            <option>6-12 months</option>
+            <option>Just curious</option>
+          </select>
+        </label>
+        <label class="contact__form-full">
+          <span>Full name</span>
+          <input type="text" name="name" autocomplete="name" required />
+        </label>
         <label>
           <span>Email</span>
           <input type="email" name="email" required />
         </label>
         <label>
-          <span>Phone (optional)</span>
-          <input type="tel" name="phone" />
+          <span>Phone</span>
+          <input type="tel" name="phone" required />
         </label>
         <label class="contact__form-full">
-          <span>Timeline</span>
-          <select name="timeline">
-            <option>Within 30 days</option>
-            <option>1&ndash;3 months</option>
-            <option>3&ndash;6 months</option>
-            <option>Just curious for now</option>
-          </select>
+          <span>Property notes (optional)</span>
+          <textarea name="notes" rows="3" placeholder="Condition, updates, or timing notes"></textarea>
         </label>
         <button type="submit" class="btn btn--primary contact__form-full">Get My Home&rsquo;s Value</button>
+        <p class="lead-status contact__form-full" data-lead-status hidden></p>
+        <div class="lead-success" data-lead-success hidden>
+          <h3>Request received.</h3>
+          <p data-lead-success-copy></p>
+        </div>
         <p class="contact__form-note contact__form-full">
           By submitting, you agree to be contacted by the Adam Druck Group. We never share your information.
         </p>
@@ -346,6 +383,8 @@
       <p><a href="/invest.html">Invest</a></p>
       <p><a href="/communities.html">Communities</a></p>
       <p><a href="/insights.html">Insights</a></p>
+      <p><a href="/home-value.html">Home Value</a></p>
+      <p><a href="/market-pulse.html">Market Pulse</a></p>
       <p><a href="/about.html">About</a></p>
       <p><a href="/review.html">Leave a Review</a></p>
       <p><a href="https://adamdruck.sites.cbmoxi.com/search" target="_blank" rel="noopener">Search Homes</a></p>
@@ -387,7 +426,9 @@
   </div>
 </footer>
 
-<script src="/script.js?v=20261212a"></script>
+<script src="/site-config.js"></script>
+<script src="/lead-capture.js?v=20261223a"></script>
+<script src="/script.js?v=20261223a"></script>
 <!-- Privacy-friendly analytics (GoatCounter). Claim the site code
      'adamdruckgroup' at goatcounter.com to activate; harmless no-op until then. -->
 <script data-goatcounter="https://adamdruckgroup.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

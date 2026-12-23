@@ -84,9 +84,6 @@
   ]
 }
 </script>
-
-<script data-goatcounter="https://adamdruckgroup.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -113,6 +110,7 @@
   ]
 }
 </script>
+
 <!-- Meta Pixel -->
 <script>
 (function () {
@@ -131,7 +129,14 @@
   fbq("set", "autoConfig", false, id);
   fbq("init", id);
   fbq("track", "PageView");
-  if (/\/thank-you\.html$/.test(path)) fbq("track", "Lead");
+  if (/\/thank-you\.html$/.test(path)) {
+    var already = false;
+    try {
+      already = sessionStorage.getItem("adgLeadTracked") === "1";
+      sessionStorage.removeItem("adgLeadTracked");
+    } catch (err) {}
+    if (!already) fbq("track", "Lead");
+  }
 })();
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" referrerpolicy="no-referrer" src="https://www.facebook.com/tr?id=332722294813343&amp;ev=PageView&amp;noscript=1" /></noscript>
@@ -166,6 +171,8 @@
 })();
 </script>
 
+<script data-goatcounter="https://adamdruckgroup.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -190,6 +197,7 @@
       <a href="/communities.html">Communities</a>
       <a href="/team/">Team</a>
       <a href="/home-value.html">Home Value</a>
+      <a href="/market-pulse.html">Market Pulse</a>
       <a href="/insights.html">Insights</a>
       <a href="/contact.html">Contact</a>
       <a href="https://adamdruck.sites.cbmoxi.com/search" class="nav__cta" target="_blank" rel="noopener">Search Homes</a>
@@ -286,6 +294,7 @@
       <a href="/communities.html">Communities</a>
       <a href="/team/">Team</a>
       <a href="/home-value.html">Home Value</a>
+      <a href="/market-pulse.html">Market Pulse</a>
       <a href="/insights.html">Insights</a>
       <a href="/review.html">Leave a Review</a>
       <a href="/contact.html">Contact</a>
