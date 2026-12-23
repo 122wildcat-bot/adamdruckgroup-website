@@ -323,8 +323,64 @@ test('medianSoldPrice null is omitted without rendering Not published', async ()
 
 test('market-pulse.html cache-busts lead-capture.js and uses visitor-facing copy', () => {
   const html = read('market-pulse.html');
-  assert.match(html, /lead-capture\.js\?v=20261223c/);
+  assert.match(html, /lead-capture\.js\?v=20261223d/);
   assert.match(html, /York County market activity across 17402 and surrounding school districts/);
   assert.doesNotMatch(html, /Empty figures stay unpublished/);
   assert.doesNotMatch(html, /Not published/);
+  assert.doesNotMatch(html, /Adam Druck Group listings now/);
+  assert.doesNotMatch(html, /listing counts for this school district/);
+});
+
+test('Market Pulse area cards omit team listing counts and keep market stats', async () => {
+  const source = read('lead-capture.js');
+  assert.doesNotMatch(source, /Adam Druck Group listings now/);
+  assert.doesNotMatch(source, /listing counts for this school district/);
+  assert.doesNotMatch(source, /pulse-card__team/);
+
+  const view = await renderPulse({
+    livePayload: { generatedAt: '2026-12-23T20:02:59.121Z', total: 0, listings: [] }
+  });
+  assert.equal(view.areaCards.length, 6);
+  assert.doesNotMatch(view.areasText, /Adam Druck Group listings now/);
+  assert.doesNotMatch(view.areasText, /listing counts for this school district/);
+  assert.doesNotMatch(view.pageText, /Adam Druck Group listings now/);
+  assert.doesNotMatch(view.pageText, /listing counts for this school district/);
+
+  const pulse = JSON.parse(read('market-pulse.json'));
+  const labels = ['Median list price', 'Median days on market', 'Active listings', 'Coming soon', 'Price drops', 'Back on market'];
+  for (const card of view.areaCards) {
+    const text = card.textContent;
+    assert.doesNotMatch(text, /Adam Druck Group listings now/);
+    assert.doesNotMatch(text, /listing counts for this school district/);
+    for (const label of labels) {
+      assert.match(text, new RegExp(label));
+    }
+  }
+
+  const yorkSuburban = view.areaCards.find(card => card.querySelector('h3') && card.querySelector('h3').textContent === 'York Suburban');
+  assert.ok(yorkSuburban);
+  assert.match(yorkSuburban.textContent, /\$304,950/);
+  assert.match(yorkSuburban.textContent, /46\.5 days/);
+  assert.match(yorkSuburban.textContent, /Active listings44/);
+
+  const zipCard = view.areaCards.find(card => card.querySelector('h3') && card.querySelector('h3').textContent === '17402');
+  assert.ok(zipCard);
+  assert.match(zipCard.textContent, /\$377,000/);
+  assert.match(zipCard.textContent, /Active listings50/);
+
+  for (const area of pulse.areas) {
+    const card = view.areaCards.find(node => node.querySelector('h3') && node.querySelector('h3').textContent === area.label);
+    assert.ok(card, area.label);
+    assert.match(card.textContent, new RegExp(`Active listings${area.activeCount}`));
+    assert.match(card.textContent, new RegExp(`Coming soon${area.comingSoonCount}`));
+    assert.match(card.textContent, new RegExp(`Price drops${area.priceDropCount}`));
+    assert.match(card.textContent, new RegExp(`Back on market${area.backOnMarketCount}`));
+  }
+
+  assert.equal(highlightCount(view, 'Coming Soon'), 4);
+  assert.equal(highlightCount(view, 'Price Drops'), 23);
+  assert.equal(highlightCount(view, 'Back on Market'), 5);
+  assert.match(view.highlightsText, /5582 Woods Rd/);
+  assert.match(view.highlightsText, /784 Menges Mills Rd/);
+  assert.match(view.highlightsText, /1603 Blue Jay Dr/);
 });
