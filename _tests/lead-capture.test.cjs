@@ -8,7 +8,12 @@ const read = file => readFileSync(join(__dirname, '..', file), 'utf8');
 test('lead intake URL lives in site-config.js', () => {
   const config = read('site-config.js');
   assert.match(config, /leadIntakeUrl:\s*""/);
+  assert.match(config, /leadIntakeKey:\s*""/);
+  assert.match(config, /publicBuyerDealsUrl:\s*""/);
+  assert.match(config, /publicBuyerDealsKey:\s*""/);
   assert.match(config, /window\.ADG_SITE_CONFIG/);
+  assert.doesNotMatch(config, /CMA_WEBSITE_LEAD_KEY\s*[:=]\s*['"][^'"]+['"]/);
+  assert.doesNotMatch(read('lead-capture.js'), /synthetic-website-lead-key|Bearer [A-Za-z0-9_-]{20,}/);
 });
 
 test('market-pulse.json keeps unpublished metrics null and highlights empty', () => {
@@ -56,6 +61,9 @@ test('pixel and listing schema stay intact', () => {
   assert.match(read('lead-capture.js'), /ViewContent/);
   assert.match(read('lead-capture.js'), /seller_valuation/);
   assert.match(read('lead-capture.js'), /buyer_alert/);
+  assert.match(read('lead-capture.js'), /publicBuyerDealsUrl/);
+  assert.match(read('lead-capture.js'), /adamdruckgroup\.com/);
+  assert.match(read('lead-capture.js'), /X-Api-Key/);
   assert.ok(Array.isArray(listings.listings));
   assert.ok(listings.listings[0].mls);
   assert.ok('url' in listings.listings[0]);

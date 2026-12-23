@@ -55,7 +55,10 @@
     });
   }
 
-  const intakeUrl = () => String(config.leadIntakeUrl || "").trim();
+  const trim = (value) => String(value || "").trim();
+  const sellerIntakeUrl = () => trim(config.leadIntakeUrl);
+  const buyerIntakeUrl = () => trim(config.buyerLeadUrl);
+  const intakeUrlFor = (type) => (type === "buyer_alert" ? buyerIntakeUrl() : sellerIntakeUrl());
 
   const fieldValue = (form, name) => {
     const field = form.elements.namedItem(name);
@@ -91,19 +94,21 @@
     if (button) button.textContent = "Sent";
   };
 
-  const sellerPayload = (form) => ({
-    type: "seller_valuation",
-    address: fieldValue(form, "address"),
-    schoolDistrict: fieldValue(form, "schoolDistrict"),
-    timeline: fieldValue(form, "timeline"),
-    name: fieldValue(form, "name"),
-    email: fieldValue(form, "email"),
-    phone: fieldValue(form, "phone"),
-    notes: fieldValue(form, "notes"),
-    page: location.pathname,
-    source: new URLSearchParams(location.search).get("utm_source") || "website",
-    submittedAt: new Date().toISOString()
-  });
+  const sellerPayload = (form) => {
+    const notes = [
+      fieldValue(form, "notes"),
+      fieldValue(form, "schoolDistrict") ? `School district / area: ${fieldValue(form, "schoolDistrict")}` : "",
+      fieldValue(form, "timeline") ? `Selling timeline: ${fieldValue(form, "timeline")}` : ""
+    ].filter(Boolean).join("\n");
+    return {
+      address: fieldValue(form, "address"),
+      name: fieldValue(form, "name"),
+      email: fieldValue(form, "email"),
+      phone: fieldValue(form, "phone"),
+      notes: notes.slice(0, 4000),
+      source: "adamdruckgroup.com"
+    };
+  };
 
   const buyerPayload = (form) => ({
     type: "buyer_alert",
@@ -129,11 +134,16 @@
     return true;
   };
 
-  const postIntake = async (payload) => {
-    const url = intakeUrl();
+  const postIntake = async (url, payload, type) => {
+    const headers = { "Content-Type": "application/json", Accept: "application/json" };
+    const key = type === "seller_valuation" ? trim(config.leadIntakeKey) : "";
+    if (key) {
+      const headerName = trim(config.leadIntakeKeyHeader) || "X-Api-Key";
+      headers[headerName] = headerName.toLowerCase() === "authorization" ? `Bearer ${key}` : key;
+    }
     const response = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers,
       body: JSON.stringify(payload)
     });
     if (!response.ok) throw new Error(String(response.status));
@@ -157,7 +167,7 @@
         return;
       }
 
-      const url = intakeUrl();
+      const url = intakeUrlFor(type);
       if (!url) {
         markLead(type);
         return;
@@ -172,7 +182,7 @@
 
       const payload = type === "buyer_alert" ? buyerPayload(form) : sellerPayload(form);
       try {
-        await postIntake(payload);
+        await postIntake(url, payload, type);
         markLead(type);
         setStatus(form, "", "");
         showSuccess(
@@ -230,6 +240,9 @@
       ["priceDrops", "Price Drops"],
       ["backOnMarket", "Back on Market"]
     ];
+    if (Array.isArray(highlights && highlights.highDom) && highlights.highDom.length) {
+      groups.push(["highDom", "High DOM"]);
+    }
     const blocks = [];
     groups.forEach(([key, label]) => {
       const rows = Array.isArray(highlights && highlights[key]) ? highlights[key] : [];
@@ -249,8 +262,8 @@
         list.className = "pulse-highlights__list";
         usable.forEach((row) => {
           const item = document.createElement("li");
-          const title = [row.address, row.city, row.state, row.zip].filter(Boolean).join(", ");
-          const bits = [row.status, money(row.price), row.previousPrice ? `was ${money(row.previousPrice)}` : "", row.mls ? `MLS #${row.mls}` : ""]
+          const title = [row.address, row.city, row.state, row.zip, row.county].filter(Boolean).join(", ");
+          const bits = [row.status, money(row.price), row.previousPrice ? `was ${money(row.previousPrice)}` : "", row.dropPercent != null ? `${row.dropPercent}% drop` : "", row.mls ? `MLS #${row.mls}` : ""]
             .filter(Boolean)
             .join(" · ");
           if (row.url && /^https?:\/\//i.test(row.url)) {
@@ -284,9 +297,11 @@
     const updated = root.querySelector("[data-pulse-updated]");
     const areas = Array.isArray(pulse && pulse.areas) ? pulse.areas : [];
     if (updated) {
-      updated.textContent = pulse && pulse.updated
-        ? `Market file updated ${pulse.updated}. Team listing counts come from the current listings file.`
-        : "Team listing counts come from the current listings file. Price-drop, back-on-market, and median figures appear after the nightly market file is populated.";
+      updated.textContent = pulse && pulse.liveBuyerDeals
+        ? `Live buyer-deal feed${pulse.updated ? ` updated ${pulse.updated}` : ""}. Team listing counts come from the current listings file.`
+        : pulse && pulse.updated
+          ? `Market file updated ${pulse.updated}. Team listing counts come from the current listings file.`
+          : "Team listing counts come from the current listings file. Price-drop, back-on-market, and median figures appear after the nightly market file or live buyer-deal feed is populated.";
     }
     if (!areasHost) return;
     if (!areas.length) {
@@ -339,6 +354,56 @@
     renderHighlights(root, pulse && pulse.highlights);
   };
 
+  const PUBLIC_DEAL_FIELDS = ["mls", "address", "city", "county", "price", "previousPrice", "dropPercent", "beds", "baths", "sqft", "dom", "status", "tag"];
+  const PRIVATE_DEAL_FIELDS = ["arv", "remarks", "privateRemarks", "ownerNotes", "notes", "flipProfit", "marketValue"];
+
+  const publicDealRow = (row) => {
+    if (!row || typeof row !== "object") return null;
+    const clean = {};
+    PUBLIC_DEAL_FIELDS.forEach((key) => {
+      if (row[key] != null && row[key] !== "") clean[key] = row[key];
+    });
+    if (!clean.address && !clean.mls) return null;
+    return clean;
+  };
+
+  const highlightsFromDeals = (payload) => {
+    const rows = Array.isArray(payload && payload.listings) ? payload.listings : [];
+    const highlights = { comingSoon: [], priceDrops: [], backOnMarket: [], highDom: [] };
+    rows.forEach((row) => {
+      const clean = publicDealRow(row);
+      if (!clean) return;
+      if (PRIVATE_DEAL_FIELDS.some((key) => Object.prototype.hasOwnProperty.call(row, key))) return;
+      const tag = String(clean.tag || "");
+      if (/price drop/i.test(tag)) highlights.priceDrops.push(clean);
+      else if (/back on market/i.test(tag)) highlights.backOnMarket.push(clean);
+      else if (/high dom/i.test(tag)) highlights.highDom.push(clean);
+    });
+    return highlights;
+  };
+
+  const loadLocalPulse = () =>
+    fetch(config.marketPulseUrl || "/market-pulse.json", { cache: "no-cache" }).then((res) => {
+      if (!res.ok) throw new Error("pulse");
+      return res.json();
+    }).catch(() => ({ areas: [], highlights: {} }));
+
+  const loadLiveBuyerDeals = () => {
+    const url = trim(config.publicBuyerDealsUrl);
+    if (!url) return Promise.resolve(null);
+    const headers = { Accept: "application/json" };
+    const key = trim(config.publicBuyerDealsKey);
+    if (key) headers["x-buyer-deals-key"] = key;
+    return fetch(url, { cache: "no-cache", headers }).then((res) => {
+      if (!res.ok) throw new Error(String(res.status));
+      return res.json();
+    }).then((payload) => ({
+      highlights: highlightsFromDeals(payload),
+      updated: payload && payload.generatedAt ? String(payload.generatedAt).slice(0, 10) : null,
+      live: true
+    })).catch(() => null);
+  };
+
   const pulseRoots = [...document.querySelectorAll("[data-market-pulse]")];
   if (pulseRoots.length) {
     Promise.all([
@@ -346,13 +411,17 @@
         if (!res.ok) throw new Error("listings");
         return res.json();
       }),
-      fetch(config.marketPulseUrl || "/market-pulse.json", { cache: "no-cache" }).then((res) => {
-        if (!res.ok) throw new Error("pulse");
-        return res.json();
-      }).catch(() => ({ areas: [], highlights: {} }))
-    ]).then(([listingData, pulse]) => {
+      loadLocalPulse(),
+      loadLiveBuyerDeals()
+    ]).then(([listingData, pulse, live]) => {
       const listings = Array.isArray(listingData.listings) ? listingData.listings : [];
-      pulseRoots.forEach((root) => renderPulse(root, listings, pulse || {}));
+      const merged = Object.assign({}, pulse || {});
+      if (live) {
+        merged.highlights = live.highlights;
+        merged.updated = live.updated || merged.updated;
+        merged.liveBuyerDeals = true;
+      }
+      pulseRoots.forEach((root) => renderPulse(root, listings, merged));
     }).catch(() => {
       pulseRoots.forEach((root) => {
         const areasHost = root.querySelector("[data-pulse-areas]");

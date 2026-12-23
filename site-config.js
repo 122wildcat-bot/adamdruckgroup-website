@@ -1,23 +1,42 @@
 /* Adam Druck Group site configuration.
  *
- * Lead intake webhook
- * -------------------
- * Paste the ADG Team Suite CMA / lead intake URL into leadIntakeUrl.
- * Leave it as an empty string until that endpoint is ready. The seller
- * valuation and buyer alert forms then keep using FormSubmit so the
- * submit button never dead-ends.
+ * Seller valuation intake
+ * -----------------------
+ * MVE PR #62 accepts POST /api/cma/website-lead with:
+ *   Authorization: Bearer <CMA_WEBSITE_LEAD_KEY>
+ *   or X-Api-Key: <CMA_WEBSITE_LEAD_KEY>
  *
- * When leadIntakeUrl is set, those two forms POST JSON:
- *   { type: "seller_valuation", ... }
- *   { type: "buyer_alert", ... }
+ * This site is static GitHub Pages. Never put CMA_WEBSITE_LEAD_KEY in this
+ * file or anywhere else in the repo. Point leadIntakeUrl at a Cloudflare
+ * Worker or other server proxy that holds the secret and forwards the POST
+ * to MVE. Leave leadIntakeUrl blank until that proxy is ready; the form
+ * then keeps using FormSubmit.
  *
- * The endpoint must accept application/json from https://adamdruckgroup.com
- * (CORS). If the POST fails, the form falls back to FormSubmit.
+ * leadIntakeKey stays blank on the public site. A Worker should inject the
+ * real key. Only set leadIntakeKey for a local proxy test, never in a commit
+ * that will be published.
+ *
+ * Buyer alerts
+ * ------------
+ * buyerLeadUrl is a separate optional webhook. Leave it blank to keep
+ * FormSubmit. Do not send buyer alerts to /api/cma/website-lead.
+ *
+ * Public buyer deals
+ * ------------------
+ * After Deal Finder PR #24 deploys, set publicBuyerDealsUrl to the deployed
+ * GET /api/public/buyer-deals URL. Leave publicBuyerDealsKey blank unless
+ * Deal Finder sets PUBLIC_BUYER_DEALS_KEY. If the live feed is unset or
+ * fails, Market Pulse falls back to market-pulse.json.
  */
 window.ADG_SITE_CONFIG = {
   leadIntakeUrl: "",
+  leadIntakeKey: "",
+  leadIntakeKeyHeader: "X-Api-Key",
+  buyerLeadUrl: "",
   formSubmitUrl: "https://formsubmit.co/yourrealtoradamd@gmail.com",
   thankYouUrl: "https://adamdruckgroup.com/thank-you.html",
   listingsUrl: "/listings.json",
-  marketPulseUrl: "/market-pulse.json"
+  marketPulseUrl: "/market-pulse.json",
+  publicBuyerDealsUrl: "",
+  publicBuyerDealsKey: ""
 };

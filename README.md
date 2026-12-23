@@ -166,54 +166,49 @@ Buyer-side rows stay `side: "buyer"`. An import keeps a front photo already save
 
 ## Lead intake webhook
 
-Seller valuation and buyer-alert forms read one setting from [`site-config.js`](site-config.js):
+Seller valuation and buyer-alert forms read [`site-config.js`](site-config.js).
 
 ```js
 window.ADG_SITE_CONFIG = {
-  leadIntakeUrl: ""
+  leadIntakeUrl: "",
+  leadIntakeKey: "",
+  leadIntakeKeyHeader: "X-Api-Key",
+  buyerLeadUrl: "",
+  publicBuyerDealsUrl: "",
+  publicBuyerDealsKey: ""
 };
 ```
 
-Paste the ADG Team Suite CMA / lead intake URL into `leadIntakeUrl`. Leave it blank until that endpoint is ready. Blank keeps the current FormSubmit email path, so the submit button still works.
+### Seller valuation → MVE `POST /api/cma/website-lead`
 
-When `leadIntakeUrl` is set, the browser POSTs `application/json`:
-
-Seller valuation (`/home-value.html` and `/sell.html#valuation`):
+MVE accepts this body only:
 
 ```json
 {
-  "type": "seller_valuation",
   "address": "123 Main St, York PA 17402",
-  "schoolDistrict": "York Suburban",
-  "timeline": "ASAP / 0-3 months",
   "name": "Full Name",
   "email": "name@example.com",
   "phone": "(717) 487-2579",
-  "notes": "",
-  "page": "/home-value.html",
-  "source": "website",
-  "submittedAt": "2026-12-23T18:00:00.000Z"
+  "notes": "School district / area: York Suburban\nSelling timeline: Just curious",
+  "source": "adamdruckgroup.com"
 }
 ```
 
-Buyer alerts (`/market-pulse.html#alerts`):
+The request must send `CMA_WEBSITE_LEAD_KEY` as `Authorization: Bearer` or `X-Api-Key`. That secret stays on MVE and on a proxy. It is never committed here.
 
-```json
-{
-  "type": "buyer_alert",
-  "name": "Full Name",
-  "email": "name@example.com",
-  "phone": "(717) 487-2579",
-  "priceRange": "$250,000 – $350,000",
-  "schoolDistricts": ["York Suburban", "17402"],
-  "propertyType": "Residential",
-  "page": "/market-pulse.html",
-  "source": "website",
-  "submittedAt": "2026-12-23T18:00:00.000Z"
-}
-```
+This site is static GitHub Pages, so the browser cannot hold `CMA_WEBSITE_LEAD_KEY`. Point `leadIntakeUrl` at a Cloudflare Worker or other server proxy that:
 
-The intake endpoint must allow CORS from `https://adamdruckgroup.com`. If the POST fails, the form falls back to FormSubmit.
+1. Accepts `POST` from `https://adamdruckgroup.com`
+2. Adds `X-Api-Key` from the Worker secret `CMA_WEBSITE_LEAD_KEY`
+3. Forwards the JSON to MVE `/api/cma/website-lead`
+
+Leave `leadIntakeUrl` and `leadIntakeKey` blank until that proxy is ready. Blank keeps FormSubmit, so the submit button still works. If the proxy POST fails, the form falls back to FormSubmit.
+
+MVE does not grant CORS for this hook. A direct browser POST to MVE will fail, and the form will use FormSubmit.
+
+### Buyer alerts
+
+`buyerLeadUrl` is optional. Leave it blank to keep FormSubmit. Do not POST buyer alerts to `/api/cma/website-lead`.
 
 ## Market pulse file
 
@@ -227,3 +222,9 @@ The intake endpoint must allow CORS from `https://adamdruckgroup.com`. If the PO
 - `highlights.comingSoon`, `highlights.priceDrops`, and `highlights.backOnMarket` are arrays. Each item may include `mls`, `address`, `city`, `state`, `zip`, `status`, `price`, `previousPrice`, `url`, and `schoolDistrict`. Empty arrays render a waiting state.
 
 Do not invent median prices, days on market, or counts. Do not change the `listings.json` schema to feed this section.
+
+## Live buyer-deals feed
+
+After Deal Finder `GET /api/public/buyer-deals` is deployed, set `publicBuyerDealsUrl` to that URL. The Market Pulse widget reads the live feed first. The feed is CORS-open and returns only public MLS fields: MLS ID, address, city, county, price, previous price, drop percent, beds, baths, sqft, DOM, status, and a tag such as `Price Drop` or `Back on Market`.
+
+If `publicBuyerDealsUrl` is blank, or the live request fails, the widget falls back to `market-pulse.json`. Leave `publicBuyerDealsKey` blank unless Deal Finder sets `PUBLIC_BUYER_DEALS_KEY`. Do not commit that key.
