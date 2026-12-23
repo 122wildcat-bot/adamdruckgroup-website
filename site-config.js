@@ -23,10 +23,10 @@
  *
  * Public buyer deals
  * ------------------
- * After Deal Finder PR #24 deploys, set publicBuyerDealsUrl to the deployed
- * GET /api/public/buyer-deals URL. Leave publicBuyerDealsKey blank unless
- * Deal Finder sets PUBLIC_BUYER_DEALS_KEY. If the live feed is unset or
- * fails, Market Pulse falls back to market-pulse.json.
+ * publicBuyerDealsUrl points at the live CORS-open Deal Finder feed.
+ * Leave publicBuyerDealsKey blank unless Deal Finder sets
+ * PUBLIC_BUYER_DEALS_KEY. If the live feed fails, Market Pulse falls
+ * back to market-pulse.json.
  */
 window.ADG_SITE_CONFIG = {
   leadIntakeUrl: "",
@@ -37,6 +37,6 @@ window.ADG_SITE_CONFIG = {
   thankYouUrl: "https://adamdruckgroup.com/thank-you.html",
   listingsUrl: "/listings.json",
   marketPulseUrl: "/market-pulse.json",
-  publicBuyerDealsUrl: "",
+  publicBuyerDealsUrl: "https://central-pa-deal-finder-production.up.railway.app/api/public/buyer-deals",
   publicBuyerDealsKey: ""
 };

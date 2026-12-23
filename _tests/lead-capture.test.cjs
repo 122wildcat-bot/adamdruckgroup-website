@@ -9,7 +9,7 @@ test('lead intake URL lives in site-config.js', () => {
   const config = read('site-config.js');
   assert.match(config, /leadIntakeUrl:\s*""/);
   assert.match(config, /leadIntakeKey:\s*""/);
-  assert.match(config, /publicBuyerDealsUrl:\s*""/);
+  assert.match(config, /publicBuyerDealsUrl:\s*"https:\/\/central-pa-deal-finder-production\.up\.railway\.app\/api\/public\/buyer-deals"/);
   assert.match(config, /publicBuyerDealsKey:\s*""/);
   assert.match(config, /window\.ADG_SITE_CONFIG/);
   assert.doesNotMatch(config, /CMA_WEBSITE_LEAD_KEY\s*[:=]\s*['"][^'"]+['"]/);
