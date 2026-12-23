@@ -174,7 +174,7 @@ window.ADG_SITE_CONFIG = {
   leadIntakeKey: "",
   leadIntakeKeyHeader: "X-Api-Key",
   buyerLeadUrl: "",
-  publicBuyerDealsUrl: "",
+  publicBuyerDealsUrl: "https://central-pa-deal-finder-production.up.railway.app/api/public/buyer-deals",
   publicBuyerDealsKey: ""
 };
 ```
@@ -225,6 +225,6 @@ Do not invent median prices, days on market, or counts. Do not change the `listi
 
 ## Live buyer-deals feed
 
-After Deal Finder `GET /api/public/buyer-deals` is deployed, set `publicBuyerDealsUrl` to that URL. The Market Pulse widget reads the live feed first. The feed is CORS-open and returns only public MLS fields: MLS ID, address, city, county, price, previous price, drop percent, beds, baths, sqft, DOM, status, and a tag such as `Price Drop` or `Back on Market`.
+`publicBuyerDealsUrl` is set to the live Deal Finder feed at `https://central-pa-deal-finder-production.up.railway.app/api/public/buyer-deals`. The Market Pulse widget reads that feed first. The feed is CORS-open and returns only public MLS fields: MLS ID, address, city, county, price, previous price, drop percent, beds, baths, sqft, DOM, status, and a tag such as `Price Drop` or `Back on Market`.
 
-If `publicBuyerDealsUrl` is blank, or the live request fails, the widget falls back to `market-pulse.json`. Leave `publicBuyerDealsKey` blank unless Deal Finder sets `PUBLIC_BUYER_DEALS_KEY`. Do not commit that key.
+If the live request fails, the widget falls back to `market-pulse.json`. Leave `publicBuyerDealsKey` blank unless Deal Finder sets `PUBLIC_BUYER_DEALS_KEY`. Do not commit that key.
