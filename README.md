@@ -217,9 +217,9 @@ MVE does not grant CORS for this hook. A direct browser POST to MVE will fail, a
 - `updated`: ISO date or `null`
 - `source`: text label for the export
 - `areas[]`: one object per highlighted area (`17402`, York Suburban, Dallastown, Red Lion, Spring Grove, Central York)
-- Area metrics (`medianListPrice`, `medianSoldPrice`, `medianDaysOnMarket`, `activeCount`, `comingSoonCount`, `pendingCount`, `priceDropCount`, `backOnMarketCount`) stay `null` until a real figure is written. The page then shows “Not published yet.”
-- `match.zip` or `match.city` lets the page count current team listings from `listings.json`. School-district team counts stay unpublished unless `listings.json` later stores a district, because that file has city and ZIP only.
-- `highlights.comingSoon`, `highlights.priceDrops`, and `highlights.backOnMarket` are arrays. Each item may include `mls`, `address`, `city`, `state`, `zip`, `status`, `price`, `previousPrice`, `url`, and `schoolDistrict`. Empty arrays render a waiting state.
+- Area metrics (`medianListPrice`, `medianSoldPrice`, `medianDaysOnMarket`, `activeCount`, `comingSoonCount`, `pendingCount`, `priceDropCount`, `backOnMarketCount`) stay `null` until a real figure is written. The page omits a metric row while that figure is `null`, and renders it automatically once a later export fills it in.
+- `match.zip` or `match.city` lets the page count current team listings from `listings.json`. School-district team counts stay off the card unless `listings.json` later stores a district, because that file has city and ZIP only.
+- `highlights.comingSoon`, `highlights.priceDrops`, and `highlights.backOnMarket` are arrays. Each item may include `mls`, `address`, `city`, `state`, `zip`, `status`, `price`, `previousPrice`, `url`, and `schoolDistrict`. Empty arrays render a short empty-state line.
 
 Do not invent median prices, days on market, or counts. Do not change the `listings.json` schema to feed this section.
 
@@ -227,4 +227,4 @@ Do not invent median prices, days on market, or counts. Do not change the `listi
 
 `publicBuyerDealsUrl` is set to the live Deal Finder feed at `https://central-pa-deal-finder-production.up.railway.app/api/public/buyer-deals`. The Market Pulse widget reads that feed first. The feed is CORS-open and returns only public MLS fields: MLS ID, address, city, county, price, previous price, drop percent, beds, baths, sqft, DOM, status, and a tag such as `Price Drop` or `Back on Market`.
 
-If the live request fails, the widget falls back to `market-pulse.json`. Leave `publicBuyerDealsKey` blank unless Deal Finder sets `PUBLIC_BUYER_DEALS_KEY`. Do not commit that key.
+Each highlight bucket (`comingSoon`, `priceDrops`, `backOnMarket`) is replaced from the live feed only when that live bucket is non-empty. An empty or partial live response keeps the matching `market-pulse.json` bucket, so Coming Soon stays visible even when Deal Finder is only returning price drops. If the live request fails, the widget falls back to `market-pulse.json`. Leave `publicBuyerDealsKey` blank unless Deal Finder sets `PUBLIC_BUYER_DEALS_KEY`. Do not commit that key.

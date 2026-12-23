@@ -7,7 +7,15 @@
   const money = (value) => {
     const n = Number(value);
     if (!Number.isFinite(n) || n <= 0) return "";
-    return n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+    return Math.round(n).toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  };
+
+  const formatDays = (value) => {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return "";
+    const rounded = Math.round(n * 10) / 10;
+    const label = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+    return `${label} ${rounded === 1 ? "day" : "days"}`;
   };
 
   const track = (event, params) => {
@@ -209,17 +217,17 @@
   });
 
   const metric = (value, format) => {
-    if (value == null || value === "") return { text: "Not published yet", empty: true };
+    if (value == null || value === "") return null;
     if (format === "money") {
       const formatted = money(value);
-      return formatted ? { text: formatted, empty: false } : { text: "Not published yet", empty: true };
+      return formatted ? { text: formatted, empty: false } : null;
     }
     if (format === "days") {
-      const n = Number(value);
-      return Number.isFinite(n) ? { text: `${n} days`, empty: false } : { text: "Not published yet", empty: true };
+      const formatted = formatDays(value);
+      return formatted ? { text: formatted, empty: false } : null;
     }
     const n = Number(value);
-    return Number.isFinite(n) ? { text: String(n), empty: false } : { text: "Not published yet", empty: true };
+    return Number.isFinite(n) ? { text: String(n), empty: false } : null;
   };
 
   const teamMatches = (listings, area) => {
@@ -255,7 +263,7 @@
       if (!usable.length) {
         const empty = document.createElement("p");
         empty.className = "pulse-empty";
-        empty.textContent = `${label} from the nightly Home Platform export will appear here once that feed is populated.`;
+        empty.textContent = `No ${label.toLowerCase()} homes in the current York County snapshot.`;
         section.appendChild(empty);
       } else {
         const list = document.createElement("ul");
@@ -297,11 +305,9 @@
     const updated = root.querySelector("[data-pulse-updated]");
     const areas = Array.isArray(pulse && pulse.areas) ? pulse.areas : [];
     if (updated) {
-      updated.textContent = pulse && pulse.liveBuyerDeals
-        ? `Live buyer-deal feed${pulse.updated ? ` updated ${pulse.updated}` : ""}. Team listing counts come from the current listings file.`
-        : pulse && pulse.updated
-          ? `Market file updated ${pulse.updated}. Team listing counts come from the current listings file.`
-          : "Team listing counts come from the current listings file. Price-drop, back-on-market, and median figures appear after the nightly market file or live buyer-deal feed is populated.";
+      updated.textContent = pulse && pulse.updated
+        ? `Updated ${pulse.updated}. York County market activity across 17402 and surrounding school districts.`
+        : "York County market activity across 17402 and surrounding school districts.";
     }
     if (!areasHost) return;
     if (!areas.length) {
@@ -325,7 +331,7 @@
         const pending = team.filter((row) => ["Pending", "Under Contract"].includes(row.status)).length;
         teamLine.textContent = `Adam Druck Group listings now: ${active} on market` + (pending ? `, ${pending} pending` : "");
       } else {
-        teamLine.textContent = "Team listing counts for this school district appear when the nightly file maps listings to that district. listings.json does not store school district.";
+        teamLine.textContent = "Adam Druck Group listing counts for this school district are available from the team.";
       }
       card.appendChild(teamLine);
 
@@ -339,12 +345,12 @@
         ["Price drops", metric(area.priceDropCount)],
         ["Back on market", metric(area.backOnMarketCount)]
       ].forEach(([label, value]) => {
+        if (!value) return;
         const wrap = document.createElement("div");
         const dt = document.createElement("dt");
         dt.textContent = label;
         const dd = document.createElement("dd");
         dd.textContent = value.text;
-        if (value.empty) dd.className = "is-empty";
         wrap.append(dt, dd);
         dl.appendChild(wrap);
       });
@@ -377,6 +383,7 @@
       const tag = String(clean.tag || "");
       if (/price drop/i.test(tag)) highlights.priceDrops.push(clean);
       else if (/back on market/i.test(tag)) highlights.backOnMarket.push(clean);
+      else if (/coming soon/i.test(tag)) highlights.comingSoon.push(clean);
       else if (/high dom/i.test(tag)) highlights.highDom.push(clean);
     });
     return highlights;
@@ -404,6 +411,24 @@
     })).catch(() => null);
   };
 
+  const HIGHLIGHT_BUCKETS = ["comingSoon", "priceDrops", "backOnMarket"];
+
+  const mergeHighlights = (localHighlights, liveHighlights) => {
+    const local = localHighlights && typeof localHighlights === "object" ? localHighlights : {};
+    const live = liveHighlights && typeof liveHighlights === "object" ? liveHighlights : {};
+    const merged = {};
+    HIGHLIGHT_BUCKETS.forEach((key) => {
+      const liveRows = Array.isArray(live[key]) ? live[key] : [];
+      const localRows = Array.isArray(local[key]) ? local[key] : [];
+      merged[key] = liveRows.length ? liveRows : localRows;
+    });
+    const liveHighDom = Array.isArray(live.highDom) ? live.highDom : [];
+    const localHighDom = Array.isArray(local.highDom) ? local.highDom : [];
+    if (liveHighDom.length) merged.highDom = liveHighDom;
+    else if (localHighDom.length) merged.highDom = localHighDom;
+    return merged;
+  };
+
   const pulseRoots = [...document.querySelectorAll("[data-market-pulse]")];
   if (pulseRoots.length) {
     Promise.all([
@@ -416,9 +441,8 @@
     ]).then(([listingData, pulse, live]) => {
       const listings = Array.isArray(listingData.listings) ? listingData.listings : [];
       const merged = Object.assign({}, pulse || {});
-      if (live) {
-        merged.highlights = live.highlights;
-        merged.updated = live.updated || merged.updated;
+      merged.highlights = mergeHighlights(pulse && pulse.highlights, live && live.highlights);
+      if (live && HIGHLIGHT_BUCKETS.some((key) => Array.isArray(live.highlights && live.highlights[key]) && live.highlights[key].length)) {
         merged.liveBuyerDeals = true;
       }
       pulseRoots.forEach((root) => renderPulse(root, listings, merged));

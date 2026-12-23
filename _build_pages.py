@@ -911,9 +911,8 @@ market_pulse_body = """
       Price drops, back-on-market homes, <span class="italic">and local counts.</span>
     </h1>
     <p class="page-lead__lede">
-      Team listing counts come from the current Adam Druck Group listings file.
-      Price-drop, back-on-market, and median figures appear only after the nightly
-      Home Platform export writes them. Empty figures stay unpublished.
+      York County market activity across 17402 and surrounding school districts,
+      updated from recent MLS snapshots.
     </p>
     <div class="page-lead__cta">
       <a href="#alerts" class="btn btn--primary">Get buyer alerts</a>
@@ -1021,7 +1020,7 @@ market_pulse_body = """
 
 pages = [
     ('home-value.html',  "What's My Home Worth in York, PA | Adam Druck Group", 'A real local home valuation for York County, PA — actual comparable sales, not an algorithm. Complimentary from the Adam Druck Group at Coldwell Banker Realty.', 'home-value.html', home_value_body, 'Home Value'),
-    ('market-pulse.html', 'York County Market Pulse & Buyer Alerts | Adam Druck Group', 'York County price-drop and back-on-market alerts, plus a market pulse for 17402, York Suburban, Dallastown, Red Lion, Spring Grove, and Central York. Figures appear only when the listing and market files contain them.', 'market-pulse.html', market_pulse_body, 'Market Pulse'),
+    ('market-pulse.html', 'York County Market Pulse & Buyer Alerts | Adam Druck Group', 'York County market activity across 17402 and surrounding school districts, including Coming Soon homes, price drops, and back-on-market listings from recent MLS snapshots.', 'market-pulse.html', market_pulse_body, 'Market Pulse'),
     ('buy.html',         local_intent.BUY_TITLE, local_intent.BUY_DESC, 'buy.html', buy_body, 'Buy'),
     ('sell.html',        local_intent.SELL_TITLE, local_intent.SELL_DESC, 'sell.html', sell_body, 'Sell'),
     ('homes-for-sale-york-pa.html', local_intent.HOMES_TITLE, local_intent.HOMES_DESC, 'homes-for-sale-york-pa.html', local_intent.homes_body(), 'Homes for sale'),
