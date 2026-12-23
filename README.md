@@ -212,13 +212,13 @@ MVE does not grant CORS for this hook. A direct browser POST to MVE will fail, a
 
 ## Market pulse file
 
-[`market-pulse.json`](market-pulse.json) is the nightly Home Platform drop. The home page and [`market-pulse.html`](market-pulse.html) read it with `listings.json`.
+[`market-pulse.json`](market-pulse.json) is the nightly Home Platform drop. The home page and [`market-pulse.html`](market-pulse.html) read it for area metrics and highlight lists.
 
 - `updated`: ISO date or `null`
 - `source`: text label for the export
 - `areas[]`: one object per highlighted area (`17402`, York Suburban, Dallastown, Red Lion, Spring Grove, Central York)
 - Area metrics (`medianListPrice`, `medianSoldPrice`, `medianDaysOnMarket`, `activeCount`, `comingSoonCount`, `pendingCount`, `priceDropCount`, `backOnMarketCount`) stay `null` until a real figure is written. The page omits a metric row while that figure is `null`, and renders it automatically once a later export fills it in.
-- `match.zip` or `match.city` lets the page count current team listings from `listings.json`. School-district team counts stay off the card unless `listings.json` later stores a district, because that file has city and ZIP only.
+- Area cards show market metrics only. They do not show Adam Druck Group listing counts for each market.
 - `highlights.comingSoon`, `highlights.priceDrops`, and `highlights.backOnMarket` are arrays. Each item may include `mls`, `address`, `city`, `state`, `zip`, `status`, `price`, `previousPrice`, `url`, and `schoolDistrict`. Empty arrays render a short empty-state line.
 
 Do not invent median prices, days on market, or counts. Do not change the `listings.json` schema to feed this section.

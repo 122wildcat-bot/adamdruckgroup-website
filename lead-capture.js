@@ -2,7 +2,6 @@
 (() => {
   const config = window.ADG_SITE_CONFIG || {};
   const PHONE = "(717) 487-2579";
-  const ON_MARKET = ["Active", "Coming Soon", "New Listing", "Pending", "Under Contract"];
 
   const money = (value) => {
     const n = Number(value);
@@ -230,16 +229,6 @@
     return Number.isFinite(n) ? { text: String(n), empty: false } : null;
   };
 
-  const teamMatches = (listings, area) => {
-    const match = area.match || {};
-    return listings.filter((row) => {
-      if (!ON_MARKET.includes(row.status)) return false;
-      if (match.zip) return String(row.zip || "") === String(match.zip);
-      if (match.city) return String(row.city || "").toLowerCase() === String(match.city).toLowerCase();
-      return false;
-    });
-  };
-
   const renderHighlights = (root, highlights) => {
     const host = root.querySelector("[data-pulse-highlights]");
     if (!host) return;
@@ -300,7 +289,7 @@
     host.replaceChildren(...blocks);
   };
 
-  const renderPulse = (root, listings, pulse) => {
+  const renderPulse = (root, pulse) => {
     const areasHost = root.querySelector("[data-pulse-areas]");
     const updated = root.querySelector("[data-pulse-updated]");
     const areas = Array.isArray(pulse && pulse.areas) ? pulse.areas : [];
@@ -320,20 +309,6 @@
       const title = document.createElement("h3");
       title.textContent = area.label || area.id || "Area";
       card.appendChild(title);
-
-      const match = area.match || {};
-      const canCountTeam = Boolean(match.zip || match.city);
-      const team = canCountTeam ? teamMatches(listings, area) : [];
-      const teamLine = document.createElement("p");
-      teamLine.className = "pulse-card__team";
-      if (canCountTeam) {
-        const active = team.filter((row) => ["Active", "Coming Soon", "New Listing"].includes(row.status)).length;
-        const pending = team.filter((row) => ["Pending", "Under Contract"].includes(row.status)).length;
-        teamLine.textContent = `Adam Druck Group listings now: ${active} on market` + (pending ? `, ${pending} pending` : "");
-      } else {
-        teamLine.textContent = "Adam Druck Group listing counts for this school district are available from the team.";
-      }
-      card.appendChild(teamLine);
 
       const dl = document.createElement("dl");
       [
@@ -432,20 +407,15 @@
   const pulseRoots = [...document.querySelectorAll("[data-market-pulse]")];
   if (pulseRoots.length) {
     Promise.all([
-      fetch(config.listingsUrl || "/listings.json", { cache: "no-cache" }).then((res) => {
-        if (!res.ok) throw new Error("listings");
-        return res.json();
-      }),
       loadLocalPulse(),
       loadLiveBuyerDeals()
-    ]).then(([listingData, pulse, live]) => {
-      const listings = Array.isArray(listingData.listings) ? listingData.listings : [];
+    ]).then(([pulse, live]) => {
       const merged = Object.assign({}, pulse || {});
       merged.highlights = mergeHighlights(pulse && pulse.highlights, live && live.highlights);
       if (live && HIGHLIGHT_BUCKETS.some((key) => Array.isArray(live.highlights && live.highlights[key]) && live.highlights[key].length)) {
         merged.liveBuyerDeals = true;
       }
-      pulseRoots.forEach((root) => renderPulse(root, listings, merged));
+      pulseRoots.forEach((root) => renderPulse(root, merged));
     }).catch(() => {
       pulseRoots.forEach((root) => {
         const areasHost = root.querySelector("[data-pulse-areas]");
