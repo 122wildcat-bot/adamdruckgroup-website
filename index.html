@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="styles.css?v=20261016c" />
+<link rel="stylesheet" href="styles.css?v=20261223a" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
 <!-- Structured data: RealEstateAgent / Organization -->
@@ -125,7 +125,14 @@
   fbq("set", "autoConfig", false, id);
   fbq("init", id);
   fbq("track", "PageView");
-  if (/\/thank-you\.html$/.test(path)) fbq("track", "Lead");
+  if (/\/thank-you\.html$/.test(path)) {
+    var already = false;
+    try {
+      already = sessionStorage.getItem("adgLeadTracked") === "1";
+      sessionStorage.removeItem("adgLeadTracked");
+    } catch (err) {}
+    if (!already) fbq("track", "Lead");
+  }
 })();
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" referrerpolicy="no-referrer" src="https://www.facebook.com/tr?id=332722294813343&amp;ev=PageView&amp;noscript=1" /></noscript>
@@ -185,6 +192,7 @@
       <a href="/communities.html">Communities</a>
       <a href="/team/">Team</a>
       <a href="/home-value.html">Home Value</a>
+      <a href="/market-pulse.html">Market Pulse</a>
       <a href="/insights.html">Insights</a>
       <a href="/about.html">About</a>
       <a href="/contact.html">Contact</a>
@@ -218,7 +226,8 @@
     </p>
     <div class="hero__cta-row">
       <a href="https://adamdruck.sites.cbmoxi.com/search" class="btn btn--primary" target="_blank" rel="noopener">Search Homes</a>
-      <a href="#contact" class="btn btn--ghost">Work With Us</a>
+      <a href="/home-value.html" class="btn btn--ghost">What&rsquo;s My Home Worth</a>
+      <a href="/market-pulse.html#alerts" class="btn btn--ghost">Price-Drop Alerts</a>
     </div>
   </div>
   <div class="hero__scroll" aria-hidden="true">
@@ -286,6 +295,24 @@
         <path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1v-9z"/>
       </svg>
       Equal Housing Opportunity. Listed by Coldwell Banker Realty. Each office is independently owned and operated.
+    </p>
+  </div>
+</section>
+
+<!-- ========== MARKET PULSE ========== -->
+<section class="section section--cream" id="market-pulse" data-market-pulse>
+  <div class="section__inner">
+    <p class="eyebrow">York County Market Pulse</p>
+    <h2 class="section-title">
+      <span class="serif">Local counts.</span>
+      <span class="serif italic">No invented numbers.</span>
+    </h2>
+    <p class="pulse-updated" data-pulse-updated>Loading current listing counts.</p>
+    <div class="pulse-grid" data-pulse-areas></div>
+    <div class="pulse-highlights" data-pulse-highlights></div>
+    <p style="margin: 1.75rem 0 0;">
+      <a href="/market-pulse.html#alerts" class="btn btn--primary">Get buyer alerts</a>
+      <a href="/home-value.html" class="btn btn--ghost" style="margin-left: 0.75rem; color: var(--cb-blue); border-color: var(--cb-blue);">Real local home valuation</a>
     </p>
   </div>
 </section>
@@ -754,6 +781,8 @@
       <p><a href="/invest.html">Invest</a></p>
       <p><a href="/communities.html">Communities</a></p>
       <p><a href="/insights.html">Insights</a></p>
+      <p><a href="/home-value.html">Home Value</a></p>
+      <p><a href="/market-pulse.html">Market Pulse</a></p>
       <p><a href="/about.html">About</a></p>
       <p><a href="/review.html">Leave a Review</a></p>
       <p><a href="/sales.html">Recent Sales</a></p>
@@ -796,7 +825,9 @@
   </div>
 </footer>
 
-<script src="script.js?v=20261222a"></script>
+<script src="site-config.js"></script>
+<script src="lead-capture.js?v=20261223b"></script>
+<script src="script.js?v=20261223a"></script>
 <script data-goatcounter="https://adamdruckgroup.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

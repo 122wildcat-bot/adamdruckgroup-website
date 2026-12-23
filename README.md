@@ -163,3 +163,68 @@ Buyer-side rows stay `side: "buyer"`. An import keeps a front photo already save
 | `url` | Moxi page or search | null unless a real listing page is known |
 | `image` | path or null | path, or null when no usable photo |
 | `photoAllowed` | true | true when a front photo is saved; false on a buyer-side row with no photo |
+
+## Lead intake webhook
+
+Seller valuation and buyer-alert forms read [`site-config.js`](site-config.js).
+
+```js
+window.ADG_SITE_CONFIG = {
+  leadIntakeUrl: "",
+  leadIntakeKey: "",
+  leadIntakeKeyHeader: "X-Api-Key",
+  buyerLeadUrl: "",
+  publicBuyerDealsUrl: "",
+  publicBuyerDealsKey: ""
+};
+```
+
+### Seller valuation → MVE `POST /api/cma/website-lead`
+
+MVE accepts this body only:
+
+```json
+{
+  "address": "123 Main St, York PA 17402",
+  "name": "Full Name",
+  "email": "name@example.com",
+  "phone": "(717) 487-2579",
+  "notes": "School district / area: York Suburban\nSelling timeline: Just curious",
+  "source": "adamdruckgroup.com"
+}
+```
+
+The request must send `CMA_WEBSITE_LEAD_KEY` as `Authorization: Bearer` or `X-Api-Key`. That secret stays on MVE and on a proxy. It is never committed here.
+
+This site is static GitHub Pages, so the browser cannot hold `CMA_WEBSITE_LEAD_KEY`. Point `leadIntakeUrl` at a Cloudflare Worker or other server proxy that:
+
+1. Accepts `POST` from `https://adamdruckgroup.com`
+2. Adds `X-Api-Key` from the Worker secret `CMA_WEBSITE_LEAD_KEY`
+3. Forwards the JSON to MVE `/api/cma/website-lead`
+
+Leave `leadIntakeUrl` and `leadIntakeKey` blank until that proxy is ready. Blank keeps FormSubmit, so the submit button still works. If the proxy POST fails, the form falls back to FormSubmit.
+
+MVE does not grant CORS for this hook. A direct browser POST to MVE will fail, and the form will use FormSubmit.
+
+### Buyer alerts
+
+`buyerLeadUrl` is optional. Leave it blank to keep FormSubmit. Do not POST buyer alerts to `/api/cma/website-lead`.
+
+## Market pulse file
+
+[`market-pulse.json`](market-pulse.json) is the nightly Home Platform drop. The home page and [`market-pulse.html`](market-pulse.html) read it with `listings.json`.
+
+- `updated`: ISO date or `null`
+- `source`: text label for the export
+- `areas[]`: one object per highlighted area (`17402`, York Suburban, Dallastown, Red Lion, Spring Grove, Central York)
+- Area metrics (`medianListPrice`, `medianSoldPrice`, `medianDaysOnMarket`, `activeCount`, `comingSoonCount`, `pendingCount`, `priceDropCount`, `backOnMarketCount`) stay `null` until a real figure is written. The page then shows “Not published yet.”
+- `match.zip` or `match.city` lets the page count current team listings from `listings.json`. School-district team counts stay unpublished unless `listings.json` later stores a district, because that file has city and ZIP only.
+- `highlights.comingSoon`, `highlights.priceDrops`, and `highlights.backOnMarket` are arrays. Each item may include `mls`, `address`, `city`, `state`, `zip`, `status`, `price`, `previousPrice`, `url`, and `schoolDistrict`. Empty arrays render a waiting state.
+
+Do not invent median prices, days on market, or counts. Do not change the `listings.json` schema to feed this section.
+
+## Live buyer-deals feed
+
+After Deal Finder `GET /api/public/buyer-deals` is deployed, set `publicBuyerDealsUrl` to that URL. The Market Pulse widget reads the live feed first. The feed is CORS-open and returns only public MLS fields: MLS ID, address, city, county, price, previous price, drop percent, beds, baths, sqft, DOM, status, and a tag such as `Price Drop` or `Back on Market`.
+
+If `publicBuyerDealsUrl` is blank, or the live request fails, the widget falls back to `market-pulse.json`. Leave `publicBuyerDealsKey` blank unless Deal Finder sets `PUBLIC_BUYER_DEALS_KEY`. Do not commit that key.

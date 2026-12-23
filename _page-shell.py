@@ -127,7 +127,14 @@ META_PIXEL = r"""<!-- Meta Pixel -->
   fbq("set", "autoConfig", false, id);
   fbq("init", id);
   fbq("track", "PageView");
-  if (/\/thank-you\.html$/.test(path)) fbq("track", "Lead");
+  if (/\/thank-you\.html$/.test(path)) {
+    var already = false;
+    try {
+      already = sessionStorage.getItem("adgLeadTracked") === "1";
+      sessionStorage.removeItem("adgLeadTracked");
+    } catch (err) {}
+    if (!already) fbq("track", "Lead");
+  }
 })();
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" referrerpolicy="no-referrer" src="https://www.facebook.com/tr?id=332722294813343&amp;ev=PageView&amp;noscript=1" /></noscript>
@@ -324,6 +331,7 @@ def shell(title, description, canonical_slug, body_html, extra_head="", *, robot
       <a href="/invest.html">Invest</a>
       <a href="/communities.html">Communities</a>
       <a href="/home-value.html">Home Value</a>
+      <a href="/market-pulse.html">Market Pulse</a>
       <a href="/insights.html">Insights</a>
       <a href="/about.html">About</a>
       <a href="/contact.html">Contact</a>
@@ -364,6 +372,8 @@ def shell(title, description, canonical_slug, body_html, extra_head="", *, robot
       <p><a href="/invest.html">Invest</a></p>
       <p><a href="/communities.html">Communities</a></p>
       <p><a href="/insights.html">Insights</a></p>
+      <p><a href="/home-value.html">Home Value</a></p>
+      <p><a href="/market-pulse.html">Market Pulse</a></p>
       <p><a href="/about.html">About</a></p>
       <p><a href="/review.html">Leave a Review</a></p>
       <p><a href="https://adamdruck.sites.cbmoxi.com/search" target="_blank" rel="noopener">Search Homes</a></p>
@@ -405,7 +415,9 @@ def shell(title, description, canonical_slug, body_html, extra_head="", *, robot
   </div>
 </footer>
 
-<script src="/script.js?v=20261222b"></script>
+<script src="/site-config.js"></script>
+<script src="/lead-capture.js?v=20261223b"></script>
+<script src="/script.js?v=20261223a"></script>
 <!-- Privacy-friendly analytics (GoatCounter). Claim the site code
      'adamdruckgroup' at goatcounter.com to activate; harmless no-op until then. -->
 <script data-goatcounter="https://adamdruckgroup.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

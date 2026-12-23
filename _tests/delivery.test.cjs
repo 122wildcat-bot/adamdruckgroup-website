@@ -19,6 +19,7 @@ function simulate() {
     removeAttribute: k => attrs.delete(k)
   };
   form.querySelector = selector => selector === 'button[type="submit"]' ? button : null;
+  form.elements = { namedItem: () => ({}) };
   const document = {
     getElementById: () => null, querySelector: () => null,
     querySelectorAll: s => s === 'form[action^="https://formsubmit.co/"]' ? [form] : [],
@@ -27,6 +28,7 @@ function simulate() {
   let timeout;
   vm.runInNewContext(script, {
     window, document, IntersectionObserver: class {}, queueMicrotask,
+    URLSearchParams, location: { search: '', pathname: '/' },
     setTimeout(fn,ms) { assert.equal(ms,15000); timeout=fn; return 1; },
     clearTimeout() { timeout=null; }
   });
