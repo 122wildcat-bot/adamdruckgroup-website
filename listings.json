@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "source": "On-market rows come from the Bright MLS export. Sold rows come from the team closed-sales importer.",
   "searchUrl": "https://adamdruck.sites.cbmoxi.com/search",
   "listings": [
@@ -254,31 +254,6 @@
       "imageAlt": "Front of 384 E Maple St, York, PA"
     },
     {
-      "mls": "PAYK2114412",
-      "status": "Pending",
-      "price": 314900,
-      "address": "515 S Main St",
-      "city": "Red Lion",
-      "state": "PA",
-      "zip": "17356",
-      "beds": 4,
-      "bathsFull": 2,
-      "bathsHalf": 1,
-      "sqft": 2408,
-      "listed": "2026-10-28",
-      "brokerage": "Coldwell Banker Realty",
-      "url": "https://adamdruck.sites.cbmoxi.com/listing/PA/Red-Lion/515-S-Main-Street-17356/235969586",
-      "image": "images/listings/payk2114412/front.jpg",
-      "gallery": [],
-      "side": "listing",
-      "propertyType": "Residential",
-      "soldPrice": null,
-      "closeDate": null,
-      "pendingDate": "2026-12-02",
-      "photoAllowed": true,
-      "imageAlt": "Daytime front of 515 S Main St, Red Lion, PA"
-    },
-    {
       "mls": "PAAD2026312",
       "status": "Active",
       "price": 886000,
@@ -481,6 +456,34 @@
       "pendingDate": null,
       "photoAllowed": true,
       "imageAlt": "Front of 24 Lincoln Ave, Baltimore, MD"
+    },
+    {
+      "mls": "PAYK2114412",
+      "status": "Sold",
+      "price": 314900,
+      "address": "515 S Main St",
+      "city": "Red Lion",
+      "state": "PA",
+      "zip": "17356",
+      "beds": 4,
+      "bathsFull": 2,
+      "bathsHalf": 1,
+      "sqft": 2408,
+      "listed": "2026-10-28",
+      "brokerage": "Coldwell Banker Realty",
+      "url": "https://adamdruck.sites.cbmoxi.com/listing/PA/Red-Lion/515-S-Main-Street-17356/235969586",
+      "image": "images/listings/payk2114412/front.jpg",
+      "gallery": [],
+      "side": "listing",
+      "agents": [
+        "Adam Druck"
+      ],
+      "propertyType": "Residential",
+      "soldPrice": 315000,
+      "closeDate": "2026-12-23",
+      "pendingDate": null,
+      "photoAllowed": true,
+      "imageAlt": "Daytime front of 515 S Main St, Red Lion, PA"
     },
     {
       "mls": "PAYK2113142",
