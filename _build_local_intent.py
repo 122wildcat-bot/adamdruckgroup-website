@@ -181,6 +181,11 @@ SELL_SECTION = f"""
       <a href="/insights/pricing-strategy-list-high-costs-money.html" style="color: var(--cb-blue);">why listing high can cost money</a>.
       The <a href="/communities/york.html" style="color: var(--cb-blue);">York, PA guide</a> is the neighborhood read.
     </p>
+    <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
+      Specialized seller guides:
+      <a href="/york-county-expired-listing-guide.html" style="color: var(--cb-blue);">Selling an expired or withdrawn home in York County</a>
+      · <a href="/york-county-inherited-estate-home-guide.html" style="color: var(--cb-blue);">Selling an inherited or estate home in York County</a>.
+    </p>
     {snapshot_html()}
     {render_faqs(SELL_FAQS, "Questions sellers ask")}
     {_links()}
