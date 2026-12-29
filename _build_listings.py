@@ -15,7 +15,22 @@ from _listing_cards import inject_file, inject_search_file
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+def optimize_images():
+    try:
+        from _optimize_images import optimize_all
+    except ImportError:
+        print("↷ skip image optimize (Pillow not installed)")
+        return
+    try:
+        count, written = optimize_all()
+    except SystemExit as error:
+        print(f"↷ skip image optimize ({error})")
+        return
+    print(f"✓ optimized {count} JPEG files, wrote {written} WebP files")
+
+
 def main():
+    optimize_images()
     pages = build_listing_pages()
     print(f"✓ {len(pages)} listing pages")
     inject_file(

@@ -458,6 +458,10 @@ communities_body = """
       <a href="https://adamdruck.sites.cbmoxi.com/search" target="_blank" rel="noopener" class="btn btn--primary">Search Homes</a>
       <a href="/#contact" class="btn btn--ghost">Tour a Neighborhood</a>
     </div>
+    <aside class="home-value-cta">
+      <p class="home-value-cta__text">What's my home worth?</p>
+      <a class="btn btn--primary" href="/home-value.html">What's my home worth?</a>
+    </aside>
   </div>
 </section>
 
@@ -551,6 +555,10 @@ insights_body = """
       Want new notes delivered as they publish?
       <a href="/contact.html#message" style="color: var(--cb-blue); text-decoration: underline;">Join the list.</a>
     </p>
+    <aside class="home-value-cta">
+      <p class="home-value-cta__text">What's my home worth?</p>
+      <a class="btn btn--primary" href="/home-value.html">What's my home worth?</a>
+    </aside>
   </div>
 </section>
 
@@ -766,6 +774,7 @@ home_value_body = """
       prepared by the team, usually within one business day.
     </p>
     <p class="page-lead__lede"><a href="/sell.html#sell-my-house">Selling in York, PA</a> — how listing compares with a cash offer.</p>
+    <p class="page-lead__lede">Seller guides: <a href="/york-county-expired-listing-guide.html">Expired or withdrawn listings</a> · <a href="/york-county-inherited-estate-home-guide.html">Inherited &amp; estate homes</a>.</p>
   </div>
 </section>
 
@@ -851,6 +860,10 @@ home_value_body = """
         </div>
         <p class="contact__form-note contact__form-full">
           By submitting, you agree to be contacted by the Adam Druck Group. We never share your information.
+        </p>
+        <p class="contact__form-note contact__form-full">
+          Prefer to speak with us or haven&rsquo;t heard back within one business day?
+          <a href="tel:+17174872579">Call the Adam Druck Group</a> to confirm your request.
         </p>
       </form>
     </div>

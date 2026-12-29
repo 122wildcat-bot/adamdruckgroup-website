@@ -18,9 +18,12 @@ The same file is also written into the HTML of `index.html`, `sales.html`, `home
 
 ```bash
 python3 scripts/sync_listing_details.py
+python3 _optimize_images.py
 python3 _build_pages.py
 python3 _build_listings.py
 ```
+
+`_optimize_images.py` writes WebP copies next to listing JPEGs, including 240, 480, 800, and 1280 pixel widths when the source is larger. The JPEG files stay in place as the fallback. `_build_listings.py` runs that conversion when Pillow is installed, and `scripts/sync_listing_details.py` writes the same WebP files after it saves a gallery photo.
 
 `script.js` still replaces the listing grids when it loads. Listing cards link to the matching `/listings/<slug>.html` page. The Coldwell Banker / MLS URL stays on that listing page when `listings.json` has a `url`. `/property.html?mls=` redirects to the static listing page when the MLS number is found, and that shell is `noindex`.
 

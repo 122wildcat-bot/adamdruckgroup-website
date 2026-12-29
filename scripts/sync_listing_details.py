@@ -35,6 +35,8 @@ except ImportError:
     sys.exit("Pillow is required: python3 -m pip install pillow")
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 LISTINGS_PATH = ROOT / "listings.json"
 DETAILS_PATH = ROOT / "listing-details.json"
 USER_AGENT = "Mozilla/5.0 (compatible; adamdruckgroup-listing-sync/1.0)"
@@ -415,6 +417,14 @@ def fit_max_width(image: Image.Image) -> Image.Image:
     )
 
 
+def save_webp_variants(dest: Path) -> None:
+    try:
+        from _optimize_images import optimize_file
+    except ImportError:
+        return
+    optimize_file(dest)
+
+
 def save_gallery_jpeg(image: Image.Image, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     prepared = fit_max_width(crop_bright_mark(image))
@@ -438,6 +448,7 @@ def save_gallery_jpeg(image: Image.Image, dest: Path) -> None:
             Image.Resampling.LANCZOS,
         )
         prepared.save(dest, "JPEG", quality=62, optimize=True, progressive=True)
+    save_webp_variants(dest)
 
 
 def photo_urls(detail: dict) -> list[str]:

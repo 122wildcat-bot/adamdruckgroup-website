@@ -15,6 +15,8 @@ import re
 from datetime import datetime
 from urllib.parse import urlparse
 
+from _images import picture_html
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 LISTINGS_PATH = os.path.join(HERE, "listings.json")
 SEARCH_URL = "https://adamdruck.sites.cbmoxi.com/search"
@@ -266,9 +268,17 @@ def card_html(listing, slugs=None):
 
     if _can_show_photo(listing):
         alt = listing.get("imageAlt") or f"Photo of {street}"
-        media_inner = (
-            f'<img src="{_esc(_safe_image(listing.get("image")))}" alt="{_esc(alt)}" '
-            'width="1280" height="854" loading="lazy" decoding="async" />'
+        image_src = _safe_image(listing.get("image"))
+        if image_src and not image_src.startswith(("http://", "https://", "/")):
+            image_src = "/" + image_src
+        media_inner = picture_html(
+            image_src,
+            alt,
+            width=1280,
+            height=854,
+            loading="lazy",
+            sizes="(max-width: 640px) 92vw, 360px",
+            root_slash=True,
         )
     elif sold:
         media_inner = BRAND_PLACEHOLDER

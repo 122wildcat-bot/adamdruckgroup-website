@@ -426,18 +426,28 @@ revealEls.forEach(el => io.observe(el));
 
     const media = el('div', 'listing-card__media');
     if (showPhoto) {
+      let src = safeImage(listing.image);
+      if (src && !/^https?:/i.test(src) && src.charAt(0) !== '/') src = '/' + src;
+      const picture = document.createElement('picture');
+      const stem = src.replace(/\.(jpe?g)$/i, '');
+      const source = document.createElement('source');
+      source.type = 'image/webp';
+      source.srcset = `${stem}-480.webp 480w, ${stem}-800.webp 800w, ${stem}.webp 1280w`;
+      source.sizes = '(max-width: 640px) 92vw, 360px';
       const img = document.createElement('img');
-      img.src = safeImage(listing.image);
+      img.src = src;
       img.alt = listing.imageAlt || `Photo of ${street}`;
       img.width = 1280;
       img.height = 854;
       img.loading = 'lazy';
       img.decoding = 'async';
       img.addEventListener('error', () => {
-        img.remove();
+        picture.remove();
         media.appendChild(sold ? brandPlaceholder() : placeholder());
       });
-      media.appendChild(img);
+      picture.appendChild(source);
+      picture.appendChild(img);
+      media.appendChild(picture);
     } else if (sold) {
       media.appendChild(brandPlaceholder());
     } else {
@@ -623,19 +633,44 @@ revealEls.forEach(el => io.observe(el));
   let index = 0;
   let touchX = null;
 
+  const webpFromJpeg = (src) => String(src || '').replace(/\.(jpe?g)$/i, '.webp');
+
+  const setPhoto = (img, src, alt) => {
+    if (!img) return;
+    const picture = img.closest('picture');
+    const webp = webpFromJpeg(src);
+    if (picture) {
+      const source = picture.querySelector('source');
+      if (source && webp !== src) source.srcset = webp;
+    }
+    img.src = src;
+    if (alt) img.alt = alt;
+    img.onerror = () => {
+      img.onerror = null;
+      if (picture) {
+        const source = picture.querySelector('source');
+        if (source) source.remove();
+      }
+      img.src = src;
+    };
+  };
+
   const showHero = (next) => {
     index = (next + photos.length) % photos.length;
     const main = root.querySelector('.listing-hero__main img');
-    if (main) {
-      main.src = photos[index];
-      main.alt = `Photo ${index + 1} of ${photos.length}`;
-    }
+    setPhoto(main, photos[index], `Photo ${index + 1} of ${photos.length}`);
     if (heroCount) heroCount.textContent = `${index + 1} / ${photos.length}`;
   };
 
   const renderLightbox = () => {
     if (!image || !counter) return;
-    image.src = photos[index];
+    const src = photos[index];
+    const webp = webpFromJpeg(src);
+    image.src = webp !== src ? webp : src;
+    image.onerror = () => {
+      image.onerror = null;
+      image.src = src;
+    };
     image.alt = `Photo ${index + 1} of ${photos.length}`;
     counter.textContent = `${index + 1} / ${photos.length}`;
     showHero(index);
