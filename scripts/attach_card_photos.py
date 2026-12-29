@@ -41,6 +41,8 @@ except ImportError:
     sys.exit("Pillow is required: python3 -m pip install pillow")
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 LISTINGS_PATH = ROOT / "listings.json"
 USER_AGENT = "Mozilla/5.0 (compatible; adamdruckgroup-card-photo/1.0)"
 LONG_SIDE = 1280
@@ -106,6 +108,11 @@ def save_card_jpeg(image: Image.Image, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     prepared = fit_long_side(crop_bright_mark(image))
     prepared.save(dest, "JPEG", quality=JPEG_QUALITY, optimize=True)
+    try:
+        from _optimize_images import optimize_file
+        optimize_file(dest)
+    except ImportError:
+        pass
 
 
 def fetch(url: str) -> bytes:

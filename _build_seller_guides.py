@@ -100,7 +100,7 @@ EXPIRED_BODY = f"""
       do not have an unsellable house. They have a fixable pricing, presentation, or launch problem.
     </p>
     <div class="page-lead__cta">
-      <a href="/home-value.html" class="btn btn--primary">Get a Fresh Local Valuation</a>
+      <a href="/home-value.html" class="btn btn--primary">What's my home worth?</a>
       <a href="tel:+17174872579" class="btn btn--ghost">Call (717) 487-2579</a>
     </div>
   </div>
@@ -332,7 +332,7 @@ ESTATE_BODY = f"""
       sequence of steps in York County keeps the process calm, organized, and on track.
     </p>
     <div class="page-lead__cta">
-      <a href="/home-value.html" class="btn btn--primary">Request an Estate Home Valuation</a>
+      <a href="/home-value.html" class="btn btn--primary">What's my home worth?</a>
       <a href="tel:+17174872579" class="btn btn--ghost">Call (717) 487-2579</a>
     </div>
   </div>

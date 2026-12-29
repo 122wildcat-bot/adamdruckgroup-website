@@ -296,6 +296,8 @@ def shell(title, description, canonical_slug, body_html, extra_head="", *, robot
 <!-- Fonts: Fraunces (serif display) + Inter (sans body) -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://www.googletagmanager.com" />
+<link rel="preconnect" href="https://connect.facebook.net" />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
 <link rel="stylesheet" href="/styles.css" />
@@ -415,9 +417,9 @@ def shell(title, description, canonical_slug, body_html, extra_head="", *, robot
   </div>
 </footer>
 
-<script src="/site-config.js"></script>
-<script src="/lead-capture.js?v=20261229a"></script>
-<script src="/script.js?v=20261223a"></script>
+<script src="/site-config.js" defer></script>
+<script src="/lead-capture.js?v=20261229a" defer></script>
+<script src="/script.js?v=20261229b" defer></script>
 <!-- Privacy-friendly analytics (GoatCounter). Claim the site code
      'adamdruckgroup' at goatcounter.com to activate; harmless no-op until then. -->
 <script data-goatcounter="https://adamdruckgroup.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

@@ -47,8 +47,10 @@ def article_body(eyebrow: str, title_html: str, dek: str, body_html: str) -> str
       <p style="margin: 0 0 1rem; font-family: var(--serif); font-size: 1.15rem; color: var(--ink);">
         Want this applied to your situation — with live numbers instead of frameworks?
       </p>
+      <div class="cta-row">
       <a href="/contact.html#message" class="btn btn--primary">Talk to the Team</a>
-      <a href="/home-value.html" class="btn btn--ghost" style="margin-left: 0.5rem;">What's My Home Worth?</a>
+      <a href="/home-value.html" class="btn btn--ghost">What's My Home Worth?</a>
+      </div>
     </div>
     <p style="margin-top: 2rem;"><a href="/insights.html" style="color: var(--cb-blue);">&larr; All Insights</a></p>
   </div>

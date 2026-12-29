@@ -15,6 +15,7 @@ import os
 import re
 from urllib.parse import quote_plus
 
+from _images import GALLERY_WIDTHS, THUMB_WIDTHS, picture_html, webp_path, file_exists
 from _listing_cards import (
     _agent_label,
     _agent_names,
@@ -26,6 +27,7 @@ from _listing_cards import (
     _safe_http_url,
     _safe_image,
     _side_label,
+    card_html,
     group_of,
     listing_slugs,
     load_listings,
@@ -642,6 +644,125 @@ def _structured_details(listing, details):
     )
 
 
+NEARBY_CITIES = {
+    "york": {"dallastown", "red lion", "dover", "manchester", "york haven", "mount wolf", "wrightsville", "spring grove", "etters", "jacobus", "windsor", "yorkana"},
+    "hanover": {"abbottstown", "east berlin", "littlestown", "new oxford", "gettysburg", "spring grove", "mcknightstown"},
+    "dallastown": {"york", "red lion", "yoe", "jacobus", "loganville"},
+    "red lion": {"york", "dallastown", "felton", "windsor", "yoe"},
+    "dover": {"york", "manchester", "dillsburg"},
+    "felton": {"red lion", "york", "airville", "windsor"},
+    "etters": {"york", "manchester", "york haven", "lewisberry"},
+    "gettysburg": {"hanover", "east berlin", "new oxford", "littlestown"},
+    "east berlin": {"hanover", "gettysburg", "abbottstown", "new oxford"},
+    "abbottstown": {"hanover", "east berlin", "new oxford", "york"},
+    "harrisburg": {"camp hill", "mechanicsburg", "new cumberland", "middletown", "marysville", "lemoyne"},
+}
+
+
+def _city_key(listing):
+    return str(listing.get("city") or "").strip().lower()
+
+
+def _price_of(listing):
+    sold = group_of(listing) == "sold"
+    amount = listing.get("soldPrice") if sold else listing.get("price")
+    try:
+        return float(amount)
+    except (TypeError, ValueError):
+        return None
+
+
+def _city_rank(home, other):
+    city = _city_key(home)
+    other_city = _city_key(other)
+    if city and city == other_city:
+        return 0
+    nearby = NEARBY_CITIES.get(city) or set()
+    if other_city and other_city in nearby:
+        return 1
+    if city and city in (NEARBY_CITIES.get(other_city) or set()):
+        return 1
+    return 2
+
+
+def similar_listings(listing, listings, limit=4):
+    """Pick 3-4 other current listings by city proximity, then nearest price.
+
+    Recently sold listings fill in only when fewer than 3 current homes remain.
+    """
+    mls = str(listing.get("mls") or "").strip()
+    price = _price_of(listing)
+
+    def sort_key(row):
+        other_price = _price_of(row)
+        delta = abs((other_price or 0) - (price or 0)) if price is not None else 10**12
+        recency = str(row.get("listed") or row.get("pendingDate") or row.get("closeDate") or "")
+        return (_city_rank(listing, row), delta, recency)
+
+    current = []
+    sold = []
+    for row in listings:
+        if not isinstance(row, dict):
+            continue
+        other = str(row.get("mls") or "").strip()
+        if not other or other == mls:
+            continue
+        if group_of(row) == "sold":
+            sold.append(row)
+        else:
+            current.append(row)
+    current.sort(key=sort_key)
+    picked = current[:limit]
+    if len(picked) < 3:
+        sold.sort(
+            key=lambda row: (
+                _city_rank(listing, row),
+                str(row.get("closeDate") or ""),
+            ),
+            reverse=False,
+        )
+        sold.sort(key=lambda row: str(row.get("closeDate") or ""), reverse=True)
+        sold.sort(key=lambda row: _city_rank(listing, row))
+        for row in sold:
+            picked.append(row)
+            if len(picked) >= 3:
+                break
+        if len(picked) < limit:
+            for row in sold:
+                if row in picked:
+                    continue
+                picked.append(row)
+                if len(picked) >= limit:
+                    break
+    return picked[:limit]
+
+
+def similar_html(listing, listings, slugs):
+    rows = similar_listings(listing, listings)
+    if not rows:
+        return ""
+    cards = "\n      ".join(card_html(row, slugs) for row in rows)
+    return f"""
+<section class="section listing-similar">
+  <div class="section__inner">
+    <h2>Similar homes</h2>
+    <div class="listings__grid">
+      {cards}
+    </div>
+  </div>
+</section>
+"""
+
+
+def home_value_cta_html():
+    return """
+<aside class="home-value-cta">
+  <p class="home-value-cta__text">What's my home worth?</p>
+  <a class="btn btn--primary" href="/home-value.html">What's my home worth?</a>
+</aside>
+"""
+
+
 def _hero_html(listing, photos):
     street = listing.get("address") or "this property"
     count = len(photos)
@@ -654,12 +775,31 @@ def _hero_html(listing, photos):
             "</div>"
         )
 
-    def img_tag(src, index, extra=""):
+    def img_tag(src, index, *, thumb=False):
         alt = listing.get("imageAlt") if index == 0 else f"Photo {index + 1} of {street}"
-        loading = "" if index == 0 else ' loading="lazy"'
-        return (
-            f'<img src="{_esc(_local_image(src))}" alt="{_esc(alt or f"Photo of {street}")}" '
-            f'width="1200" height="800" decoding="async"{loading}{extra} />'
+        local = _local_image(src)
+        if thumb:
+            return picture_html(
+                local,
+                alt or f"Photo of {street}",
+                width=240,
+                height=160,
+                loading="lazy",
+                sizes="84px",
+                widths=THUMB_WIDTHS,
+                root_slash=True,
+            )
+        lcp = index == 0
+        return picture_html(
+            local,
+            alt or f"Photo of {street}",
+            width=1200,
+            height=800,
+            loading="" if lcp else "lazy",
+            fetchpriority="high" if lcp else None,
+            sizes="(max-width: 860px) 100vw, 720px",
+            widths=GALLERY_WIDTHS,
+            root_slash=True,
         )
 
     layout = (
@@ -684,7 +824,7 @@ def _hero_html(listing, photos):
             thumbs.append(
                 f'<button type="button" class="listing-hero__thumb" data-gallery-open="{index}" '
                 f'aria-label="Show photo {index + 1}">'
-                f"{img_tag(src, index)}</button>"
+                f"{img_tag(src, index, thumb=True)}</button>"
             )
     see_all = ""
     if count > 1:
@@ -781,8 +921,10 @@ def _tour_map_html(listing, details):
     )
 
 
-def listing_body(listing, slug, details=None):
+def listing_body(listing, slug, details=None, listings=None, slugs=None):
     details = details or {}
+    listings = listings or []
+    slugs = slugs or {}
     sold = group_of(listing) == "sold"
     status = str(listing.get("status") or "Listing")
     street = listing.get("address") or "Listing"
@@ -893,9 +1035,12 @@ def listing_body(listing, slug, details=None):
     {_structured_details(listing, details)}
     {_tour_map_html(listing, details)}
     {_agent_block(listing)}
+    {home_value_cta_html()}
     <div class="page-lead__cta listing-detail__cta-bottom">{"".join(cta)}</div>
   </div>
 </section>
+
+{similar_html(listing, listings, slugs)}
 
 <section class="section section--cream">
   <div class="section__inner">
@@ -915,7 +1060,7 @@ def listing_body(listing, slug, details=None):
 """
 
 
-def render_listing_page(listing, slug, title, description, details=None):
+def render_listing_page(listing, slug, title, description, details=None, listings=None, slugs=None):
     details = details or {}
     sold = group_of(listing) == "sold"
     parent_name = "Recent Sales" if sold else "Homes for Sale"
@@ -924,6 +1069,14 @@ def render_listing_page(listing, slug, title, description, details=None):
     canonical = f"{SITE}/{canonical_slug}"
     photos = gallery_photos(listing, details)
     image_url = _abs_image(photos[0]) if photos else (_abs_image(listing.get("image")) if _photo_ok(listing) else HERO_IMAGE)
+    photos_for_preload = photos
+    preload = ""
+    if photos_for_preload:
+        lead = _local_image(photos_for_preload[0])
+        webp = webp_path(lead, 800)
+        href = webp if file_exists(webp) else lead.lstrip("/")
+        mime = ' type="image/webp"' if href.endswith(".webp") else ""
+        preload = f'<link rel="preload" as="image" href="/{href.lstrip("/")}"{mime} fetchpriority="high" />\n'
     extra = listing_jsonld(
         listing,
         slug,
@@ -937,8 +1090,8 @@ def render_listing_page(listing, slug, title, description, details=None):
         html.escape(title, quote=True),
         html.escape(description, quote=True),
         canonical_slug,
-        listing_body(listing, slug, details),
-        extra,
+        listing_body(listing, slug, details, listings, slugs),
+        preload + extra,
         breadcrumbs=[
             ("Home", f"{SITE}/"),
             (parent_name, parent_url),
@@ -977,7 +1130,9 @@ def build_listing_pages():
         details = details_for(listing, details_map)
         title = page_title(listing, used_titles)
         description = page_description(listing, details)
-        html_out = render_listing_page(listing, slug, title, description, details)
+        html_out = render_listing_page(
+            listing, slug, title, description, details, listings, mapping
+        )
         filename = f"{slug}.html"
         path = os.path.join(LISTINGS_DIR, filename)
         with open(path, "w", encoding="utf-8") as handle:

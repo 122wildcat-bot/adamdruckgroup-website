@@ -43,7 +43,7 @@ def community_body(town: str, eyebrow: str, dek: str, sections: list, faqs: list
     <p class="eyebrow page-lead__eyebrow">{eyebrow}</p>
     <h1 class="page-lead__title">{town}</h1>
     <p class="page-lead__lede">{dek}</p>
-    <p><a class="btn btn--ghost" href="/search.html?place={("17402" if town.startswith("East York") else town.split(",")[0].replace(" ","%20"))}">Browse ADG listings by postal location</a></p>
+    <p class="page-lead__cta"><a class="btn btn--ghost" href="/search.html?place={("17402" if town.startswith("East York") else town.split(",")[0].replace(" ","%20"))}">Browse ADG listings by postal location</a></p>
     <!-- ADG editorial --><!-- ADG editorial -->
   </div>
 </section>
@@ -59,8 +59,10 @@ def community_body(town: str, eyebrow: str, dek: str, sections: list, faqs: list
       <p style="margin: 0 0 1rem; font-family: var(--serif); font-size: 1.15rem; color: var(--ink);">
         Thinking about buying or selling in {town}?
       </p>
+      <div class="cta-row">
       <a href="/home-value.html" class="btn btn--primary">What&rsquo;s My Home Worth?</a>
-      <a href="/contact.html#message" class="btn btn--ghost" style="margin-left: 0.5rem;">Talk to the Team</a>
+      <a href="/contact.html#message" class="btn btn--ghost">Talk to the Team</a>
+      </div>
     </div>
 
     <div style="margin-top: 2rem;">
