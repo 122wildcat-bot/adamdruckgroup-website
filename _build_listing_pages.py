@@ -45,13 +45,11 @@ OFFICE_ADDRESS = "2451 Kingston Ct, York, PA 17402"
 BRIGHT_DISCLAIMER = "Listing information deemed reliable but not guaranteed."
 HERO_IMAGE = f"{SITE}/images/hero/york-hero.jpg"
 
+from _community_seo import CITY_TO_SLUG, PLACES_BY_SLUG, ZIP_TO_SLUG
+
 COMMUNITY_PAGES = {
-    "york": ("/communities/york.html", "York, PA"),
-    "dallastown": ("/communities/dallastown.html", "Dallastown, PA"),
-    "red lion": ("/communities/red-lion.html", "Red Lion, PA"),
-    "hanover": ("/communities/hanover.html", "Hanover, PA"),
-    "dillsburg": ("/communities/dillsburg.html", "Dillsburg, PA"),
-    "harrisburg": ("/communities/harrisburg.html", "Harrisburg, PA"),
+    city: (f"/communities/{slug}.html", PLACES_BY_SLUG[slug]["name"] + (", PA" if not PLACES_BY_SLUG[slug]["name"].endswith("PA") else ""))
+    for city, slug in CITY_TO_SLUG.items()
 }
 
 TEAM = {
@@ -252,8 +250,12 @@ def _community_links(listing):
     match = COMMUNITY_PAGES.get(city)
     if match:
         links.append(match)
-    if zip_code == "17402":
-        links.append(("/communities/east-york.html", "East York and 17402"))
+    zip_slug = ZIP_TO_SLUG.get(zip_code)
+    if zip_slug:
+        place = PLACES_BY_SLUG[zip_slug]
+        href = f"/communities/{zip_slug}.html"
+        if not any(existing == href for existing, _label in links):
+            links.append((href, place["h1"]))
     return links
 
 
