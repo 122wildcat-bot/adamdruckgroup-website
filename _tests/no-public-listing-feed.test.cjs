@@ -43,7 +43,7 @@ test('site config and Market Pulse script do not fetch a public listing feed', (
 
 test('builders cannot restore the listing highlight host', () => {
   assert.doesNotMatch(read('_build_pages.py'), /data-pulse-highlights/);
-  assert.match(read('market-pulse.html'), /data-lead-type="buyer_alert"/);
+  assert.doesNotMatch(read('market-pulse.html'), /data-lead-type="buyer_alert"/);
   assert.match(read('market-pulse.html'), /data-pulse-areas/);
   assert.match(read('index.html'), /data-pulse-areas/);
 });

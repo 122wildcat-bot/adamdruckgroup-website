@@ -31,7 +31,6 @@ buy_body = """
     <div class="page-lead__cta">
       <a href="/search.html" class="btn btn--ghost">Search ADG listings</a>
       <a href="https://adamdruck.sites.cbmoxi.com/search" target="_blank" rel="noopener" class="btn btn--primary">Search Homes</a>
-      <a href="/market-pulse.html#alerts" class="btn btn--ghost">Price-drop alerts</a>
     </div>
   </div>
 </section>
@@ -892,7 +891,7 @@ privacy_body = """
     <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
       The pixel is not given the name, email, phone number, or address you type into a form.
       When you open a listing card, the pixel may receive that listing&rsquo;s public address, status, and MLS number.
-      A seller valuation or buyer-alert request is counted as a lead. That count does not include what you typed.
+      A seller valuation request is counted as a lead. That count does not include what you typed.
     </p>
     <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
       You can review or opt out of ads from Meta in
@@ -921,15 +920,14 @@ market_pulse_body = """
   <div class="page-lead__inner">
     <p class="eyebrow page-lead__eyebrow">York County Market Pulse</p>
     <h1 class="page-lead__title">
-      Price drops, back-on-market homes, <span class="italic">and local counts.</span>
+      Local counts for 17402 <span class="italic">and surrounding districts.</span>
     </h1>
     <p class="page-lead__lede">
       York County market activity across 17402 and surrounding school districts,
       updated from recent MLS snapshots.
     </p>
     <div class="page-lead__cta">
-      <a href="#alerts" class="btn btn--primary">Get buyer alerts</a>
-      <a href="/home-value.html" class="btn btn--ghost">What&rsquo;s my home worth</a>
+      <a href="/home-value.html" class="btn btn--primary">What&rsquo;s my home worth</a>
     </div>
   </div>
 </section>
@@ -942,97 +940,11 @@ market_pulse_body = """
     <div class="pulse-grid" data-pulse-areas></div>
   </div>
 </section>
-
-<section class="section section--cream" id="alerts">
-  <div class="section__inner">
-    <div class="two-col">
-      <div>
-        <p class="eyebrow">Buyer alerts</p>
-        <h2 class="section-title">York County price drops <span class="italic">and back-on-market homes.</span></h2>
-        <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.7; max-width: 55ch;">
-          Ask for instant alerts on Coming Soon, price drops, and back-on-market homes
-          in York and Central PA. Tell us the price range, school districts, and property type
-          you want, and the Adam Druck Group will follow up.
-        </p>
-      </div>
-      <form class="contact__form lead-form" method="POST" action="https://formsubmit.co/yourrealtoradamd@gmail.com" data-lead-type="buyer_alert">
-        <input type="hidden" name="_subject" value="Buyer Alert Request from adamdruckgroup.com" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_next" value="https://adamdruckgroup.com/thank-you.html" />
-        <input type="hidden" name="type" value="buyer_alert" />
-        <p class="contact__form-honeypot" aria-hidden="true">
-          <label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="_honey" tabindex="-1" autocomplete="off" /></label>
-        </p>
-        <label class="contact__form-full">
-          <span>Full name</span>
-          <input type="text" name="name" autocomplete="name" required />
-        </label>
-        <label>
-          <span>Email</span>
-          <input type="email" name="email" required />
-        </label>
-        <label>
-          <span>Phone</span>
-          <input type="tel" name="phone" required />
-        </label>
-        <label class="contact__form-full">
-          <span>Target price range</span>
-          <select name="priceRange" required>
-            <option value="">Select a range</option>
-            <option>Under $250,000</option>
-            <option>$250,000 – $350,000</option>
-            <option>$350,000 – $500,000</option>
-            <option>$500,000 – $750,000</option>
-            <option>$750,000+</option>
-          </select>
-        </label>
-        <fieldset class="contact__form-full" style="border:0; padding:0; margin:0;">
-          <legend style="font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--slate); margin-bottom:0.6rem;">Preferred school districts / areas</legend>
-          <div class="form-checkgrid">
-            <label><input type="checkbox" name="schoolDistricts" value="York Suburban" /> York Suburban</label>
-            <label><input type="checkbox" name="schoolDistricts" value="Dallastown" /> Dallastown</label>
-            <label><input type="checkbox" name="schoolDistricts" value="Red Lion" /> Red Lion</label>
-            <label><input type="checkbox" name="schoolDistricts" value="Spring Grove" /> Spring Grove</label>
-            <label><input type="checkbox" name="schoolDistricts" value="Central York" /> Central York</label>
-            <label><input type="checkbox" name="schoolDistricts" value="Northeastern" /> Northeastern</label>
-            <label><input type="checkbox" name="schoolDistricts" value="West York" /> West York</label>
-            <label><input type="checkbox" name="schoolDistricts" value="Dover" /> Dover</label>
-            <label><input type="checkbox" name="schoolDistricts" value="17402" /> 17402</label>
-            <label><input type="checkbox" name="schoolDistricts" value="Other" /> Other</label>
-          </div>
-        </fieldset>
-        <label class="contact__form-full">
-          <span>Property type</span>
-          <select name="propertyType" required>
-            <option value="">Select a type</option>
-            <option>Any</option>
-            <option>Residential</option>
-            <option>Townhouse</option>
-            <option>Condo</option>
-            <option>Multi-Family</option>
-            <option>Land</option>
-            <option>Commercial</option>
-          </select>
-        </label>
-        <button type="submit" class="btn btn--primary contact__form-full">Send me alerts</button>
-        <p class="lead-status contact__form-full" data-lead-status hidden></p>
-        <div class="lead-success" data-lead-success hidden>
-          <h3>You&rsquo;re on the list.</h3>
-          <p data-lead-success-copy></p>
-        </div>
-        <p class="contact__form-note contact__form-full">
-          By submitting, you agree to be contacted by the Adam Druck Group. We never share your information.
-        </p>
-      </form>
-    </div>
-  </div>
-</section>
 """
 
 pages = [
     ('home-value.html',  "What's My Home Worth in York, PA | Adam Druck Group", 'A real local home valuation for York County, PA — actual comparable sales, not an algorithm. Complimentary from the Adam Druck Group at Coldwell Banker Realty.', 'home-value.html', home_value_body, 'Home Value'),
-    ('market-pulse.html', 'York County Market Pulse & Buyer Alerts | Adam Druck Group', 'York County, PA market activity for 17402 and nearby school districts, including Coming Soon homes, price drops, and back-on-market listings.', 'market-pulse.html', market_pulse_body, 'Market Pulse'),
+    ('market-pulse.html', 'York County Market Pulse | Adam Druck Group', 'York County market activity across 17402 and surrounding school districts, updated from recent MLS snapshots.', 'market-pulse.html', market_pulse_body, 'Market Pulse'),
     ('buy.html',         local_intent.BUY_TITLE, local_intent.BUY_DESC, 'buy.html', buy_body, 'Buy'),
     ('sell.html',        local_intent.SELL_TITLE, local_intent.SELL_DESC, 'sell.html', sell_body, 'Sell'),
     ('homes-for-sale-york-pa.html', local_intent.HOMES_TITLE, local_intent.HOMES_DESC, 'homes-for-sale-york-pa.html', local_intent.homes_body(), 'Homes for sale'),

@@ -1,4 +1,4 @@
-/* Seller valuation, buyer alerts, market pulse, and listing ViewContent. */
+/* Seller valuation, market pulse, and listing ViewContent. */
 (() => {
   const config = window.ADG_SITE_CONFIG || {};
   const PHONE = "(717) 487-2579";
@@ -64,8 +64,6 @@
 
   const trim = (value) => String(value || "").trim();
   const sellerIntakeUrl = () => trim(config.leadIntakeUrl);
-  const buyerIntakeUrl = () => trim(config.buyerLeadUrl);
-  const intakeUrlFor = (type) => (type === "buyer_alert" ? buyerIntakeUrl() : sellerIntakeUrl());
 
   const fieldValue = (form, name) => {
     const field = form.elements.namedItem(name);
@@ -74,9 +72,6 @@
     if (field.type === "checkbox") return field.checked;
     return String(field.value || "").trim();
   };
-
-  const selectedValues = (form, name) =>
-    [...form.querySelectorAll(`input[name="${name}"]:checked`)].map((input) => input.value);
 
   const setStatus = (form, text, kind) => {
     const status = form.querySelector("[data-lead-status]");
@@ -117,25 +112,8 @@
     };
   };
 
-  const buyerPayload = (form) => ({
-    type: "buyer_alert",
-    name: fieldValue(form, "name"),
-    email: fieldValue(form, "email"),
-    phone: fieldValue(form, "phone"),
-    priceRange: fieldValue(form, "priceRange"),
-    schoolDistricts: selectedValues(form, "schoolDistricts"),
-    propertyType: fieldValue(form, "propertyType"),
-    page: location.pathname,
-    source: new URLSearchParams(location.search).get("utm_source") || "website",
-    submittedAt: new Date().toISOString()
-  });
-
-  const validate = (form, type) => {
+  const validate = (form) => {
     if (typeof form.reportValidity === "function" && !form.reportValidity()) return false;
-    if (type === "buyer_alert" && !selectedValues(form, "schoolDistricts").length) {
-      setStatus(form, "Choose at least one school district or area.", "error");
-      return false;
-    }
     const honey = form.elements.namedItem("_honey");
     if (honey && String(honey.value || "").trim()) return false;
     return true;
@@ -169,12 +147,12 @@
 
     form.addEventListener("submit", async (event) => {
       if (form.dataset.leadFallback === "1") return;
-      if (!validate(form, type)) {
+      if (!validate(form)) {
         event.preventDefault();
         return;
       }
 
-      const url = intakeUrlFor(type);
+      const url = sellerIntakeUrl();
       if (!url) {
         markLead(type);
         return;
@@ -187,16 +165,14 @@
       }
       setStatus(form, "Sending your request…", "pending");
 
-      const payload = type === "buyer_alert" ? buyerPayload(form) : sellerPayload(form);
+      const payload = sellerPayload(form);
       try {
         await postIntake(url, payload, type);
         markLead(type);
         setStatus(form, "", "");
         showSuccess(
           form,
-          type === "buyer_alert"
-            ? "You're on the list. We'll send York County coming-soon, price-drop, and back-on-market alerts that match what you asked for."
-            : "Request received. The Adam Druck Group will prepare a local valuation from comparable sales, usually within one business day."
+          "Request received. The Adam Druck Group will prepare a local valuation from comparable sales, usually within one business day."
         );
       } catch (err) {
         setStatus(

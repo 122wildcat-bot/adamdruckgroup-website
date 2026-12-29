@@ -14,7 +14,7 @@ Adam Druck is a York County native and team owner of the Adam Druck Group at Col
 - [Selling an expired or withdrawn home in York County](https://adamdruckgroup.com/york-county-expired-listing-guide.html): Why York County listings stall after they expire or are withdrawn, and reset steps before relisting.
 - [Selling an inherited or estate home in York County](https://adamdruckgroup.com/york-county-inherited-estate-home-guide.html): Sequence of steps for executors and heirs selling an inherited or estate home in York County, PA, including probate paperwork, cleanout, and coordinating with other heirs.
 - [What's my home worth](https://adamdruckgroup.com/home-value.html): Real local home valuation request, not an algorithmic estimate.
-- [York County Market Pulse](https://adamdruckgroup.com/market-pulse.html): Buyer alerts for coming-soon, price-drop, and back-on-market homes, plus area counts computed from the team listings file. Median figures appear only when market-pulse.json contains them.
+- [York County Market Pulse](https://adamdruckgroup.com/market-pulse.html): Area market counts for 17402 and surrounding school districts. Median figures appear only when market-pulse.json contains them.
 - [Invest in York County real estate](https://adamdruckgroup.com/invest.html)
 - [Communities we serve](https://adamdruckgroup.com/communities.html)
 - [Market insights](https://adamdruckgroup.com/insights.html)

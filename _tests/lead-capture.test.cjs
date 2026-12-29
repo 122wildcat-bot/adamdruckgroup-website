@@ -40,10 +40,10 @@ test('market-pulse.json has populated area metrics and no listing rows', () => {
   assert.doesNotMatch(read('market-pulse.json'), /5582 Woods Rd|310 Locust Ln/);
 });
 
-test('seller and buyer forms keep FormSubmit fallback and required fields', () => {
+test('seller forms keep FormSubmit fallback and required fields', () => {
   const seller = read('home-value.html');
   const sell = read('sell.html');
-  const buyer = read('market-pulse.html');
+  const pulse = read('market-pulse.html');
   for (const html of [seller, sell]) {
     assert.match(html, /data-lead-type="seller_valuation"/);
     assert.match(html, /name="schoolDistrict"/);
@@ -52,11 +52,9 @@ test('seller and buyer forms keep FormSubmit fallback and required fields', () =
     assert.match(html, /name="phone"[^>]*required/);
     assert.match(html, /action="https:\/\/formsubmit.co\/yourrealtoradamd@gmail.com"/);
   }
-  assert.match(buyer, /data-lead-type="buyer_alert"/);
-  assert.match(buyer, /name="priceRange"/);
-  assert.match(buyer, /name="schoolDistricts"/);
-  assert.match(buyer, /name="propertyType"/);
-  assert.match(buyer, /data-market-pulse/);
+  assert.doesNotMatch(pulse, /data-lead-type="buyer_alert"|name="priceRange"|name="schoolDistricts"|Send me alerts/);
+  assert.match(pulse, /data-market-pulse/);
+  assert.match(pulse, /<title>York County Market Pulse \| Adam Druck Group<\/title>/);
 });
 
 test('pixel and listing schema stay intact', () => {
@@ -66,7 +64,7 @@ test('pixel and listing schema stay intact', () => {
   assert.match(index, /fbq\("track", "PageView"\)/);
   assert.match(read('lead-capture.js'), /ViewContent/);
   assert.match(read('lead-capture.js'), /seller_valuation/);
-  assert.match(read('lead-capture.js'), /buyer_alert/);
+  assert.doesNotMatch(read('lead-capture.js'), /buyer_alert|buyerLeadUrl|buyerPayload/);
   assert.doesNotMatch(read('lead-capture.js'), /publicBuyerDealsUrl|buyer-deals|renderHighlights|highlightsFromDeals/);
   assert.match(read('lead-capture.js'), /adamdruckgroup\.com/);
   assert.match(read('lead-capture.js'), /X-Api-Key/);
@@ -298,9 +296,9 @@ test('medianSoldPrice null is omitted without rendering Not published', async ()
 
 test('market-pulse.html cache-busts lead-capture.js and uses visitor-facing copy', () => {
   const html = read('market-pulse.html');
-  assert.match(html, /lead-capture\.js\?v=20261229a/);
+  assert.match(html, /lead-capture\.js\?v=20261229c/);
   assert.doesNotMatch(html, /data-pulse-highlights/);
-  assert.match(read('index.html'), /lead-capture\.js\?v=20261229a/);
+  assert.match(read('index.html'), /lead-capture\.js\?v=20261229c/);
   assert.doesNotMatch(read('index.html'), /data-pulse-highlights/);
   assert.match(html, /York County market activity across 17402 and surrounding school districts/);
   assert.doesNotMatch(html, /Empty figures stay unpublished/);
