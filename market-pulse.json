@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "updated": "2026-12-22",
   "source": "7-county Home Platform export",
-  "notes": "Nightly automation may refresh area metrics only. Do not write individual listing addresses, price drops, coming soon homes, or other highlight rows into this file. Market Pulse does not publish a listing list.",
+  "notes": "Nightly automation may refresh area metrics only. Do not write individual listing addresses or highlight rows into this file. Market Pulse does not publish a listing list.",
   "areas": [
     {
       "id": "17402",

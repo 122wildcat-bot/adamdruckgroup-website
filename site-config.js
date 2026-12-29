@@ -16,11 +16,6 @@
  * real key. Only set leadIntakeKey for a local proxy test, never in a commit
  * that will be published.
  *
- * Buyer alerts
- * ------------
- * buyerLeadUrl is a separate optional webhook. Leave it blank to keep
- * FormSubmit. Do not send buyer alerts to /api/cma/website-lead.
- *
  * Public buyer deals
  * ------------------
  * Market Pulse shows area stats only. Do not point publicBuyerDealsUrl
@@ -30,7 +25,6 @@ window.ADG_SITE_CONFIG = {
   leadIntakeUrl: "",
   leadIntakeKey: "",
   leadIntakeKeyHeader: "X-Api-Key",
-  buyerLeadUrl: "",
   formSubmitUrl: "https://formsubmit.co/yourrealtoradamd@gmail.com",
   thankYouUrl: "https://adamdruckgroup.com/thank-you.html",
   listingsUrl: "/listings.json",

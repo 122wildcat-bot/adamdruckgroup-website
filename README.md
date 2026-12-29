@@ -169,14 +169,13 @@ Buyer-side rows stay `side: "buyer"`. An import keeps a front photo already save
 
 ## Lead intake webhook
 
-Seller valuation and buyer-alert forms read [`site-config.js`](site-config.js).
+Seller valuation forms read [`site-config.js`](site-config.js).
 
 ```js
 window.ADG_SITE_CONFIG = {
   leadIntakeUrl: "",
   leadIntakeKey: "",
   leadIntakeKeyHeader: "X-Api-Key",
-  buyerLeadUrl: "",
   publicBuyerDealsUrl: "",
   publicBuyerDealsKey: ""
 };
@@ -209,10 +208,6 @@ Leave `leadIntakeUrl` and `leadIntakeKey` blank until that proxy is ready. Blank
 
 MVE does not grant CORS for this hook. A direct browser POST to MVE will fail, and the form will use FormSubmit.
 
-### Buyer alerts
-
-`buyerLeadUrl` is optional. Leave it blank to keep FormSubmit. Do not POST buyer alerts to `/api/cma/website-lead`.
-
 ## Market pulse file
 
 [`market-pulse.json`](market-pulse.json) is the nightly Home Platform drop. The home page and [`market-pulse.html`](market-pulse.html) read it for the six area stat cards only.
@@ -228,6 +223,6 @@ Do not invent median prices, days on market, or counts. Do not change the `listi
 
 ## Live buyer-deals feed
 
-Market Pulse does not fetch or render the Deal Finder buyer-deals feed. Leave `publicBuyerDealsUrl` and `publicBuyerDealsKey` blank. Do not commit a feed URL or key. Buyer alerts stay on the signup form; visitors should not see every price drop, Coming Soon home, or High DOM listing on the public site.
+Market Pulse does not fetch or render the Deal Finder buyer-deals feed. Leave `publicBuyerDealsUrl` and `publicBuyerDealsKey` blank. Do not commit a feed URL or key. The public site does not offer buyer-alert or price-drop-alert signup.
 
 `node --test _tests/*.cjs` fails if a public page hosts a Market Pulse listing dump, if `market-pulse.json` grows listing addresses again, or if the site starts fetching `/api/public/buyer-deals`.
