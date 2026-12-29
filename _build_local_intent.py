@@ -93,7 +93,7 @@ BUY_FAQS = [
     ),
     (
         "Which York County areas can I read about?",
-        "We have guides for York, East York and 17402, Dallastown, Red Lion, Hanover, Dillsburg, and Harrisburg. We are also licensed in Maryland and Delaware if your search crosses a state line.",
+        "We have guides for York, East York and 17402, other York ZIP codes in the team listings file, Dallastown, Red Lion, Hanover, Dover, Etters, Dillsburg, and Harrisburg. We are also licensed in Maryland and Delaware if your search crosses a state line.",
     ),
     (
         "What if I need to sell a home too?",
@@ -305,9 +305,15 @@ def homes_body():
     <ul style="color: var(--slate); font-size: 1.05rem; line-height: 1.7; padding-left: 1.2rem;">
       <li style="margin-bottom: 0.4rem;"><a href="/communities/york.html" style="color: var(--cb-blue);">York, PA</a></li>
       <li style="margin-bottom: 0.4rem;"><a href="/communities/east-york.html" style="color: var(--cb-blue);">East York and 17402</a></li>
+      <li style="margin-bottom: 0.4rem;"><a href="/communities/york-17403.html" style="color: var(--cb-blue);">17403 homes for sale</a></li>
+      <li style="margin-bottom: 0.4rem;"><a href="/communities/york-17404.html" style="color: var(--cb-blue);">17404 homes for sale</a></li>
+      <li style="margin-bottom: 0.4rem;"><a href="/communities/york-17406.html" style="color: var(--cb-blue);">17406 homes for sale</a></li>
+      <li style="margin-bottom: 0.4rem;"><a href="/communities/york-17408.html" style="color: var(--cb-blue);">17408 homes for sale</a></li>
       <li style="margin-bottom: 0.4rem;"><a href="/communities/dallastown.html" style="color: var(--cb-blue);">Dallastown, PA</a></li>
       <li style="margin-bottom: 0.4rem;"><a href="/communities/red-lion.html" style="color: var(--cb-blue);">Red Lion, PA</a></li>
       <li style="margin-bottom: 0.4rem;"><a href="/communities/hanover.html" style="color: var(--cb-blue);">Hanover, PA</a></li>
+      <li style="margin-bottom: 0.4rem;"><a href="/communities/dover.html" style="color: var(--cb-blue);">Dover, PA</a></li>
+      <li style="margin-bottom: 0.4rem;"><a href="/communities/etters.html" style="color: var(--cb-blue);">Etters, PA</a></li>
       <li style="margin-bottom: 0.4rem;"><a href="/communities/dillsburg.html" style="color: var(--cb-blue);">Dillsburg, PA</a></li>
       <li style="margin-bottom: 0.4rem;"><a href="/communities/harrisburg.html" style="color: var(--cb-blue);">Harrisburg, PA</a></li>
       <li style="margin-bottom: 0.4rem;"><a href="/communities.html" style="color: var(--cb-blue);">All communities</a></li>

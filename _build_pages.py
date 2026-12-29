@@ -449,10 +449,16 @@ communities_body = """
     <div class="page-lead__cta">
       <a href="/homes-for-sale-york-pa.html" class="btn btn--ghost">Homes for sale</a>
       <a href="/communities/east-york.html" class="btn btn--ghost">17402</a>
+      <a href="/communities/york-17403.html" class="btn btn--ghost">17403</a>
+      <a href="/communities/york-17404.html" class="btn btn--ghost">17404</a>
+      <a href="/communities/york-17406.html" class="btn btn--ghost">17406</a>
+      <a href="/communities/york-17408.html" class="btn btn--ghost">17408</a>
       <a href="/communities/york.html" class="btn btn--ghost">York</a>
       <a href="/communities/hanover.html" class="btn btn--ghost">Hanover</a>
       <a href="/communities/dallastown.html" class="btn btn--ghost">Dallastown</a>
       <a href="/communities/red-lion.html" class="btn btn--ghost">Red Lion</a>
+      <a href="/communities/dover.html" class="btn btn--ghost">Dover</a>
+      <a href="/communities/etters.html" class="btn btn--ghost">Etters</a>
       <a href="/communities/dillsburg.html" class="btn btn--ghost">Dillsburg</a>
       <a href="/communities/harrisburg.html" class="btn btn--ghost">Harrisburg</a>
       <a href="https://adamdruck.sites.cbmoxi.com/search" target="_blank" rel="noopener" class="btn btn--primary">Search Homes</a>
@@ -474,10 +480,10 @@ communities_body = """
           <img src="images/communities/york.jpg" alt="Historic downtown York, Pennsylvania" loading="lazy" />
           <div class="hood__label"><h3>Spring Garden &middot; York</h3><p>Historic · Walkable</p></div>
         </a>
-        <div class="hood">
+        <a class="hood" href="/communities/dover.html">
           <img src="images/communities/dover.jpg" alt="Dover Township neighborhood at sunset" loading="lazy" />
-          <div class="hood__label"><h3>Dover Township</h3><p>Township · Route 30</p></div>
-        </div>
+          <div class="hood__label"><h3>Dover Township</h3><p>Borough and township · Route 74</p></div>
+        </a>
         <a class="hood" href="/communities/dallastown.html">
           <img src="images/communities/redlion.jpg" alt="Pennsylvania small-town main street" loading="lazy" />
           <div class="hood__label"><h3>Dallastown</h3><p>Borough · Walkable</p></div>
@@ -490,10 +496,10 @@ communities_body = """
           <img src="images/communities/hanover.jpg" alt="Hanover area aerial view" loading="lazy" />
           <div class="hood__label"><h3>Hanover &amp; West Manchester</h3><p>Commuter · Active</p></div>
         </a>
-        <div class="hood">
+        <a class="hood" href="/communities/stewartstown.html">
           <img src="images/communities/stewartstown.jpg" alt="Rural Pennsylvania road in autumn" loading="lazy" />
-          <div class="hood__label"><h3>Stewartstown</h3><p>Rural · Maryland Border</p></div>
-        </div>
+          <div class="hood__label"><h3>Stewartstown</h3><p>Borough · York County</p></div>
+        </a>
         <div class="hood">
           <img src="images/communities/hanover.jpg" alt="Small-town Pennsylvania aerial" loading="lazy" />
           <div class="hood__label"><h3>East Berlin &amp; Wrightsville</h3><p>River · Character</p></div>
