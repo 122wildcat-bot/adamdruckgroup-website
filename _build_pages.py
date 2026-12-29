@@ -927,7 +927,6 @@ market_pulse_body = """
     <h2 class="section-title">York County <span class="italic">market pulse.</span></h2>
     <p class="pulse-updated" data-pulse-updated>Loading current listing counts.</p>
     <div class="pulse-grid" data-pulse-areas></div>
-    <div class="pulse-highlights" data-pulse-highlights></div>
   </div>
 </section>
 

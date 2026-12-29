@@ -23,10 +23,8 @@
  *
  * Public buyer deals
  * ------------------
- * publicBuyerDealsUrl points at the live CORS-open Deal Finder feed.
- * Leave publicBuyerDealsKey blank unless Deal Finder sets
- * PUBLIC_BUYER_DEALS_KEY. If the live feed fails, Market Pulse falls
- * back to market-pulse.json.
+ * Market Pulse shows area stats only. Do not point publicBuyerDealsUrl
+ * at a listing feed, and leave publicBuyerDealsKey blank.
  */
 window.ADG_SITE_CONFIG = {
   leadIntakeUrl: "",
@@ -37,6 +35,6 @@ window.ADG_SITE_CONFIG = {
   thankYouUrl: "https://adamdruckgroup.com/thank-you.html",
   listingsUrl: "/listings.json",
   marketPulseUrl: "/market-pulse.json",
-  publicBuyerDealsUrl: "https://central-pa-deal-finder-production.up.railway.app/api/public/buyer-deals",
+  publicBuyerDealsUrl: "",
   publicBuyerDealsKey: ""
 };
