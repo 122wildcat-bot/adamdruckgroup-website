@@ -10,6 +10,17 @@ tuned per-town.
 import os
 import importlib.util
 
+from _community_seo import (
+    PLACE_PAGES,
+    PLACES_BY_SLUG,
+    area_jsonld,
+    assert_seo,
+    cta_html,
+    default_faqs,
+    listing_sections_html,
+)
+from _listing_cards import load_listings
+
 spec = importlib.util.spec_from_file_location(
     "shell_mod", os.path.join(os.path.dirname(__file__), "_page-shell.py")
 )
@@ -20,7 +31,7 @@ shell = shell_mod.shell
 OUT_DIR = os.path.join(os.path.dirname(__file__), "communities")
 
 
-def community_body(town: str, eyebrow: str, dek: str, sections: list, faqs: list, related: list) -> str:
+def community_body(town: str, eyebrow: str, dek: str, sections: list, faqs: list, related: list, h1: str | None = None, extra_html: str = "") -> str:
     """Build community page body. `sections` is list of (heading, html_body).
     `faqs` is list of (question, answer). `related` is list of (label, href).
     """
@@ -41,7 +52,7 @@ def community_body(town: str, eyebrow: str, dek: str, sections: list, faqs: list
 <section class="page-lead">
   <div class="page-lead__inner">
     <p class="eyebrow page-lead__eyebrow">{eyebrow}</p>
-    <h1 class="page-lead__title">{town}</h1>
+    <h1 class="page-lead__title">{h1 or town}</h1>
     <p class="page-lead__lede">{dek}</p>
     <p class="page-lead__cta"><a class="btn btn--ghost" href="/search.html?place={("17402" if town.startswith("East York") else town.split(",")[0].replace(" ","%20"))}">Browse ADG listings by postal location</a></p>
     <!-- ADG editorial --><!-- ADG editorial -->
@@ -72,6 +83,7 @@ def community_body(town: str, eyebrow: str, dek: str, sections: list, faqs: list
     <p style="margin-top: 1.5rem;"><a href="/communities.html" style="color: var(--cb-blue);">&larr; All Communities</a></p>
   </div>
 </section>
+{extra_html}
 """
 
 
@@ -131,14 +143,14 @@ YORK = {
         ),
     ],
     "faqs": [
-        ("Is York, PA a good place to live?",
-            "For value in the mid-Atlantic, it&rsquo;s hard to beat — you&rsquo;re within an hour of Harrisburg, Baltimore, and Lancaster at a housing cost that&rsquo;s a fraction of those metros. Whether it fits <em>you</em> depends heavily on which side of town, which district, and what housing stock you want. That&rsquo;s exactly the conversation we have with every buyer moving in from out of the area."),
+        ("Is York one housing market?",
+            "No. York City, Spring Garden, East York, West York, and the surrounding townships have different municipalities and school districts. Confirm the parcel before you rely on a York mailing address."),
         ("What&rsquo;s the difference between York City, East York, and Spring Garden?",
-            "York City proper is the historic urban core — different school district, different tax profile, denser housing. East York (Springettsbury Township) is the postwar and modern suburb along the Route 30 corridor. Spring Garden Township sits between them — older suburban feel, York Suburban schools. Different price bands, different buyer profiles."),
+            "York City proper is the historic urban core, with York City School District and denser housing. East York (Springettsbury Township) is along the Route 30 corridor. Spring Garden Township sits between them. Confirm the municipality and the assigned schools for the parcel."),
         ("How&rsquo;s the commute to Baltimore or DC?",
             "Baltimore is a real commute — about 50 minutes to the city, longer at rush. DC is a stretch (90+ minutes each way), but people do it, especially with hybrid schedules. A steady flow of buyers keeps moving up from those metros for the price gap."),
-        ("Which York-area school districts do buyers ask about most?",
-            "York Suburban, Central York, and Dallastown Area come up most often in the mid-to-upper price bands — each with its own personality. But school assignment is parcel-level, not zip-code-level, so we always verify the actual assigned schools before you write an offer."),
+        ("Is there one York school district?",
+            "No. The York guide names York City School District for the city, and nearby districts including York Suburban, Central York, West York Area, Dallastown Area, Red Lion Area, and Northeastern. School assignment is parcel-level."),
     ],
     "related": [
         ("East York and 17402", "/communities/east-york.html"),
@@ -161,8 +173,8 @@ DALLASTOWN = {
     "town": "Dallastown, PA",
     "eyebrow": "Community Guide",
     "meta_title": "Dallastown, PA Homes for Sale | Adam Druck Group",
-    "meta_description": "A walkable borough with brick sidewalks, a top-ranked school district beyond the borough line, and a reliable I-83 commute.",
-    "dek": "A walkable borough with brick sidewalks, a top-ranked school district that stretches well beyond the borough line, and one of the most reliable I-83 commutes in the county.",
+    "meta_description": "Dallastown is a York County borough. Dallastown Area School District serves the borough and nearby townships. Route 74 connects Dallastown with York.",
+    "dek": "Dallastown is a borough in York County. Dallastown Area School District serves the borough and nearby townships, and Route 74 connects the borough with York.",
     "sections": [
         ("What it feels like to live here",
             P("Dallastown is a small, walkable borough with a real Main Street — brick sidewalks, a central square anchored by the historic Commercial Hotel corner, and enough front porches to make you slow down when you drive through. Named in 1844 for Vice President George M. Dallas and incorporated in 1866, it grew up around cigars — by the 1880s, York County produced roughly a fifth of all cigars in the United States, and Dallastown was one of the epicenters. The industry is gone; the tight, dense town it built is still here.")
@@ -175,8 +187,8 @@ DALLASTOWN = {
                 "<strong>Newer construction</strong> — subdivisions at the edges of York Township and Springfield Township that share the Dallastown mailing address.",
             )
         ),
-        ("Schools — the biggest reason people move here",
-            P("Dallastown Area School District covers roughly 52 square miles — the borough plus York Township and pieces of Springfield and Jacobus. It consistently ranks in the top tier of Pennsylvania districts for proficiency, graduation rate, and college-and-career readiness, with a broad slate of AP and dual-enrollment offerings and strong athletics and arts programs. School assignment is parcel-level, including for a Dallastown mailing address in York Township.")
+        ("Schools",
+            P("Dallastown Area School District serves Dallastown borough, Yoe, Jacobus, Loganville, Springfield Township, and York Township. School assignment is parcel-level, including for a Dallastown mailing address in York Township. This page does not rank school districts.")
         ),
         ("Commute &amp; connectivity",
             LI(
@@ -194,9 +206,9 @@ DALLASTOWN = {
         ("Is my address the Dallastown borough or York Township?",
             "This trips up almost every out-of-town buyer. Plenty of homes with a Dallastown mailing address are actually in York Township, not the borough — different taxes, different municipal services, sometimes even different police coverage. Same school district in most cases, but the municipality matters for what you pay and how the property gets served. We verify this on every listing before we let anyone write an offer."),
         ("How&rsquo;s the commute to York, Harrisburg, and Baltimore?",
-            "This is Dallastown&rsquo;s hidden superpower. Route 74 puts you in York in 12&ndash;15 minutes, the I-83 on-ramp is a few minutes from the borough, and from there you&rsquo;re roughly 35 to Harrisburg and an hour to Baltimore. It&rsquo;s the reason so many two-income households pick this district."),
-        ("How is the Dallastown Area school district?",
-            "Consistently one of the top-performing districts in York County on proficiency, graduation rate, AP and dual enrollment, and athletics and arts. School assignment is parcel-level."),
+            "Route 74 puts you in York in 12&ndash;15 minutes, the I-83 on-ramp is a few minutes from the borough, and from there the existing Dallastown guide lists roughly 35 to Harrisburg and an hour to Baltimore."),
+        ("Which school district serves Dallastown?",
+            "Dallastown Area School District serves Dallastown borough and nearby municipalities, including York Township. School assignment is parcel-level."),
         ("Can I walk to things, or do I have to drive everywhere?",
             "In the borough itself, quite a bit is walkable — post office, coffee, pizza, church, park, library. Once you&rsquo;re out into York Township you&rsquo;re back in the car for anything. That&rsquo;s the borough-vs-township tradeoff in a sentence."),
     ],
@@ -218,7 +230,7 @@ RED_LION = {
     "town": "Red Lion, PA",
     "eyebrow": "Community Guide",
     "meta_title": "Red Lion, PA Homes for Sale | Adam Druck Group",
-    "dek": "Named for a tavern, built on cigars and furniture, and still one of the best character-per-dollar boroughs in York County.",
+    "dek": "Red Lion is a borough in York County, served by the Red Lion Area School District, with Route 74 connecting the borough to York.",
     "sections": [
         ("What it feels like to live here",
             P("Red Lion has one of the more specific personalities in the county. Named for the Red Lion Tavern that stood at the crossroads before the town did, it grew up around the Maryland &amp; Pennsylvania Railroad — locals call it the &ldquo;Ma &amp; Pa&rdquo; — and hit its stride as a cigar town. At the peak, 150+ cigar factories operated inside the borough limits; York County as a whole made an estimated 10&ndash;20% of the country&rsquo;s cigars. Once cigars faded, furniture manufacturing took over for most of the twentieth century. That industrial past is why the borough has the density, sidewalks, and Main Street it has.")
@@ -248,14 +260,14 @@ RED_LION = {
         ),
     ],
     "faqs": [
-        ("Is Red Lion a good place to live?",
-            "For character and price it&rsquo;s one of the strongest values in the county. What you get is a walkable borough with real texture — porches, brick, a Main Street with actual stores — plus a district with a genuinely good reputation and a straightforward commute to York. What you should verify: municipality (borough vs. township), the specific block, and how much sidewalk life you actually want."),
+        ("Is a Red Lion mailing address inside the borough?",
+            "Not always. Red Lion Area School District covers more than the borough. Confirm whether the address is in Red Lion borough or a surrounding township, and confirm the assigned schools for that parcel."),
         ("What&rsquo;s the commute to York like?",
             "Straightforward — Route 74 is a direct shot in, 15&ndash;20 minutes to downtown or East York. That&rsquo;s why the borough works so well for people who want small-town at home and city amenities during the day."),
-        ("How is the Red Lion Area school district?",
-            "Well-regarded, with a particular strength in music and arts programming and a genuine STEAM initiative. The district covers more than the borough, and school assignment is parcel-level."),
+        ("Which school district serves Red Lion?",
+            "Red Lion Area School District serves Red Lion borough and nearby municipalities. The district covers more than the borough, and school assignment is parcel-level."),
         ("Rowhouses or single-family — what should I look at in Red Lion?",
-            "Depends on what you value. Rowhouses give you the walkable, historic borough experience at the lowest price point in the district; single-family in the outlying townships gets you space and a garage. Both make sense, for different reasons. We&rsquo;ll show you the tradeoffs on the block level."),
+            "The borough includes rowhouses and single-family homes. Townships outside the borough have a different housing mix. Compare the specific address, municipality, and condition rather than the town name alone."),
     ],
     "related": [
         ("Dallastown, PA", "/communities/dallastown.html"),
@@ -290,7 +302,7 @@ HANOVER = {
             )
         ),
         ("Schools — two districts, one town",
-            P("This is the piece most out-of-area buyers miss. The borough itself is served by <strong>Hanover Public School District</strong> — smaller, roughly 1,950 students, tight-knit and relationship-driven. The surrounding townships are served by <strong>South Western School District</strong> — larger, roughly 4,350 students, broader program offerings. Both are well-regarded; they&rsquo;re just different scales. Which one you get is determined by the parcel, not the mailing address, and that boundary runs right through Hanover-labeled listings.")
+            P("The borough itself is served by <strong>Hanover Public School District</strong>. Surrounding townships are served by <strong>South Western School District</strong>. Which district applies is determined by the parcel, not the mailing address. This page does not rank or compare the districts.")
         ),
         ("Commute &amp; connectivity",
             LI(
@@ -308,7 +320,7 @@ HANOVER = {
         ("Is Hanover in York County or Adams County?",
             "The borough is in York County, but the greater Hanover area spills over into Adams County (west) — mailing addresses can read &ldquo;Hanover&rdquo; on either side of the line. Different county, different tax jurisdiction, sometimes a different school district. Always something to confirm before writing an offer."),
         ("What&rsquo;s the difference between Hanover Public and South Western schools?",
-            "Hanover Public is the borough district — smaller, tighter, roughly 1,950 students. South Western covers the surrounding townships — larger, roughly 4,350 students, broader course catalog. Both are well-regarded; they&rsquo;re different scales. The dividing line is parcel-level."),
+            "Hanover Public School District serves the borough. South Western School District serves surrounding townships. The dividing line is parcel-level, not the mailing address."),
         ("Is downtown Hanover actually walkable?",
             "For a town this size, yes — genuinely walkable, with restaurants, shops, and the Eichelberger anchoring the district. It&rsquo;s one of the reasons the borough gets attention from buyers moving out of Baltimore and DC for a slower pace without giving up a walkable Saturday."),
         ("How&rsquo;s the commute to Baltimore or Gettysburg?",
@@ -333,7 +345,7 @@ DILLSBURG = {
     "eyebrow": "Community Guide",
     "meta_title": "Dillsburg, PA Homes for Sale | Adam Druck Group",
     "meta_description": "A small borough at the base of South Mountain, with an offbeat New Year's tradition and a Harrisburg commute.",
-    "dek": "A small borough at the base of South Mountain with a famously offbeat New Year&rsquo;s tradition, top-tier commute access to Harrisburg, and one of the county&rsquo;s quieter housing markets.",
+    "dek": "Dillsburg is a borough in northern York County, served by Northern York County School District, with Route 15 and Route 74 through the borough.",
     "sections": [
         ("What it feels like to live here",
             P("Dillsburg is the borough that drops a pickle. On New Year&rsquo;s Eve since 1992 — a tradition that started as an Eagle Scout project — a giant pickle descends over Baltimore Street and pulls a crowd from across the region. That&rsquo;s the surface. Underneath, it&rsquo;s a compact borough of roughly 2,700 people in less than a square mile, founded around 1740 by Matthew Dill and incorporated in 1833, sitting at the base of South Mountain in the northern reach of York County. J.E.B. Stuart&rsquo;s cavalry passed through in 1863. The town square, the 19th-century architecture, and the small-town scale are all still here.")
@@ -346,7 +358,7 @@ DILLSBURG = {
             )
         ),
         ("Schools",
-            P("<strong>Northern York County School District</strong> — Northern High School and Northern Middle School sit inside the borough itself. The district is community-supportive, athletically strong (the Polar Bears), and consistently posts reading and math proficiency above the Pennsylvania average.")
+            P("<strong>Northern York County School District</strong> serves Dillsburg. Northern High School and Northern Middle School sit inside the borough. This page does not rank the district.")
         ),
         ("Commute &amp; connectivity",
             LI(
@@ -363,8 +375,8 @@ DILLSBURG = {
     "faqs": [
         ("Is Dillsburg a realistic Harrisburg commute?",
             "It&rsquo;s one of the best short commutes to downtown Harrisburg you can find without living inside the city — 15&ndash;20 minutes up Route 15, no interstate, no toll. For state government employees and Capitol-complex workers, Dillsburg is a well-worn choice for exactly this reason."),
-        ("How is the Northern York County school district?",
-            "Well-regarded, community-supportive, and structurally on the smaller side. Reading and math proficiency runs above the Pennsylvania average, and the athletic and extracurricular scene is strong for a district this size."),
+        ("Which school district serves Dillsburg?",
+            "Northern York County School District serves Dillsburg borough. School assignment is parcel-level for addresses outside the borough."),
         ("Is Dillsburg rural, small-town, or suburban?",
             "The borough itself is genuine small-town — 2,700 people, a square, a couple of streets of downtown. Step a few minutes outside the borough into Carroll Township and it turns into a mix of newer suburban development and rural acreage. You can pick your flavor within a five-mile radius."),
         ("What about outdoor recreation?",
@@ -427,8 +439,8 @@ HARRISBURG = {
         ),
     ],
     "faqs": [
-        ("Is Harrisburg city or the suburbs the better move?",
-            "Depends entirely on what you want. The city gives you rowhouse living, walkability, arts, restaurants, and the shortest possible commute to Capitol jobs — plus the Broad Street Market and the riverfront. The suburbs (especially Camp Hill, Cumberland Valley, and Lower Dauphin) are separate school districts, with postwar and newer houses rather than city rowhouses. We work both sides of the river."),
+        ("Is Harrisburg city the same market as the suburbs?",
+            "No. Harrisburg city, the East Shore, and the West Shore have different municipalities and school districts. The team office is in York, PA, and the team is licensed in Pennsylvania."),
         ("Can you commute from Harrisburg to Philadelphia?",
             "Yes, and a real number of people do. The Amtrak Keystone runs up to 13 weekday trains and hits Philadelphia in about 1h45m, with strong on-time performance. It&rsquo;s the reason Harrisburg is one of the more viable &ldquo;live cheaper, work in the city&rdquo; plays on the East Coast for hybrid schedules."),
         ("How stable is the local economy?",
@@ -497,39 +509,78 @@ EAST_YORK = {
         ("East York and 17402, York, PA","/insights/east-york-and-17402.html"),
     ]
 }
-COMMUNITIES = [EAST_YORK,YORK, DALLASTOWN, RED_LION, HANOVER, DILLSBURG, HARRISBURG]
+COMMUNITIES = [EAST_YORK, YORK, DALLASTOWN, RED_LION, HANOVER, DILLSBURG, HARRISBURG]
+COMMUNITY_BY_SLUG = {c["slug"]: c for c in COMMUNITIES}
+
+
+def _related_for(place):
+    links = [
+        ("York, PA", "/communities/york.html"),
+        ("East York and 17402", "/communities/east-york.html"),
+        ("Buy a home in York, PA", "/buy.html"),
+        ("Sell a home in York, PA", "/sell.html"),
+        ("Market Pulse", "/market-pulse.html"),
+        ("What&rsquo;s my home worth?", "/home-value.html"),
+    ]
+    return [(label, href) for label, href in links if not href.endswith(f"/{place['slug']}.html")]
+
+
+def _write_page(place, listings):
+    assert_seo(place)
+    existing = COMMUNITY_BY_SLUG.get(place["slug"])
+    overview = (
+        "Place facts",
+        f'<p style="margin: 0 0 1.1rem;">{place["overview"]}</p>',
+    )
+    if existing:
+        sections = [overview] + list(existing["sections"])
+        faqs = list(existing["faqs"]) + [
+            faq for faq in default_faqs(place) if faq[0] not in {item[0] for item in existing["faqs"]}
+        ]
+        related = list(existing["related"]) + _related_for(place)
+        dek = place["overview"]
+        town = existing["town"]
+    else:
+        sections = [overview]
+        faqs = default_faqs(place)
+        related = _related_for(place)
+        dek = place["overview"]
+        town = place["name"]
+    extra = listing_sections_html(place, listings) + cta_html(place)
+    body_html = community_body(
+        town=town,
+        eyebrow=place["eyebrow"],
+        dek=dek,
+        sections=sections,
+        faqs=faqs,
+        related=related,
+        h1=place["h1"],
+        extra_html=extra,
+    )
+    canonical_slug = f"communities/{place['slug']}.html"
+    html = shell(
+        title=place["title"],
+        description=place["description"],
+        canonical_slug=canonical_slug,
+        body_html=body_html,
+        extra_head=area_jsonld(place) + shell_mod.faq_jsonld(faqs),
+        breadcrumbs=[
+            ("Home", "https://adamdruckgroup.com/"),
+            ("Communities", "https://adamdruckgroup.com/communities.html"),
+            (place["h1"], f"https://adamdruckgroup.com/{canonical_slug}"),
+        ],
+    )
+    out = os.path.join(OUT_DIR, f"{place['slug']}.html")
+    with open(out, "w") as f:
+        f.write(html)
+    print(f"✓ communities/{place['slug']}.html ({len(html):,} bytes)")
 
 
 def main() -> None:
     os.makedirs(OUT_DIR, exist_ok=True)
-    for c in COMMUNITIES:
-        body_html = community_body(
-            town=c["town"],
-            eyebrow=c["eyebrow"],
-            dek=c["dek"],
-            sections=c["sections"],
-            faqs=c["faqs"],
-            related=c["related"],
-        )
-        description = c.get("meta_description") or c["dek"].replace("&rsquo;", "'").replace("&ldquo;", '"').replace("&rdquo;", '"')
-        canonical_slug = f"communities/{c['slug']}.html"
-        town_name = c["town"].replace("&amp;", "&")
-        html = shell(
-            title=c["meta_title"],
-            description=description,
-            canonical_slug=canonical_slug,
-            body_html=body_html,
-            extra_head=shell_mod.faq_jsonld(c["faqs"]),
-            breadcrumbs=[
-                ("Home", "https://adamdruckgroup.com/"),
-                ("Communities", "https://adamdruckgroup.com/communities.html"),
-                (town_name, f"https://adamdruckgroup.com/{canonical_slug}"),
-            ],
-        )
-        out = os.path.join(OUT_DIR, f"{c['slug']}.html")
-        with open(out, "w") as f:
-            f.write(html)
-        print(f"✓ communities/{c['slug']}.html ({len(html):,} bytes)")
+    listings, _limit = load_listings()
+    for place in PLACE_PAGES:
+        _write_page(place, listings)
 
 
 if __name__ == "__main__":

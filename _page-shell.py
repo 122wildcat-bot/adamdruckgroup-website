@@ -419,7 +419,7 @@ def shell(title, description, canonical_slug, body_html, extra_head="", *, robot
 
 <script src="/site-config.js" defer></script>
 <script src="/lead-capture.js?v=20261229c" defer></script>
-<script src="/script.js?v=20261229b" defer></script>
+<script src="/script.js?v=20261229c" defer></script>
 <!-- Privacy-friendly analytics (GoatCounter). Claim the site code
      'adamdruckgroup' at goatcounter.com to activate; harmless no-op until then. -->
 <script data-goatcounter="https://adamdruckgroup.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

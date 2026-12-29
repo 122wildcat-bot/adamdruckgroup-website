@@ -582,9 +582,22 @@ revealEls.forEach(el => io.observe(el));
       });
 
       grids.forEach((grid) => {
-        const group = grid.dataset.group;
-        let rows = (grouped[group] || []).slice();
-        rows.sort((a, b) => sortKey(b, group).localeCompare(sortKey(a, group)));
+        const group = grid.dataset.group === 'current' ? 'newest' : grid.dataset.group;
+        let rows = [];
+        if (grid.dataset.group === 'current') {
+          rows = (grouped.newest || []).concat(grouped.pending || []);
+        } else {
+          rows = (grouped[group] || []).slice();
+        }
+        const cityFilter = String(grid.dataset.city || '').trim().toLowerCase();
+        const zipFilter = String(grid.dataset.zip || '').trim();
+        if (cityFilter) {
+          rows = rows.filter((row) => String(row.city || '').trim().toLowerCase() === cityFilter);
+        }
+        if (zipFilter) {
+          rows = rows.filter((row) => String(row.zip || '').trim() === zipFilter);
+        }
+        rows.sort((a, b) => sortKey(b, group === 'sold' ? 'sold' : group).localeCompare(sortKey(a, group === 'sold' ? 'sold' : group)));
         if (group === 'sold' && grid.dataset.limit !== 'all') {
           const limit = Number(data.homepageSoldLimit) || 6;
           rows = rows.slice(0, limit);
