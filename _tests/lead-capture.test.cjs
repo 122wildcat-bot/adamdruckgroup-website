@@ -5,20 +5,20 @@ const {join} = require('node:path');
 const vm = require('node:vm');
 
 const read = file => readFileSync(join(__dirname, '..', file), 'utf8');
-const LIVE_DEALS_URL = 'https://central-pa-deal-finder-production.up.railway.app/api/public/buyer-deals';
 
 test('lead intake URL lives in site-config.js', () => {
   const config = read('site-config.js');
   assert.match(config, /leadIntakeUrl:\s*""/);
   assert.match(config, /leadIntakeKey:\s*""/);
-  assert.match(config, /publicBuyerDealsUrl:\s*"https:\/\/central-pa-deal-finder-production\.up\.railway\.app\/api\/public\/buyer-deals"/);
+  assert.match(config, /publicBuyerDealsUrl:\s*""/);
   assert.match(config, /publicBuyerDealsKey:\s*""/);
+  assert.doesNotMatch(config, /central-pa-deal-finder-production\.up\.railway\.app/);
   assert.match(config, /window\.ADG_SITE_CONFIG/);
   assert.doesNotMatch(config, /CMA_WEBSITE_LEAD_KEY\s*[:=]\s*['"][^'"]+['"]/);
   assert.doesNotMatch(read('lead-capture.js'), /synthetic-website-lead-key|Bearer [A-Za-z0-9_-]{20,}/);
 });
 
-test('market-pulse.json has populated area metrics and highlights', () => {
+test('market-pulse.json has populated area metrics and no listing rows', () => {
   const pulse = JSON.parse(read('market-pulse.json'));
   assert.equal(pulse.schemaVersion, 1);
   assert.equal(pulse.updated, '2026-12-22');
@@ -35,12 +35,9 @@ test('market-pulse.json has populated area metrics and highlights', () => {
     }
     assert.equal(area.medianSoldPrice, null, `${area.id} medianSoldPrice stays unpublished until a sold figure exists`);
   }
-  assert.equal(pulse.highlights.comingSoon.length, 4);
-  assert.equal(pulse.highlights.priceDrops.length, 23);
-  assert.equal(pulse.highlights.backOnMarket.length, 5);
-  assert.equal(pulse.highlights.comingSoon[0].mls, 'PAYK2106380');
-  assert.equal(pulse.highlights.priceDrops[0].mls, 'PAYK2112710');
-  assert.equal(pulse.highlights.backOnMarket[0].mls, 'PAYK2110946');
+  assert.equal(pulse.highlights, undefined);
+  assert.doesNotMatch(read('market-pulse.json'), /"address"\s*:/);
+  assert.doesNotMatch(read('market-pulse.json'), /5582 Woods Rd|310 Locust Ln/);
 });
 
 test('seller and buyer forms keep FormSubmit fallback and required fields', () => {
@@ -70,7 +67,7 @@ test('pixel and listing schema stay intact', () => {
   assert.match(read('lead-capture.js'), /ViewContent/);
   assert.match(read('lead-capture.js'), /seller_valuation/);
   assert.match(read('lead-capture.js'), /buyer_alert/);
-  assert.match(read('lead-capture.js'), /publicBuyerDealsUrl/);
+  assert.doesNotMatch(read('lead-capture.js'), /publicBuyerDealsUrl|buyer-deals|renderHighlights|highlightsFromDeals/);
   assert.match(read('lead-capture.js'), /adamdruckgroup\.com/);
   assert.match(read('lead-capture.js'), /X-Api-Key/);
   assert.ok(Array.isArray(listings.listings));
@@ -210,7 +207,7 @@ async function renderPulse({ livePayload, pulse } = {}) {
     ADG_SITE_CONFIG: {
       listingsUrl: '/listings.json',
       marketPulseUrl: '/market-pulse.json',
-      publicBuyerDealsUrl: LIVE_DEALS_URL,
+      publicBuyerDealsUrl: '',
       publicBuyerDealsKey: ''
     },
     fbq: undefined
@@ -220,8 +217,7 @@ async function renderPulse({ livePayload, pulse } = {}) {
     if (href.includes('listings.json')) return jsonResponse(listings);
     if (href.includes('market-pulse.json')) return jsonResponse(localPulse);
     if (href.includes('/api/public/buyer-deals')) {
-      if (livePayload === 'fail') return jsonResponse({}, false);
-      return jsonResponse(livePayload || { generatedAt: '2026-12-23T20:02:59.121Z', total: 0, listings: [] });
+      throw new Error('Market Pulse must not fetch the buyer-deals feed');
     }
     throw new Error(`unexpected fetch ${href}`);
   };
@@ -252,58 +248,40 @@ async function renderPulse({ livePayload, pulse } = {}) {
   };
 }
 
-function highlightCount(view, label) {
-  const group = view.highlightGroups.find(node => node.querySelector('h3') && node.querySelector('h3').textContent === label);
-  assert.ok(group, label);
-  return group.querySelectorAll('li').length;
+function assertNoListingDump(view) {
+  assert.equal(view.highlightGroups.length, 0);
+  assert.equal(view.highlightsText, '');
+  assert.doesNotMatch(view.pageText, /5582 Woods Rd|310 Locust Ln|Coming Soon homes|Price Drops|Back on Market|High DOM/);
+  assert.doesNotMatch(view.pageText, /MLS #/);
 }
 
-test('empty live buyer-deals feed preserves market-pulse.json highlights', async () => {
+test('Market Pulse renders area cards and never a listing address list', async () => {
+  const pulse = JSON.parse(read('market-pulse.json'));
+  pulse.highlights = {
+    comingSoon: [{ mls: 'PAYK2106380', address: '5582 Woods Rd', city: 'Stewartstown', status: 'Coming Soon', price: 370000 }],
+    priceDrops: [{ mls: 'PAYK2112710', address: '784 Menges Mills Rd', city: 'Spring Grove', status: 'Active', price: 305000 }],
+    backOnMarket: [{ mls: 'PAYK2110946', address: '1603 Blue Jay Dr', city: 'Dover', status: 'Active', price: 182900 }],
+    highDom: [{ mls: 'PALA1', address: '310 Locust Ln', city: 'Mt Joy', status: 'Active', price: 250000 }]
+  };
   const view = await renderPulse({
-    livePayload: { generatedAt: '2026-12-23T20:02:59.121Z', total: 0, listings: [] }
+    pulse,
+    livePayload: {
+      generatedAt: '2026-12-29T01:18:36.793Z',
+      total: 2,
+      listings: [
+        { mls: 'PAYK2106380', address: '5582 Woods Rd', city: 'Stewartstown', county: 'York', price: 370000, status: 'Coming Soon', tag: 'Coming Soon' },
+        { mls: 'PALA1', address: '310 Locust Ln', city: 'Mt Joy', county: 'Lancaster', price: 250000, status: 'Active', tag: 'High DOM' }
+      ]
+    }
   });
   assert.equal(view.areaCards.length, 6);
   assert.match(view.updated, /2026-12-22/);
-  assert.equal(highlightCount(view, 'Coming Soon'), 4);
-  assert.equal(highlightCount(view, 'Price Drops'), 23);
-  assert.equal(highlightCount(view, 'Back on Market'), 5);
-  assert.match(view.highlightsText, /5582 Woods Rd/);
-  assert.match(view.highlightsText, /784 Menges Mills Rd/);
-  assert.match(view.highlightsText, /1603 Blue Jay Dr/);
-  assert.doesNotMatch(view.pageText, /Not published/);
-});
-
-test('non-empty live priceDrops do not wipe comingSoon from market-pulse.json', async () => {
-  const view = await renderPulse({
-    livePayload: {
-      generatedAt: '2026-12-23T20:02:59.121Z',
-      total: 1,
-      listings: [{
-        mls: 'PAYK9990001',
-        address: '1 Live Deal Rd',
-        city: 'York',
-        county: 'York',
-        price: 199000,
-        previousPrice: 219000,
-        dropPercent: 9.13,
-        status: 'Active',
-        tag: 'Price Drop'
-      }]
-    }
-  });
-  assert.equal(highlightCount(view, 'Coming Soon'), 4);
-  assert.equal(highlightCount(view, 'Price Drops'), 1);
-  assert.equal(highlightCount(view, 'Back on Market'), 5);
-  assert.match(view.highlightsText, /5582 Woods Rd/);
-  assert.match(view.highlightsText, /1 Live Deal Rd/);
-  assert.doesNotMatch(view.highlightsText, /784 Menges Mills Rd/);
+  assertNoListingDump(view);
   assert.doesNotMatch(view.pageText, /Not published/);
 });
 
 test('medianSoldPrice null is omitted without rendering Not published', async () => {
-  const view = await renderPulse({
-    livePayload: { generatedAt: '2026-12-23T20:02:59.121Z', total: 0, listings: [] }
-  });
+  const view = await renderPulse();
   assert.doesNotMatch(view.pageText, /Not published/);
   assert.doesNotMatch(view.areasText, /Median sold price/);
   assert.match(view.areasText, /\$304,950/);
@@ -312,10 +290,7 @@ test('medianSoldPrice null is omitted without rendering Not published', async ()
 
   const pulse = JSON.parse(read('market-pulse.json'));
   pulse.areas[0].medianSoldPrice = 365000;
-  const populated = await renderPulse({
-    pulse,
-    livePayload: { generatedAt: '2026-12-23T20:02:59.121Z', total: 0, listings: [] }
-  });
+  const populated = await renderPulse({ pulse });
   assert.match(populated.areasText, /Median sold price/);
   assert.match(populated.areasText, /\$365,000/);
   assert.doesNotMatch(populated.pageText, /Not published/);
@@ -323,7 +298,10 @@ test('medianSoldPrice null is omitted without rendering Not published', async ()
 
 test('market-pulse.html cache-busts lead-capture.js and uses visitor-facing copy', () => {
   const html = read('market-pulse.html');
-  assert.match(html, /lead-capture\.js\?v=20261223d/);
+  assert.match(html, /lead-capture\.js\?v=20261229a/);
+  assert.doesNotMatch(html, /data-pulse-highlights/);
+  assert.match(read('index.html'), /lead-capture\.js\?v=20261229a/);
+  assert.doesNotMatch(read('index.html'), /data-pulse-highlights/);
   assert.match(html, /York County market activity across 17402 and surrounding school districts/);
   assert.doesNotMatch(html, /Empty figures stay unpublished/);
   assert.doesNotMatch(html, /Not published/);
@@ -337,9 +315,7 @@ test('Market Pulse area cards omit team listing counts and keep market stats', a
   assert.doesNotMatch(source, /listing counts for this school district/);
   assert.doesNotMatch(source, /pulse-card__team/);
 
-  const view = await renderPulse({
-    livePayload: { generatedAt: '2026-12-23T20:02:59.121Z', total: 0, listings: [] }
-  });
+  const view = await renderPulse();
   assert.equal(view.areaCards.length, 6);
   assert.doesNotMatch(view.areasText, /Adam Druck Group listings now/);
   assert.doesNotMatch(view.areasText, /listing counts for this school district/);
@@ -377,10 +353,5 @@ test('Market Pulse area cards omit team listing counts and keep market stats', a
     assert.match(card.textContent, new RegExp(`Back on market${area.backOnMarketCount}`));
   }
 
-  assert.equal(highlightCount(view, 'Coming Soon'), 4);
-  assert.equal(highlightCount(view, 'Price Drops'), 23);
-  assert.equal(highlightCount(view, 'Back on Market'), 5);
-  assert.match(view.highlightsText, /5582 Woods Rd/);
-  assert.match(view.highlightsText, /784 Menges Mills Rd/);
-  assert.match(view.highlightsText, /1603 Blue Jay Dr/);
+  assertNoListingDump(view);
 });

@@ -229,66 +229,6 @@
     return Number.isFinite(n) ? { text: String(n), empty: false } : null;
   };
 
-  const renderHighlights = (root, highlights) => {
-    const host = root.querySelector("[data-pulse-highlights]");
-    if (!host) return;
-    const groups = [
-      ["comingSoon", "Coming Soon"],
-      ["priceDrops", "Price Drops"],
-      ["backOnMarket", "Back on Market"]
-    ];
-    if (Array.isArray(highlights && highlights.highDom) && highlights.highDom.length) {
-      groups.push(["highDom", "High DOM"]);
-    }
-    const blocks = [];
-    groups.forEach(([key, label]) => {
-      const rows = Array.isArray(highlights && highlights[key]) ? highlights[key] : [];
-      const usable = rows.filter((row) => row && (row.address || row.mls));
-      const section = document.createElement("div");
-      section.className = "pulse-highlights__group";
-      const heading = document.createElement("h3");
-      heading.textContent = label;
-      section.appendChild(heading);
-      if (!usable.length) {
-        const empty = document.createElement("p");
-        empty.className = "pulse-empty";
-        empty.textContent = `No ${label.toLowerCase()} homes in the current York County snapshot.`;
-        section.appendChild(empty);
-      } else {
-        const list = document.createElement("ul");
-        list.className = "pulse-highlights__list";
-        usable.forEach((row) => {
-          const item = document.createElement("li");
-          const title = [row.address, row.city, row.state, row.zip, row.county].filter(Boolean).join(", ");
-          const bits = [row.status, money(row.price), row.previousPrice ? `was ${money(row.previousPrice)}` : "", row.dropPercent != null ? `${row.dropPercent}% drop` : "", row.mls ? `MLS #${row.mls}` : ""]
-            .filter(Boolean)
-            .join(" · ");
-          if (row.url && /^https?:\/\//i.test(row.url)) {
-            const link = document.createElement("a");
-            link.href = row.url;
-            link.target = "_blank";
-            link.rel = "noopener";
-            link.textContent = title || row.mls;
-            item.appendChild(link);
-          } else {
-            const strong = document.createElement("strong");
-            strong.textContent = title || row.mls;
-            item.appendChild(strong);
-          }
-          if (bits) {
-            const meta = document.createElement("span");
-            meta.textContent = bits;
-            item.appendChild(meta);
-          }
-          list.appendChild(item);
-        });
-        section.appendChild(list);
-      }
-      blocks.push(section);
-    });
-    host.replaceChildren(...blocks);
-  };
-
   const renderPulse = (root, pulse) => {
     const areasHost = root.querySelector("[data-pulse-areas]");
     const updated = root.querySelector("[data-pulse-updated]");
@@ -332,90 +272,18 @@
       card.appendChild(dl);
       return card;
     }));
-    renderHighlights(root, pulse && pulse.highlights);
-  };
-
-  const PUBLIC_DEAL_FIELDS = ["mls", "address", "city", "county", "price", "previousPrice", "dropPercent", "beds", "baths", "sqft", "dom", "status", "tag"];
-  const PRIVATE_DEAL_FIELDS = ["arv", "remarks", "privateRemarks", "ownerNotes", "notes", "flipProfit", "marketValue"];
-
-  const publicDealRow = (row) => {
-    if (!row || typeof row !== "object") return null;
-    const clean = {};
-    PUBLIC_DEAL_FIELDS.forEach((key) => {
-      if (row[key] != null && row[key] !== "") clean[key] = row[key];
-    });
-    if (!clean.address && !clean.mls) return null;
-    return clean;
-  };
-
-  const highlightsFromDeals = (payload) => {
-    const rows = Array.isArray(payload && payload.listings) ? payload.listings : [];
-    const highlights = { comingSoon: [], priceDrops: [], backOnMarket: [], highDom: [] };
-    rows.forEach((row) => {
-      const clean = publicDealRow(row);
-      if (!clean) return;
-      if (PRIVATE_DEAL_FIELDS.some((key) => Object.prototype.hasOwnProperty.call(row, key))) return;
-      const tag = String(clean.tag || "");
-      if (/price drop/i.test(tag)) highlights.priceDrops.push(clean);
-      else if (/back on market/i.test(tag)) highlights.backOnMarket.push(clean);
-      else if (/coming soon/i.test(tag)) highlights.comingSoon.push(clean);
-      else if (/high dom/i.test(tag)) highlights.highDom.push(clean);
-    });
-    return highlights;
   };
 
   const loadLocalPulse = () =>
     fetch(config.marketPulseUrl || "/market-pulse.json", { cache: "no-cache" }).then((res) => {
       if (!res.ok) throw new Error("pulse");
       return res.json();
-    }).catch(() => ({ areas: [], highlights: {} }));
-
-  const loadLiveBuyerDeals = () => {
-    const url = trim(config.publicBuyerDealsUrl);
-    if (!url) return Promise.resolve(null);
-    const headers = { Accept: "application/json" };
-    const key = trim(config.publicBuyerDealsKey);
-    if (key) headers["x-buyer-deals-key"] = key;
-    return fetch(url, { cache: "no-cache", headers }).then((res) => {
-      if (!res.ok) throw new Error(String(res.status));
-      return res.json();
-    }).then((payload) => ({
-      highlights: highlightsFromDeals(payload),
-      updated: payload && payload.generatedAt ? String(payload.generatedAt).slice(0, 10) : null,
-      live: true
-    })).catch(() => null);
-  };
-
-  const HIGHLIGHT_BUCKETS = ["comingSoon", "priceDrops", "backOnMarket"];
-
-  const mergeHighlights = (localHighlights, liveHighlights) => {
-    const local = localHighlights && typeof localHighlights === "object" ? localHighlights : {};
-    const live = liveHighlights && typeof liveHighlights === "object" ? liveHighlights : {};
-    const merged = {};
-    HIGHLIGHT_BUCKETS.forEach((key) => {
-      const liveRows = Array.isArray(live[key]) ? live[key] : [];
-      const localRows = Array.isArray(local[key]) ? local[key] : [];
-      merged[key] = liveRows.length ? liveRows : localRows;
-    });
-    const liveHighDom = Array.isArray(live.highDom) ? live.highDom : [];
-    const localHighDom = Array.isArray(local.highDom) ? local.highDom : [];
-    if (liveHighDom.length) merged.highDom = liveHighDom;
-    else if (localHighDom.length) merged.highDom = localHighDom;
-    return merged;
-  };
+    }).catch(() => ({ areas: [] }));
 
   const pulseRoots = [...document.querySelectorAll("[data-market-pulse]")];
   if (pulseRoots.length) {
-    Promise.all([
-      loadLocalPulse(),
-      loadLiveBuyerDeals()
-    ]).then(([pulse, live]) => {
-      const merged = Object.assign({}, pulse || {});
-      merged.highlights = mergeHighlights(pulse && pulse.highlights, live && live.highlights);
-      if (live && HIGHLIGHT_BUCKETS.some((key) => Array.isArray(live.highlights && live.highlights[key]) && live.highlights[key].length)) {
-        merged.liveBuyerDeals = true;
-      }
-      pulseRoots.forEach((root) => renderPulse(root, merged));
+    loadLocalPulse().then((pulse) => {
+      pulseRoots.forEach((root) => renderPulse(root, pulse || { areas: [] }));
     }).catch(() => {
       pulseRoots.forEach((root) => {
         const areasHost = root.querySelector("[data-pulse-areas]");
