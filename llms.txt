@@ -8,9 +8,11 @@ Adam Druck is a York County native and team owner of the Adam Druck Group at Col
 
 - [Buy a home in York County](https://adamdruckgroup.com/buy.html)
 - [Homes for sale in York, PA](https://adamdruckgroup.com/homes-for-sale-york-pa.html): Adam Druck Group listings, neighborhood guides, and how buying works in York, PA.
-- [Individual listing pages](https://adamdruckgroup.com/listings/): One crawlable page per team listing, with address, status, price, and MLS number from the listing file. Sold pages stay labeled Sold.
+- [Individual listing pages](https://adamdruckgroup.com/homes-for-sale-york-pa.html): Current Adam Druck Group listings, each linking to its crawlable `/listings/<slug>.html` page with address, status, price, and MLS number. Sold listing pages are linked from Recent sales and stay labeled Sold.
 - [Sitemap](https://adamdruckgroup.com/sitemap.xml): Public URLs, including every `/listings/<slug>.html` page.
 - [Sell your home in York, PA](https://adamdruckgroup.com/sell.html)
+- [Selling an expired or withdrawn home in York County](https://adamdruckgroup.com/york-county-expired-listing-guide.html): Why York County listings stall after they expire or are withdrawn, and reset steps before relisting.
+- [Selling an inherited or estate home in York County](https://adamdruckgroup.com/york-county-inherited-estate-home-guide.html): Sequence of steps for executors and heirs selling an inherited or estate home in York County, PA, including probate paperwork, cleanout, and coordinating with other heirs.
 - [What's my home worth](https://adamdruckgroup.com/home-value.html): Real local home valuation request, not an algorithmic estimate.
 - [York County Market Pulse](https://adamdruckgroup.com/market-pulse.html): Buyer alerts for coming-soon, price-drop, and back-on-market homes, plus area counts computed from the team listings file. Median figures appear only when market-pulse.json contains them.
 - [Invest in York County real estate](https://adamdruckgroup.com/invest.html)
