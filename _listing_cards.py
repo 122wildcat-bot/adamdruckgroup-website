@@ -409,6 +409,67 @@ def _replace_grid(page_html, group, inner_html, limit_attr=None):
     raise RuntimeError(f"Could not replace listings grid for data-group={group}")
 
 
+def current_grid_html(listings=None):
+    """Cards for every non-sold listing, newest first, then pending."""
+    if listings is None:
+        listings, _limit = load_listings()
+    grouped = grouped_listings(listings)
+    rows = (grouped.get("newest") or []) + (grouped.get("pending") or [])
+    if not rows:
+        return '<p class="listings__status">No listings to show right now.</p>'
+    slugs = listing_slugs(listings)
+    return "\n      ".join(card_html(row, slugs) for row in rows)
+
+
+def _replace_results_grid(page_html, inner_html):
+    needle = 'id="results"'
+    pos = page_html.find(needle)
+    if pos == -1:
+        raise RuntimeError("Could not find search results grid")
+    open_start = page_html.rfind("<div", 0, pos)
+    open_end = page_html.find(">", pos)
+    if open_start == -1 or open_end == -1:
+        raise RuntimeError("Could not find search results grid")
+    start = open_start
+    open_end = open_end + 1
+    depth = 1
+    index = open_end
+    while index < len(page_html) and depth:
+        next_open = page_html.find("<div", index)
+        next_close = page_html.find("</div>", index)
+        if next_close == -1:
+            raise RuntimeError("Unclosed search results grid")
+        if next_open != -1 and next_open < next_close:
+            depth += 1
+            index = next_open + 4
+            continue
+        depth -= 1
+        if depth == 0:
+            close_start = next_close
+            close_end = next_close + len("</div>")
+            replacement = (
+                page_html[start:open_end]
+                + "\n      "
+                + inner_html
+                + "\n    "
+                + page_html[close_start:close_end]
+            )
+            return page_html[:start] + replacement + page_html[close_end:]
+        index = next_close + len("</div>")
+    raise RuntimeError("Could not replace search results grid")
+
+
+def inject_search_file(path):
+    """Write current non-sold listing cards into search.html #results."""
+    listings, _limit = load_listings()
+    with open(path, encoding="utf-8") as handle:
+        page_html = handle.read()
+    page_html = _replace_results_grid(page_html, current_grid_html(listings))
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(page_html)
+    return path
+
+
 def inject_file(path, groups):
     """groups is a list of (group, limit) where limit is None, an int, or 'all'."""
     listings, homepage_limit = load_listings()

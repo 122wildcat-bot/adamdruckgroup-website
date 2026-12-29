@@ -1,6 +1,7 @@
 """Render the ADG listing search and registration shells. Data stays in listings.json."""
 from pathlib import Path
 import runpy
+from _listing_cards import inject_search_file
 ROOT = Path(__file__).resolve().parent
 shell = runpy.run_path(str(ROOT / '_page-shell.py'))['shell']
 
@@ -73,6 +74,8 @@ def build(slug, title, intro, kind, extra=''):
         ],
     )
     (ROOT/slug).write_text(html,encoding='utf8')
+    if slug == 'search.html':
+        inject_search_file(str(ROOT / slug))
 
 if __name__=='__main__':
     build('search.html','Search ADG listings','Filter our team inventory. For other homes, use the full market search.','search',filters)

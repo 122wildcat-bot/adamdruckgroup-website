@@ -58,7 +58,7 @@ def render_faq_details(pairs: list[tuple[str, str]]) -> str:
 # ---------------------------------------------------------------------------
 EXPIRED_SLUG = "york-county-expired-listing-guide.html"
 EXPIRED_CANONICAL = f"https://adamdruckgroup.com/{EXPIRED_SLUG}"
-EXPIRED_TITLE = "Selling an Expired or Withdrawn Home in York County, PA (2027 Guide) | Adam Druck Group"
+EXPIRED_TITLE = "York County Expired Listing Guide | Adam Druck Group"
 EXPIRED_DESC = (
     "Your York County home expired or was withdrawn from the MLS? Learn why listings stall, "
     "5 concrete reset steps before relisting, and local school-district buyer dynamics."
@@ -290,10 +290,10 @@ EXPIRED_BODY = f"""
 # ---------------------------------------------------------------------------
 ESTATE_SLUG = "york-county-inherited-estate-home-guide.html"
 ESTATE_CANONICAL = f"https://adamdruckgroup.com/{ESTATE_SLUG}"
-ESTATE_TITLE = "Selling an Inherited or Estate Home in York County, PA (Step-by-Step Guide) | Adam Druck Group"
+ESTATE_TITLE = "York County Inherited Home Guide | Adam Druck Group"
 ESTATE_DESC = (
-    "Step-by-step guide for executors and heirs selling an inherited or probate home in York County, PA: "
-    "Register of Wills basics, as-is cash vs. MLS listing, cleanout, title, and PA inheritance tax timing."
+    "Executors and heirs selling an inherited or probate home in York County, PA: "
+    "Register of Wills, as-is vs. MLS listing, cleanout, title, and tax timing."
 )
 
 ESTATE_FAQS: list[tuple[str, str]] = [
@@ -507,7 +507,7 @@ def build_pages() -> list[str]:
         EXPIRED_BODY,
         extra_head=(
             article_jsonld(
-                "Selling an Expired or Withdrawn Home in York County, PA (2027 Guide)",
+                EXPIRED_TITLE,
                 EXPIRED_CANONICAL,
                 EXPIRED_DESC,
             )
@@ -532,7 +532,7 @@ def build_pages() -> list[str]:
         ESTATE_BODY,
         extra_head=(
             article_jsonld(
-                "Selling an Inherited or Estate Home in York County, PA (Step-by-Step Guide)",
+                ESTATE_TITLE,
                 ESTATE_CANONICAL,
                 ESTATE_DESC,
             )
