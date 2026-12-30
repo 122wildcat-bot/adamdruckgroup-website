@@ -296,9 +296,9 @@ test('medianSoldPrice null is omitted without rendering Not published', async ()
 
 test('market-pulse.html cache-busts lead-capture.js and uses visitor-facing copy', () => {
   const html = read('market-pulse.html');
-  assert.match(html, /lead-capture\.js\?v=20261229c/);
+  assert.match(html, /lead-capture\.js\?v=20261230a/);
   assert.doesNotMatch(html, /data-pulse-highlights/);
-  assert.match(read('index.html'), /lead-capture\.js\?v=20261229c/);
+  assert.match(read('index.html'), /lead-capture\.js\?v=20261230a/);
   assert.doesNotMatch(read('index.html'), /data-pulse-highlights/);
   assert.match(html, /York County market activity across 17402 and surrounding school districts/);
   assert.doesNotMatch(html, /Empty figures stay unpublished/);

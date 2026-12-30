@@ -1,8 +1,10 @@
 # Adam Druck Group
 
+Last updated: 2026-12-30
+
 > Real estate team at Coldwell Banker Realty, 2451 Kingston Ct, York, PA 17402. Serves York County, Pennsylvania, plus Maryland and Delaware. Team lead: Adam Druck, REALTOR® (PA license RS353456), licensed in Pennsylvania, Maryland, and Delaware.
 
-Adam Druck is a York County native and team owner of the Adam Druck Group at Coldwell Banker Realty. The site states that he has closed 500+ transactions. The team works with buyers, sellers, and investors.
+Adam Druck is a York County native and team owner of the Adam Druck Group at Coldwell Banker Realty. The team reports 500+ transactions closed. The team works with buyers, sellers, and investors.
 
 ## Key pages
 
@@ -14,14 +16,16 @@ Adam Druck is a York County native and team owner of the Adam Druck Group at Col
 - [Selling an expired or withdrawn home in York County](https://adamdruckgroup.com/york-county-expired-listing-guide.html): Why York County listings stall after they expire or are withdrawn, and reset steps before relisting.
 - [Selling an inherited or estate home in York County](https://adamdruckgroup.com/york-county-inherited-estate-home-guide.html): Sequence of steps for executors and heirs selling an inherited or estate home in York County, PA, including probate paperwork, cleanout, and coordinating with other heirs.
 - [What's my home worth](https://adamdruckgroup.com/home-value.html): Real local home valuation request, not an algorithmic estimate.
-- [York County Market Pulse](https://adamdruckgroup.com/market-pulse.html): Area market counts for 17402 and surrounding school districts. Median figures appear only when market-pulse.json contains them.
+- [York County Market Pulse](https://adamdruckgroup.com/market-pulse.html): Area market counts for 17402 and surrounding school districts. As of 2026-12-22, ZIP 17402 had 50 active listings, a median list price of $377,000, and a median 45 days on market. Source: 7-county Home Platform export.
 - [Invest in York County real estate](https://adamdruckgroup.com/invest.html)
 - [Communities we serve](https://adamdruckgroup.com/communities.html)
 - [Market insights](https://adamdruckgroup.com/insights.html)
 - [Recent sales](https://adamdruckgroup.com/sales.html): Closed sales, each linking to its `/listings/<slug>.html` page.
 - [Team](https://adamdruckgroup.com/team/)
+- [Adam Druck](https://adamdruckgroup.com/team/adam-druck.html)
 - [About](https://adamdruckgroup.com/about.html)
 - [Contact](https://adamdruckgroup.com/contact.html)
+- [Leave a review](https://adamdruckgroup.com/review.html)
 - [Search ADG listings](https://adamdruckgroup.com/search.html)
 
 ## Communities

@@ -210,13 +210,14 @@ MVE does not grant CORS for this hook. A direct browser POST to MVE will fail, a
 
 ## Market pulse file
 
-[`market-pulse.json`](market-pulse.json) is the nightly Home Platform drop. The home page and [`market-pulse.html`](market-pulse.html) read it for the six area stat cards only.
+[`market-pulse.json`](market-pulse.json) is the nightly Home Platform drop. [`_build_market_pulse.py`](_build_market_pulse.py) writes those figures into the static HTML of the home page and [`market-pulse.html`](market-pulse.html) so crawlers can read them without JavaScript. After JavaScript loads, the same file still refreshes the six area stat cards.
 
 - `updated`: ISO date or `null`
 - `source`: text label for the export
 - `areas[]`: one object per highlighted area (`17402`, York Suburban, Dallastown, Red Lion, Spring Grove, Central York)
 - Area metrics (`medianListPrice`, `medianSoldPrice`, `medianDaysOnMarket`, `activeCount`, `comingSoonCount`, `pendingCount`, `priceDropCount`, `backOnMarketCount`) stay `null` until a real figure is written. The page omits a metric row while that figure is `null`, and renders it automatically once a later export fills it in.
 - Area cards show market metrics only. They do not show Adam Druck Group listing counts for each market.
+- After `market-pulse.json` changes, run `python3 _build_market_pulse.py`. `.github/workflows/sync-market-pulse.yml` does that on `main` and commits the regenerated HTML.
 - Do not write a `highlights` object, listing addresses, Coming Soon homes, price drops, back-on-market homes, or High DOM rows into this file. Market Pulse does not publish a listing list.
 
 Do not invent median prices, days on market, or counts. Do not change the `listings.json` schema to feed this section.

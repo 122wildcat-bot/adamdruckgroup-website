@@ -55,8 +55,10 @@ JSONLD_ORGANIZATION = """
     {"@type": "State", "name": "Delaware"}
   ],
   "founder": {
+    "@id": "https://adamdruckgroup.com/team/adam-druck.html#person",
     "@type": "Person",
     "name": "Adam Druck",
+    "url": "https://adamdruckgroup.com/team/adam-druck.html",
     "hasCredential": {
     "@type": "EducationalOccupationalCredential",
     "credentialCategory": "license",
@@ -72,6 +74,13 @@ JSONLD_ORGANIZATION = """
       "name": "Coldwell Banker Realty"
     }
   },
+  "knowsAbout": [
+    "Buying a home in York County",
+    "Selling a home in York County",
+    "Home valuation",
+    "York County real estate market",
+    "Relocation"
+  ],
   "parentOrganization": {
     "@type": "Organization",
     "name": "Coldwell Banker Realty",
@@ -418,7 +427,7 @@ def shell(title, description, canonical_slug, body_html, extra_head="", *, robot
 </footer>
 
 <script src="/site-config.js" defer></script>
-<script src="/lead-capture.js?v=20261229c" defer></script>
+<script src="/lead-capture.js?v=20261230a" defer></script>
 <script src="/script.js?v=20261229c" defer></script>
 <!-- Privacy-friendly analytics (GoatCounter). Claim the site code
      'adamdruckgroup' at goatcounter.com to activate; harmless no-op until then. -->

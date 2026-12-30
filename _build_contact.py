@@ -5,6 +5,7 @@ spec = importlib.util.spec_from_file_location("shell_mod", os.path.join(os.path.
 shell_mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(shell_mod)
 shell = shell_mod.shell
+import _site_faqs as site_faqs
 
 # Agent roster (Adam first, then alphabetical by first name)
 AGENTS = [
@@ -246,7 +247,12 @@ body = f"""
     </div>
   </div>
 </section>
-"""
+""" + site_faqs.render_faq_section(
+    site_faqs.CONTACT_FAQS,
+    'Contact <span class="italic">FAQ.</span>',
+)
+
+site_faqs.assert_answer_lengths(site_faqs.CONTACT_FAQS)
 
 html = shell(
     title="Contact Adam Druck Group | Coldwell Banker, York PA",
@@ -257,6 +263,7 @@ html = shell(
     ],
     canonical_slug="contact.html",
     body_html=body,
+    extra_head=site_faqs.faq_jsonld(site_faqs.faq_plain_pairs(site_faqs.CONTACT_FAQS)),
 )
 
 out_path = os.path.join(os.path.dirname(__file__), "contact.html")

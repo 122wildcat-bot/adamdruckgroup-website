@@ -126,8 +126,21 @@ def build_sitemap():
         pass
 
     root = ET.Element(f"{{{NS}}}urlset")
+    pulse_updated = None
+    try:
+        import json as _json
+
+        with open(os.path.join(HERE, "market-pulse.json"), encoding="utf-8") as handle:
+            pulse_payload = _json.load(handle)
+        if isinstance(pulse_payload, dict) and pulse_payload.get("updated"):
+            pulse_updated = str(pulse_payload.get("updated"))
+    except (OSError, ValueError):
+        pulse_updated = None
+
     for loc, changefreq, priority in STATIC_PAGES:
         lastmod = previous.get(loc) or fallback
+        if loc.endswith("/market-pulse.html") and pulse_updated:
+            lastmod = pulse_updated
         _add_url(root, loc, lastmod, changefreq, priority)
 
     listing_rows = []

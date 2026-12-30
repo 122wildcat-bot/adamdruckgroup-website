@@ -210,13 +210,39 @@
     const updated = root.querySelector("[data-pulse-updated]");
     const areas = Array.isArray(pulse && pulse.areas) ? pulse.areas : [];
     if (updated) {
-      updated.textContent = pulse && pulse.updated
-        ? `Updated ${pulse.updated}. York County market activity across 17402 and surrounding school districts.`
-        : "York County market activity across 17402 and surrounding school districts.";
+      if (pulse && pulse.updated && pulse.source) {
+        updated.textContent = `Updated ${pulse.updated} · Source: ${pulse.source}`;
+      } else if (pulse && pulse.updated) {
+        updated.textContent = `Updated ${pulse.updated}`;
+      } else {
+        updated.textContent = "York County market activity across 17402 and surrounding school districts.";
+      }
+    }
+    const summary = root.querySelector("[data-pulse-summary]");
+    if (summary && pulse && pulse.updated && Array.isArray(pulse.areas)) {
+      const zip = pulse.areas.find((area) => area && area.id === "17402");
+      if (zip) {
+        const bits = [];
+        if (zip.activeCount != null) bits.push(`had ${zip.activeCount} active listings`);
+        const price = money(zip.medianListPrice);
+        if (price) bits.push(`a median list price of ${price}`);
+        const days = formatDays(zip.medianDaysOnMarket);
+        if (days) bits.push(`a median ${days} on market`);
+        if (bits.length) {
+          let sentence = `As of ${pulse.updated}, ZIP 17402 ${bits[0]}`;
+          if (bits.length === 2) sentence += ` and ${bits[1]}`;
+          if (bits.length > 2) sentence += `, ${bits[1]}, and ${bits[2]}`;
+          sentence += ".";
+          if (pulse.source) sentence += ` Source: ${pulse.source}.`;
+          summary.textContent = sentence;
+        }
+      }
     }
     if (!areasHost) return;
     if (!areas.length) {
-      areasHost.innerHTML = '<p class="pulse-empty">Area figures will appear here when market-pulse.json includes them.</p>';
+      if (!areasHost.querySelector("table, article")) {
+        areasHost.innerHTML = '<p class="pulse-empty">Area figures will appear here when market-pulse.json includes them.</p>';
+      }
       return;
     }
     areasHost.replaceChildren(...areas.map((area) => {
@@ -254,7 +280,7 @@
     fetch(config.marketPulseUrl || "/market-pulse.json", { cache: "no-cache" }).then((res) => {
       if (!res.ok) throw new Error("pulse");
       return res.json();
-    }).catch(() => ({ areas: [] }));
+    });
 
   const pulseRoots = [...document.querySelectorAll("[data-market-pulse]")];
   if (pulseRoots.length) {
@@ -263,7 +289,7 @@
     }).catch(() => {
       pulseRoots.forEach((root) => {
         const areasHost = root.querySelector("[data-pulse-areas]");
-        if (areasHost) {
+        if (areasHost && !areasHost.querySelector("table, article")) {
           areasHost.innerHTML = `<p class="pulse-empty">Market figures could not be loaded. Call ${PHONE} or try again shortly.</p>`;
         }
       });

@@ -1,0 +1,44 @@
+# Rewrite Market Pulse HTML whenever the nightly JSON (or this builder) lands
+# on main. GitHub Pages serves the committed HTML, so the numbers have to be
+# written into the files, not only fetched by JavaScript.
+name: Sync Market Pulse HTML
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - market-pulse.json
+      - _build_market_pulse.py
+      - _site_faqs.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-market-pulse
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    if: ${{ !contains(github.event.head_commit.message, '[skip market-pulse-sync]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Render Market Pulse figures into HTML
+        run: python3 _build_market_pulse.py
+      - name: Commit generated files when they changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market-pulse.html index.html llms.txt sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No Market Pulse HTML changes."
+            exit 0
+          fi
+          git commit -m "Sync Market Pulse HTML from market-pulse.json [skip market-pulse-sync]"
+          git push
