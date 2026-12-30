@@ -118,6 +118,15 @@ def main():
     key = find_key()
     before = os.environ.get("INDEXNOW_BEFORE", "")
     after = os.environ.get("INDEXNOW_AFTER", "HEAD")
+    if not before:
+        parent = subprocess.run(
+            ["git", "rev-parse", f"{after}~1"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        if parent.returncode == 0:
+            before = parent.stdout.strip()
     changed = git_changed(before, after)
     urls = urls_for_changes(changed)
     if not urls:
