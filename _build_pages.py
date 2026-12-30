@@ -9,6 +9,7 @@ shell_mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(shell_mod)
 shell = shell_mod.shell
 import _build_local_intent as local_intent
+import _site_faqs as site_faqs
 
 OUT = os.path.dirname(__file__)
 
@@ -761,7 +762,11 @@ about_body = """
     <a href="/#team" class="btn btn--primary">Meet the Team</a>
   </div>
 </section>
-"""
+""" + site_faqs.render_faq_section(
+    site_faqs.HOME_AND_ABOUT_FAQS,
+    'York, PA realtor <span class="italic">FAQ.</span>',
+)
+
 
 # ======================================================================
 # HOME VALUE (lead magnet)
@@ -874,7 +879,11 @@ home_value_body = """
     </div>
   </div>
 </section>
-"""
+""" + site_faqs.render_faq_section(
+    site_faqs.HOME_VALUE_FAQS,
+    'Home valuation <span class="italic">FAQ.</span>',
+)
+
 
 privacy_body = """
 <section class="page-lead">
@@ -943,6 +952,7 @@ market_pulse_body = """
     <p class="eyebrow">School districts and 17402</p>
     <h2 class="section-title">York County <span class="italic">market pulse.</span></h2>
     <p class="pulse-updated" data-pulse-updated>Loading current listing counts.</p>
+    <p class="pulse-summary" data-pulse-summary></p>
     <div class="pulse-grid" data-pulse-areas></div>
   </div>
 </section>
@@ -961,10 +971,15 @@ pages = [
     ('privacy.html',     'Privacy | Adam Druck Group', 'How the Adam Druck Group site uses the Meta Pixel and Google Analytics to measure visits, without sending what you type into a form.', 'privacy.html', privacy_body, 'Privacy'),
 ]
 
+site_faqs.assert_answer_lengths(site_faqs.HOME_AND_ABOUT_FAQS)
+site_faqs.assert_answer_lengths(site_faqs.HOME_VALUE_FAQS)
+
 LOCAL_FAQ = {
     'buy.html': local_intent.faq_jsonld(local_intent.BUY_FAQS),
     'sell.html': local_intent.faq_jsonld(local_intent.SELL_FAQS),
     'homes-for-sale-york-pa.html': local_intent.faq_jsonld(local_intent.BUY_FAQS),
+    'about.html': site_faqs.faq_jsonld(site_faqs.faq_plain_pairs(site_faqs.HOME_AND_ABOUT_FAQS)),
+    'home-value.html': site_faqs.faq_jsonld(site_faqs.faq_plain_pairs(site_faqs.HOME_VALUE_FAQS)),
 }
 
 for slug, title, desc, canonical, body, crumb in pages:
@@ -979,3 +994,6 @@ for slug, title, desc, canonical, body, crumb in pages:
     with open(os.path.join(OUT, slug), 'w') as f:
         f.write(html)
     print(f'✓ {slug} ({len(html):,} bytes)')
+
+import _build_market_pulse as market_pulse
+market_pulse.build()

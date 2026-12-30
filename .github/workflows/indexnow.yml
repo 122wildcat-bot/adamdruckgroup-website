@@ -1,0 +1,26 @@
+# Notify IndexNow after a deploy to main so Bing and partners can recrawl
+# changed URLs. The key file must already be published at /<key>.txt.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Wait for GitHub Pages to publish the key file
+        run: sleep 45
+      - name: Ping IndexNow for changed URLs
+        env:
+          INDEXNOW_BEFORE: ${{ github.event.before }}
+          INDEXNOW_AFTER: ${{ github.sha }}
+        run: python3 _indexnow.py
