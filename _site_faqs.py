@@ -27,24 +27,47 @@ COMMUNITY_PAGES = (
     "Wrightsville, Yoe, Dillsburg, and Harrisburg"
 )
 
-WHO_IS_A_GOOD_REALTOR = (
-    "Who is a good realtor in York, PA?",
-    "Adam Druck Group is a real estate team at Coldwell Banker Realty, "
-    "2451 Kingston Ct, York, PA 17402, led by Adam Druck (PA license RS353456). "
-    "The team is licensed in Pennsylvania, Maryland, and Delaware and serves "
-    "York County. Client reviews are collected on the "
-    '<a href="/review.html">reviews page</a>.',
+WHO_IS_A_REALTOR = (
+    "Who is a realtor in York, PA?",
+    "Adam Druck is a York, PA realtor and team lead of Adam Druck Group at "
+    "Coldwell Banker Realty, 2451 Kingston Ct, York, PA 17402, with Pennsylvania "
+    "license RS353456. The team helps buyers and sellers across York County, "
+    "and you can call (717) 487-2579.",
+)
+
+WORKS_IN_17402 = (
+    "Do you work in 17402 / East York?",
+    "Yes. Adam Druck Group works with buyers and sellers in East York and ZIP "
+    "17402 from the office at 2451 Kingston Ct, York, PA 17402. Read the "
+    '<a href="/communities/east-york.html">East York and 17402 community page</a>, '
+    "or call (717) 487-2579 to talk with the York, PA team.",
+)
+
+WHO_TO_HIRE = (
+    "Who should I hire to sell my house in York County?",
+    "Hire a licensed listing agent who prices from comparable sales, prepares "
+    "and markets the home, and can compare a listing with a cash offer. "
+    "Adam Druck Group at Coldwell Banker Realty in York, PA does that work for "
+    'York County sellers; start on the <a href="/sell.html">sell page</a> or '
+    "call (717) 487-2579.",
 )
 
 WHAT_AREAS = (
-    "What areas does Adam Druck Group serve?",
-    "Adam Druck Group serves York County, Pennsylvania, and is licensed in "
-    "Maryland and Delaware. Community pages already on this site cover "
-    f"{COMMUNITY_PAGES}. Open the "
-    '<a href="/communities.html">communities page</a> for those neighborhood guides.',
+    "What areas do you serve?",
+    "Adam Druck Group serves York County from York, PA, and is licensed in "
+    "Maryland and Delaware. Community pages cover "
+    f"{COMMUNITY_PAGES}.",
 )
 
 HOME_WORTH = (
+    "How do I get a home value?",
+    "Use the <a href=\"/home-value.html\">home value form</a> or call (717) 487-2579, "
+    "and Adam Druck Group will prepare a complimentary comparable-sales valuation "
+    "for the property. The team usually sends a realistic range within one "
+    "business day, and that range is a starting point, not a guaranteed sale price.",
+)
+
+HOME_VALUE_WORTH = (
     "How do I find out what my home is worth in York County?",
     "Request a complimentary comparable-sales valuation from the Adam Druck Group. "
     "The team looks at recent settled sales and the market on your street, then "
@@ -55,21 +78,23 @@ HOME_WORTH = (
 
 LICENSED_MD_DE = (
     "Is Adam Druck licensed in Maryland and Delaware?",
-    "Yes. The site footer and About page state that Adam Druck is licensed in "
-    "Pennsylvania, Maryland, and Delaware. His Pennsylvania license number is "
-    "RS353456. The Adam Druck Group office is Coldwell Banker Realty, "
-    "2451 Kingston Ct, York, PA 17402, phone (717) 487-2579.",
+    "Yes. Adam Druck is licensed in Pennsylvania, Maryland, and Delaware, and "
+    "his Pennsylvania license number is RS353456. The Adam Druck Group office is "
+    "Coldwell Banker Realty, 2451 Kingston Ct, York, PA 17402, and the main office "
+    "phone is (717) 487-2579.",
 )
 
 HOME_AND_ABOUT_FAQS = [
-    WHO_IS_A_GOOD_REALTOR,
-    WHAT_AREAS,
+    WHO_IS_A_REALTOR,
+    WORKS_IN_17402,
+    WHO_TO_HIRE,
     HOME_WORTH,
+    WHAT_AREAS,
     LICENSED_MD_DE,
 ]
 
 HOME_VALUE_FAQS = [
-    HOME_WORTH,
+    HOME_VALUE_WORTH,
     (
         "Is this a Zestimate or an online home-value estimate?",
         "No. The home-value page offers a real local valuation built from actual "
@@ -164,3 +189,36 @@ def assert_answer_lengths(pairs, *, minimum=40, maximum=60):
 
 def escape_text(value):
     return html_lib.escape(value, quote=False)
+
+
+def patch_index_faqs(path):
+    """Keep the homepage FAQ section and FAQPage JSON-LD in sync with about."""
+    import re
+
+    with open(path, encoding="utf-8") as handle:
+        html = handle.read()
+    faq_html = render_faq_section(
+        HOME_AND_ABOUT_FAQS,
+        'York, PA realtor <span class="italic">FAQ.</span>',
+    ).strip()
+    faq_ld = faq_jsonld(faq_plain_pairs(HOME_AND_ABOUT_FAQS)).strip()
+    html, section_count = re.subn(
+        r'<section class="section section--cream" id="faq">.*?</section>',
+        faq_html,
+        html,
+        count=1,
+        flags=re.S,
+    )
+    html, ld_count = re.subn(
+        r'<script type="application/ld\+json">\s*\{\s*"@context": "https://schema.org",\s*"@type": "FAQPage".*?</script>',
+        faq_ld,
+        html,
+        count=1,
+        flags=re.S,
+    )
+    if section_count != 1 or ld_count != 1:
+        raise RuntimeError(
+            f"homepage FAQ patch failed: section={section_count} jsonld={ld_count}"
+        )
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(html)

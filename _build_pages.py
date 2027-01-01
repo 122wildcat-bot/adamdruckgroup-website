@@ -574,6 +574,36 @@ insights_body = """
       <article class="post">
         <div class="post__cover post__cover--p1"><span class="post__cover-mark">&ldquo;</span></div>
         <div class="post__body">
+          <p class="post__meta">Seller Guide</p>
+          <h3 class="post__title"><a href="/how-to-choose-a-listing-agent-york-county-pa.html" style="color: inherit; text-decoration: none;">How to Choose a Listing Agent in York County, PA</a></h3>
+          <p class="post__dek">Who to hire to sell a house in York County, PA: what to look for in a listing agent, questions to ask, and how listing compares with a cash offer.</p>
+          <a class="post__tag" href="/how-to-choose-a-listing-agent-york-county-pa.html">Read the guide &rarr;</a>
+        </div>
+      </article>
+
+      <article class="post">
+        <div class="post__cover post__cover--p2"><span class="post__cover-mark">&ldquo;</span></div>
+        <div class="post__body">
+          <p class="post__meta">Seller Guide</p>
+          <h3 class="post__title"><a href="/york-county-expired-listing-guide.html" style="color: inherit; text-decoration: none;">Selling an Expired or Withdrawn Home in York County</a></h3>
+          <p class="post__dek">Why York County listings stall after they expire or are withdrawn, and reset steps before relisting.</p>
+          <a class="post__tag" href="/york-county-expired-listing-guide.html">Read the guide &rarr;</a>
+        </div>
+      </article>
+
+      <article class="post">
+        <div class="post__cover post__cover--p3"><span class="post__cover-mark">&ldquo;</span></div>
+        <div class="post__body">
+          <p class="post__meta">Seller Guide</p>
+          <h3 class="post__title"><a href="/york-county-inherited-estate-home-guide.html" style="color: inherit; text-decoration: none;">Selling an Inherited or Estate Home in York County</a></h3>
+          <p class="post__dek">Steps for executors and heirs selling an inherited or estate home in York County, PA.</p>
+          <a class="post__tag" href="/york-county-inherited-estate-home-guide.html">Read the guide &rarr;</a>
+        </div>
+      </article>
+
+      <article class="post">
+        <div class="post__cover post__cover--p1"><span class="post__cover-mark">&ldquo;</span></div>
+        <div class="post__body">
           <p class="post__meta">Neighborhood</p>
           <h3 class="post__title"><a href="/insights/east-york-and-17402.html" style="color: inherit; text-decoration: none;">East York and 17402, York, PA</a></h3>
           <p class="post__dek">Springettsbury Township and ZIP 17402 as our guide already describes them, plus the York County November 2026 snapshot. Countywide figures, not ZIP 17402.</p>
@@ -994,6 +1024,9 @@ for slug, title, desc, canonical, body, crumb in pages:
     with open(os.path.join(OUT, slug), 'w') as f:
         f.write(html)
     print(f'✓ {slug} ({len(html):,} bytes)')
+
+site_faqs.patch_index_faqs(os.path.join(OUT, "index.html"))
+print("✓ index.html FAQ")
 
 import _build_market_pulse as market_pulse
 market_pulse.build()

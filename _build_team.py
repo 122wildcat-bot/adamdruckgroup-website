@@ -14,6 +14,10 @@ _shell_spec.loader.exec_module(_shell_mod)
 breadcrumb_jsonld = _shell_mod.breadcrumb_jsonld
 META_PIXEL = _shell_mod.META_PIXEL
 
+import sys
+sys.path.insert(0, str(SITE_ROOT))
+import _site_faqs as site_faqs
+
 # GSC verification tag (same as rest of site)
 GSC_TAG = '<meta name="google-site-verification" content="1WGCk5WyM1KNoxqdy_fbgdbiVcqvBEbPIqIQ0wHMTqg" />'
 
@@ -294,10 +298,12 @@ def agent_page(agent):
     "https://www.zillow.com/profile/adruck6",
     "https://www.realtor.com/realestateagents/62294176ff484fb0381df987",
     "https://www.homes.com/real-estate-agents/adam-druck/l2j0s8e/",
+    "https://www.fastexpert.com/agents/adam-druck-95292/",
     "https://www.facebook.com/AdamDruckRealtor/",
     "https://www.instagram.com/adam_druck_realtor/",
     "https://www.linkedin.com/in/adam-druck-8637a41b5/",
-    "https://www.coldwellbankerhomes.com/pa/york/team/adam-druck-team/tid_4202/"
+    "https://www.coldwellbankerhomes.com/pa/york/team/adam-druck-team/tid_4202/",
+    "https://www.coldwellbankerhomes.com/pa/york/agent/adam-druck/aid_295866/"
   ]'''
     person_ld = f'''
 {{
@@ -525,6 +531,7 @@ def hub_page():
 <link rel="stylesheet" href="/styles.css" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 {crumbs}
+{site_faqs.faq_jsonld(site_faqs.faq_plain_pairs(site_faqs.HOME_AND_ABOUT_FAQS))}
 {META_PIXEL}
 <script data-goatcounter="https://adamdruckgroup.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -555,6 +562,11 @@ def hub_page():
       {cards_html}
     </div>
   </section>
+
+  {site_faqs.render_faq_section(
+      site_faqs.HOME_AND_ABOUT_FAQS,
+      'York, PA realtor <span class="italic">FAQ.</span>',
+  )}
 
   <section class="team-hub__cta">
     <div class="team-hub__cta-inner">

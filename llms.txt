@@ -1,6 +1,6 @@
 # Adam Druck Group
 
-Last updated: 2026-12-30
+Last updated: 2027-01-01
 
 > Real estate team at Coldwell Banker Realty, 2451 Kingston Ct, York, PA 17402. Serves York County, Pennsylvania, plus Maryland and Delaware. Team lead: Adam Druck, REALTOR® (PA license RS353456), licensed in Pennsylvania, Maryland, and Delaware.
 
@@ -13,6 +13,7 @@ Adam Druck is a York County native and team owner of the Adam Druck Group at Col
 - [Individual listing pages](https://adamdruckgroup.com/homes-for-sale-york-pa.html): Current Adam Druck Group listings, each linking to its crawlable `/listings/<slug>.html` page with address, status, price, and MLS number. Sold listing pages are linked from Recent sales and stay labeled Sold.
 - [Sitemap](https://adamdruckgroup.com/sitemap.xml): Public URLs, including every `/listings/<slug>.html` page.
 - [Sell your home in York, PA](https://adamdruckgroup.com/sell.html)
+- [How to choose a listing agent in York County, PA](https://adamdruckgroup.com/how-to-choose-a-listing-agent-york-county-pa.html): Who to hire to sell a house in York County, PA, what to look for in a listing agent, questions to ask, and how listing compares with a cash offer.
 - [Selling an expired or withdrawn home in York County](https://adamdruckgroup.com/york-county-expired-listing-guide.html): Why York County listings stall after they expire or are withdrawn, and reset steps before relisting.
 - [Selling an inherited or estate home in York County](https://adamdruckgroup.com/york-county-inherited-estate-home-guide.html): Sequence of steps for executors and heirs selling an inherited or estate home in York County, PA, including probate paperwork, cleanout, and coordinating with other heirs.
 - [What's my home worth](https://adamdruckgroup.com/home-value.html): Real local home valuation request, not an algorithmic estimate.

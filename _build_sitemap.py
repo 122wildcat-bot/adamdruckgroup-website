@@ -70,6 +70,7 @@ STATIC_PAGES = [
     ("https://adamdruckgroup.com/team/zach-keller.html", "monthly", "0.8"),
     ("https://adamdruckgroup.com/katiekopp/", "monthly", "0.7"),
     ("https://adamdruckgroup.com/homes-for-sale-york-pa.html", "weekly", "0.9"),
+    ("https://adamdruckgroup.com/how-to-choose-a-listing-agent-york-county-pa.html", "monthly", "0.8"),
     ("https://adamdruckgroup.com/york-county-expired-listing-guide.html", "monthly", "0.8"),
     ("https://adamdruckgroup.com/york-county-inherited-estate-home-guide.html", "monthly", "0.8"),
     ("https://adamdruckgroup.com/privacy.html", "yearly", "0.3"),

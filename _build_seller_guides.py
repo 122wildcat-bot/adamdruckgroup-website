@@ -18,7 +18,12 @@ jsonld_script = _shell.jsonld_script
 PUBLISHED_DATE = "2026-12-24"
 
 
-def article_jsonld(headline: str, canonical: str, description: str) -> str:
+def article_jsonld(
+    headline: str,
+    canonical: str,
+    description: str,
+    published: str = PUBLISHED_DATE,
+) -> str:
     return jsonld_script({
         "@context": "https://schema.org",
         "@type": "Article",
@@ -35,8 +40,8 @@ def article_jsonld(headline: str, canonical: str, description: str) -> str:
             "@id": canonical,
         },
         "image": "https://adamdruckgroup.com/images/hero/york-hero.jpg",
-        "datePublished": PUBLISHED_DATE,
-        "dateModified": PUBLISHED_DATE,
+        "datePublished": published,
+        "dateModified": published,
         "inLanguage": "en-US",
     })
 
@@ -497,6 +502,224 @@ ESTATE_BODY = f"""
 """
 
 
+# ---------------------------------------------------------------------------
+# Page 3: How to Choose a Listing Agent in York County, PA
+# ---------------------------------------------------------------------------
+AGENT_SLUG = "how-to-choose-a-listing-agent-york-county-pa.html"
+AGENT_CANONICAL = f"https://adamdruckgroup.com/{AGENT_SLUG}"
+AGENT_TITLE = "How to Choose a Listing Agent in York County, PA"
+AGENT_DESC = (
+    "Who should I hire to sell my house in York County, PA? Look for a licensed "
+    "listing agent, ask these questions, and compare listing with a cash offer."
+)
+AGENT_PUBLISHED = "2027-01-01"
+
+AGENT_FAQS: list[tuple[str, str]] = [
+    (
+        "Who should I hire to sell my house in York County, PA?",
+        "Hire a licensed listing agent who can price the home from comparable sales, explain preparation and marketing, and compare a listing with a cash offer. Adam Druck Group is a York, PA real estate team with Coldwell Banker Realty at 2451 Kingston Ct, York, PA 17402, and helps sellers across York County.",
+    ),
+    (
+        "What should I look for in a listing agent?",
+        "Look for a Pennsylvania license, a clear pricing process based on comparable sales, a written marketing plan, and a willingness to compare offers by net proceeds, terms, contingencies, and buyer strength. Ask how the agent will stay with you through inspection, appraisal, and closing.",
+    ),
+    (
+        "How does listing with an agent compare with a cash offer?",
+        "Listing puts the home on the market with pricing, preparation, and marketing so more than one buyer can compete. A cash offer is a buyer who can purchase without a mortgage. Neither path is automatically better. Compare what you would net, the terms, the contingencies, and who the buyer is.",
+    ),
+    (
+        "What does Adam Druck Group do for sellers?",
+        "The team prices from comparable sales, talks through preparation, photographs and films the home, plans the launch, compares offers side by side, and stays with the seller through inspection, appraisal, and closing. A complimentary valuation is the usual starting point.",
+    ),
+]
+
+AGENT_BODY = f"""
+<section class="page-lead">
+  <div class="page-lead__inner">
+    <p class="eyebrow page-lead__eyebrow">York County Seller Guide</p>
+    <h1 class="page-lead__title">
+      How to Choose a Listing Agent in <span class="italic">York County, PA</span>
+    </h1>
+    <p class="page-lead__lede">
+      Who should I hire to sell my house in York County, PA? Hire a licensed listing
+      agent who can price the home, explain the work, and compare a listing with a
+      cash offer before you decide.
+    </p>
+    <div class="page-lead__cta">
+      <a href="/sell.html" class="btn btn--primary">Sell your home</a>
+      <a href="/home-value.html" class="btn btn--ghost">What's my home worth?</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="who-to-hire">
+  <div class="section__inner" style="max-width: 820px;">
+    <p class="eyebrow">A Plain Answer</p>
+    <h2 class="section-title">Who should I hire to sell my house in <span class="italic">York County, PA?</span></h2>
+    <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75; margin-top: 1.25rem;">
+      Hire a licensed listing agent who will price the house from comparable sales,
+      tell you what preparation and marketing they will actually do, and compare a
+      listing with a cash offer in writing. Adam Druck Group is a York, PA real estate
+      team with Coldwell Banker Realty, 2451 Kingston Ct, York, PA 17402. The team
+      helps sellers in York County. Call (717) 487-2579.
+    </p>
+    <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
+      Start with the <a href="/sell.html" style="color: var(--cb-blue); text-decoration: underline;">sell page</a>,
+      request a range on the <a href="/home-value.html" style="color: var(--cb-blue); text-decoration: underline;">home value page</a>,
+      or read the <a href="/communities/york.html" style="color: var(--cb-blue); text-decoration: underline;">York, PA seller and community page</a>.
+      If the listing already expired, use the
+      <a href="/york-county-expired-listing-guide.html" style="color: var(--cb-blue); text-decoration: underline;">expired listing guide</a>.
+      If the house is an inherited or estate property, use the
+      <a href="/york-county-inherited-estate-home-guide.html" style="color: var(--cb-blue); text-decoration: underline;">inherited home guide</a>.
+    </p>
+  </div>
+</section>
+
+<section class="section section--cream" id="what-to-look-for">
+  <div class="section__inner" style="max-width: 820px;">
+    <p class="eyebrow">What to Look For</p>
+    <h2 class="section-title">What to look for in a <span class="italic">listing agent.</span></h2>
+    <ul class="feature-list">
+      <li><div class="ico">1</div><div>
+        <h3>A current license and a named brokerage</h3>
+        <p>
+          Ask for the agent's Pennsylvania license and the brokerage named on the
+          listing agreement. Adam Druck's Pennsylvania license is RS353456, and the
+          Adam Druck Group is with Coldwell Banker Realty in York, PA.
+        </p>
+      </div></li>
+      <li><div class="ico">2</div><div>
+        <h3>Pricing from comparable sales</h3>
+        <p>
+          A listing price should come from recent comparable sales and the homes
+          buyers will see next to yours, not from an online estimate alone. Ask
+          which sales the agent used and why those homes are comparable.
+        </p>
+      </div></li>
+      <li><div class="ico">3</div><div>
+        <h3>A preparation and marketing plan</h3>
+        <p>
+          Ask what the agent recommends before photos, and what marketing the
+          listing includes. On this site, seller marketing includes HDR photos,
+          drone, a walkthrough video, and 3D tours, plus social and search aimed
+          at buyers in the price range and area.
+        </p>
+      </div></li>
+      <li><div class="ico">4</div><div>
+        <h3>A clear way to compare offers</h3>
+        <p>
+          The agent should lay out net proceeds, terms, contingencies, and buyer
+          strength so you can choose. Ask who stays with you through inspection,
+          appraisal, and closing.
+        </p>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="questions-to-ask">
+  <div class="section__inner" style="max-width: 820px;">
+    <p class="eyebrow">Questions to Ask</p>
+    <h2 class="section-title">Questions to ask before you <span class="italic">sign a listing.</span></h2>
+    <ul class="feature-list">
+      <li><div class="ico">1</div><div>
+        <h3>How will you price my home?</h3>
+        <p>Ask for the comparable sales, the competition a buyer will see, and why the suggested range fits this house.</p>
+      </div></li>
+      <li><div class="ico">2</div><div>
+        <h3>What preparation do you recommend?</h3>
+        <p>Ask which repairs, paint, or staging steps are worth doing, and which contractor referrals are optional.</p>
+      </div></li>
+      <li><div class="ico">3</div><div>
+        <h3>How will you market the listing?</h3>
+        <p>Ask about photos, video, the launch plan, outreach to other agents, and open houses.</p>
+      </div></li>
+      <li><div class="ico">4</div><div>
+        <h3>How will you present offers?</h3>
+        <p>Ask to see net proceeds, terms, contingencies, and buyer strength side by side before you choose.</p>
+      </div></li>
+      <li><div class="ico">5</div><div>
+        <h3>Can we compare a listing with a cash offer?</h3>
+        <p>Ask the agent to compare both paths for your address before you accept either one.</p>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--cream" id="listing-or-cash">
+  <div class="section__inner" style="max-width: 820px;">
+    <p class="eyebrow">Two Paths</p>
+    <h2 class="section-title">Listing with an agent, compared with a <span class="italic">cash offer.</span></h2>
+    <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75; margin-top: 1.25rem;">
+      Listing with an agent means the home is prepared, priced from comparable sales,
+      marketed, and offered to buyers who may use a mortgage or pay cash. The seller
+      can compare more than one offer. A cash offer is a buyer who can purchase
+      without a mortgage. Sometimes that buyer is an investor, and sometimes it is not.
+    </p>
+    <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
+      Cash, by itself, does not tell you whether the price is fair. Compare what you
+      would net, the terms, the contingencies, and who the buyer is. One path is not
+      automatically the better deal. It depends on the house, what you need to net,
+      and how you want the sale to go. The
+      <a href="/sell.html" style="color: var(--cb-blue); text-decoration: underline;">York, PA sell page</a>
+      walks through both paths.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="what-we-do">
+  <div class="section__inner" style="max-width: 820px;">
+    <p class="eyebrow">Seller Services</p>
+    <h2 class="section-title">What Adam Druck Group does <span class="italic">for sellers.</span></h2>
+    <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75; margin-top: 1.25rem;">
+      For sellers, the Adam Druck Group prices from comparable sales, talks through
+      preparation, photographs and films the home, plans the launch, compares offers
+      side by side, and stays with you through inspection, appraisal, and closing.
+      Preparation can include a stager's view, paint and repair ideas, and contractor
+      referrals if you want them. A complimentary valuation is the place to start.
+      The team usually sends a range within one business day. That range is a
+      starting point, not a promise of the price a buyer will pay.
+    </p>
+    <p style="color: var(--slate); font-size: 1.05rem; line-height: 1.75;">
+      Adam Druck Group is a York, PA real estate team with Coldwell Banker Realty,
+      2451 Kingston Ct, York, PA 17402. Call (717) 487-2579.
+    </p>
+  </div>
+</section>
+
+<section class="section section--cream" id="faq">
+  <div class="section__inner" style="max-width: 820px;">
+    <p class="eyebrow">Common Questions</p>
+    <h2 class="section-title" style="margin-bottom: 1.75rem;">Listing agent <span class="italic">FAQ.</span></h2>
+    {render_faq_details(AGENT_FAQS)}
+  </div>
+</section>
+
+<section class="section section--ink" id="next-step">
+  <div class="section__inner" style="max-width: 820px;">
+    <p class="eyebrow">Start With a Range</p>
+    <h2 class="section-title" style="color: var(--paper);">Want a valuation before you choose a listing agent?</h2>
+    <p style="color: rgba(253,252,248,0.82); font-size: 1.05rem; line-height: 1.75; margin: 1.25rem 0 2rem; max-width: 60ch;">
+      Request a complimentary valuation from the Adam Druck Group at Coldwell Banker Realty
+      in York, PA. The team will review comparable sales and send a realistic range,
+      usually within one business day.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+      <a href="/home-value.html" class="btn btn--primary">Request a Free Home Valuation</a>
+      <a href="tel:+17174872579" class="btn btn--ghost">Call Adam Druck Group: (717) 487-2579</a>
+    </div>
+    <p style="margin-top: 2rem; font-size: 0.92rem; color: rgba(253,252,248,0.72);">
+      Related pages:
+      <a href="/sell.html" style="color: var(--celestial-light); text-decoration: underline;">Sell Your Home in York, PA</a>
+      · <a href="/communities/york.html" style="color: var(--celestial-light); text-decoration: underline;">York, PA</a>
+      · <a href="/york-county-expired-listing-guide.html" style="color: var(--celestial-light); text-decoration: underline;">Expired listing guide</a>
+      · <a href="/york-county-inherited-estate-home-guide.html" style="color: var(--celestial-light); text-decoration: underline;">Inherited home guide</a>
+    </p>
+  </div>
+</section>
+"""
+
+
 def build_pages() -> list[str]:
     outputs: list[str] = []
 
@@ -549,6 +772,32 @@ def build_pages() -> list[str]:
     with open(estate_path, "w", encoding="utf-8") as handle:
         handle.write(estate_html)
     outputs.append(estate_path)
+
+    agent_html = shell(
+        AGENT_TITLE,
+        AGENT_DESC,
+        AGENT_SLUG,
+        AGENT_BODY,
+        extra_head=(
+            article_jsonld(
+                AGENT_TITLE,
+                AGENT_CANONICAL,
+                AGENT_DESC,
+                published=AGENT_PUBLISHED,
+            )
+            + faq_jsonld(AGENT_FAQS)
+        ),
+        breadcrumbs=[
+            ("Home", "https://adamdruckgroup.com/"),
+            ("Sell", "https://adamdruckgroup.com/sell.html"),
+            ("How to Choose a Listing Agent", AGENT_CANONICAL),
+        ],
+        og_type="article",
+    )
+    agent_path = os.path.join(HERE, AGENT_SLUG)
+    with open(agent_path, "w", encoding="utf-8") as handle:
+        handle.write(agent_html)
+    outputs.append(agent_path)
 
     return outputs
 

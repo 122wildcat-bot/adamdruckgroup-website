@@ -31,7 +31,21 @@ shell = shell_mod.shell
 OUT_DIR = os.path.join(os.path.dirname(__file__), "communities")
 
 
-def community_body(town: str, eyebrow: str, dek: str, sections: list, faqs: list, related: list, h1: str | None = None, extra_html: str = "") -> str:
+IDENTITY_BY_SLUG = {
+    "york": (
+        "Adam Druck Group is a York, PA real estate team with Coldwell Banker Realty, "
+        "2451 Kingston Ct, York, PA 17402, serving York, 17402, and York County. "
+        "Call (717) 487-2579."
+    ),
+    "east-york": (
+        "Adam Druck Group is a York, PA real estate team with Coldwell Banker Realty, "
+        "2451 Kingston Ct, York, PA 17402, serving East York, 17402, and York County. "
+        "Call (717) 487-2579."
+    ),
+}
+
+
+def community_body(town: str, eyebrow: str, dek: str, sections: list, faqs: list, related: list, h1: str | None = None, extra_html: str = "", identity: str = "") -> str:
     """Build community page body. `sections` is list of (heading, html_body).
     `faqs` is list of (question, answer). `related` is list of (label, href).
     """
@@ -54,7 +68,7 @@ def community_body(town: str, eyebrow: str, dek: str, sections: list, faqs: list
     <p class="eyebrow page-lead__eyebrow">{eyebrow}</p>
     <h1 class="page-lead__title">{h1 or town}</h1>
     <p class="page-lead__lede">{dek}</p>
-    <p class="page-lead__cta"><a class="btn btn--ghost" href="/search.html?place={("17402" if town.startswith("East York") else town.split(",")[0].replace(" ","%20"))}">Browse ADG listings by postal location</a></p>
+    {f'<p class="page-lead__lede">{identity}</p>' + chr(10) + "    " if identity else ""}<p class="page-lead__cta"><a class="btn btn--ghost" href="/search.html?place={("17402" if town.startswith("East York") else town.split(",")[0].replace(" ","%20"))}">Browse ADG listings by postal location</a></p>
     <!-- ADG editorial --><!-- ADG editorial -->
   </div>
 </section>
@@ -556,6 +570,7 @@ def _write_page(place, listings):
         related=related,
         h1=place["h1"],
         extra_html=extra,
+        identity=IDENTITY_BY_SLUG.get(place["slug"], ""),
     )
     canonical_slug = f"communities/{place['slug']}.html"
     html = shell(
