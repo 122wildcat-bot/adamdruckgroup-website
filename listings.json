@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2027-01-01",
   "source": "On-market rows come from the Bright MLS export. Sold rows come from the team closed-sales importer.",
   "searchUrl": "https://adamdruck.sites.cbmoxi.com/search",
   "listings": [
@@ -105,7 +105,7 @@
     },
     {
       "mls": "PAYK2115944",
-      "status": "Pending",
+      "status": "Sold",
       "price": 235000,
       "address": "612 Bluebill Dr, Unit 23A",
       "city": "Etters",
@@ -121,10 +121,14 @@
       "image": "images/listings/payk2115944/front.jpg",
       "gallery": [],
       "side": "listing",
+      "agents": [
+        "Adam Druck",
+        "Trevor Stuck"
+      ],
       "propertyType": "Residential",
-      "soldPrice": null,
-      "closeDate": null,
-      "pendingDate": "2026-12-01",
+      "soldPrice": 235000,
+      "closeDate": "2026-12-30",
+      "pendingDate": null,
       "photoAllowed": true,
       "imageAlt": "Front of 612 Bluebill Dr, Unit 23A, Etters, PA"
     },
