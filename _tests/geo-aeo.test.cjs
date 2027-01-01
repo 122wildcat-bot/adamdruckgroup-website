@@ -104,10 +104,12 @@ test('organization schema links founder and keeps published sameAs URLs only', (
     'https://www.zillow.com/profile/adruck6',
     'https://www.realtor.com/realestateagents/62294176ff484fb0381df987',
     'https://www.homes.com/real-estate-agents/adam-druck/l2j0s8e/',
+    'https://www.fastexpert.com/agents/adam-druck-95292/',
     'https://www.facebook.com/AdamDruckRealtor/',
     'https://www.instagram.com/adam_druck_realtor/',
     'https://www.linkedin.com/in/adam-druck-8637a41b5/',
-    'https://www.coldwellbankerhomes.com/pa/york/team/adam-druck-team/tid_4202/'
+    'https://www.coldwellbankerhomes.com/pa/york/team/adam-druck-team/tid_4202/',
+    'https://www.coldwellbankerhomes.com/pa/york/agent/adam-druck/aid_295866/'
   ]);
   assert.equal(org.openingHours, undefined);
   assert.equal(org.telephone, '+1-717-487-2579');
